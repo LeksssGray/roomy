@@ -12,6 +12,10 @@ static class LinuxChecks
             throw new InvalidOperationException("Missing Linux mounts or installed packages.");
         if (OperatingSystem.IsLinux())
         {
+            var devices = LinuxDiagnostics.DevicesAsync(CancellationToken.None).GetAwaiter().GetResult();
+            var memory = LinuxDiagnostics.Memory();
+            Equal(true, memory.Total > 0 && memory.Available <= memory.Total);
+            Console.WriteLine($"Diagnostics: {devices.Count} block devices; {memory.Total} bytes of RAM.");
             var app = apps.FirstOrDefault(a => a.Identifier == "bash");
             if (app is not null)
             {
@@ -59,6 +63,7 @@ static class LinuxChecks
         Equal(true, LinuxRemoval.AptArguments("roomy", simulate: true).Contains("-s"));
         Equal(false, LinuxRemoval.AptArguments("roomy", simulate: false).Contains("-y"));
         Equal("roomy:amd64,related", string.Join(',', LinuxRemoval.AptRemovals("Remv roomy:amd64 [0.1.0]\nRemv related [1.0]\nRemv ")));
+        CheckDiagnostics();
 
         var fixture = Directory.CreateTempSubdirectory("roomy-linux-test-");
         try
@@ -110,6 +115,51 @@ static class LinuxChecks
 
         Console.WriteLine("PASS: disk scan, mount boundaries, package formats, workspace discovery, project links and XDG autostart.");
         return 0;
+    }
+
+    static void CheckDiagnostics()
+    {
+        var drives = LinuxDiagnostics.ParseDevices("""
+            {"blockdevices":[{"name":"/dev/sda","maj:min":"8:0","type":"disk","size":2000000,"rota":false,"disc-max":"16777216",
+            "children":[{"name":"/dev/sda1","maj:min":"8:1","type":"part","fstype":"ext4","mountpoints":["/home"]},
+            {"name":"/dev/sda2","maj:min":"8:2","type":"part","fstype":"ext4","mountpoints":[null]}]},
+            {"name":"/dev/loop0","maj:min":"7:0","type":"loop"},{"name":"/dev/../etc/passwd","maj:min":"8:9","type":"part"}]}
+            """);
+        Equal(3, drives.Count);
+        Equal<long?>(16_777_216, drives[0].DiscardMax);
+        Equal(false, drives[1].CanCheckFileSystem);
+        Equal(true, drives[2].CanCheckFileSystem);
+        Equal("-f,-n,/dev/sda2", string.Join(',', LinuxDiagnostics.FsArguments(drives[2])));
+        Equal(false, LinuxDiagnostics.IsDevicePath("/dev/sda\n"));
+        AssertRejected(() => LinuxDiagnostics.FsArguments(drives[1]));
+        AssertRejected(() => LinuxDiagnostics.FsArguments(drives[2] with { FileSystem = "xfs" }));
+        AssertRejected(() => LinuxDiagnostics.FsArguments(drives[2] with { Path = "/etc/passwd" }));
+
+        var smart = LinuxDiagnostics.ParseSmart("""
+            {"smart_status":{"passed":false},"temperature":{"current":47},
+             "ata_smart_attributes":{"table":[{"id":5,"raw":{"value":4}},{"id":197,"raw":{"value":3}}]},
+             "nvme_smart_health_information_log":{"critical_warning":1,"media_errors":2}}
+            """)!;
+        Equal<bool?>(false, smart.Passed);
+        Equal<long?>(47, smart.Temperature);
+        Equal<long?>(4, smart.ReallocatedSectors);
+        Equal<long?>(3, smart.PendingSectors);
+        Equal<long?>(2, smart.MediaErrors);
+        Equal<SmartReport?>(null, LinuxDiagnostics.ParseSmart("{\"smartctl\":{\"exit_status\":2}}"));
+        var memory = LinuxDiagnostics.ParseMemory(["MemTotal: 4096 kB", "MemAvailable: 1024 kB", "SwapFree: 512 kB", "HardwareCorrupted: 4 kB"]);
+        Equal(4_194_304L, memory.Total);
+        Equal(1_048_576L, memory.Available);
+        Equal<long?>(4096, memory.HardwareCorrupted);
+        if (OperatingSystem.IsLinux())
+            Equal<int?>(1, LinuxCommands.RunAsync("/usr/bin/false", [], CancellationToken.None).GetAwaiter().GetResult()?.ExitCode);
+        Console.WriteLine("PASS: Linux devices, filesystem safety gates, SMART reports and memory counters.");
+    }
+
+    static void AssertRejected(Action action)
+    {
+        try { action(); }
+        catch (InvalidOperationException) { return; }
+        throw new InvalidOperationException("Unsafe filesystem check was accepted.");
     }
 
     static void CheckCleanup(DirectoryInfo fixture, DateTimeOffset now)

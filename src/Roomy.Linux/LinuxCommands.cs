@@ -1,10 +1,19 @@
 using System.Diagnostics;
+using System.ComponentModel;
 
 namespace Roomy.Linux;
+
+internal sealed record CommandResult(int ExitCode, string Output, string Error);
 
 static class LinuxCommands
 {
     public static async Task<string?> ReadAsync(string program, IEnumerable<string> arguments, CancellationToken ct)
+    {
+        var result = await RunAsync(program, arguments, ct);
+        return result is { ExitCode: 0 } ? result.Output : null;
+    }
+
+    public static async Task<CommandResult?> RunAsync(string program, IEnumerable<string> arguments, CancellationToken ct)
     {
         if (!File.Exists(program)) return null;
         var info = new ProcessStartInfo(program) { RedirectStandardOutput = true, RedirectStandardError = true };
@@ -17,12 +26,12 @@ static class LinuxCommands
             var output = process.StandardOutput.ReadToEndAsync(ct);
             var errors = process.StandardError.ReadToEndAsync(ct);
             await process.WaitForExitAsync(ct);
-            await errors;
-            return process.ExitCode == 0 ? await output : null;
+            return new(process.ExitCode, await output, await errors);
         }
         catch (OperationCanceledException)
         {
-            if (!process.HasExited) process.Kill();
+            try { if (!process.HasExited) process.Kill(); }
+            catch (Exception ex) when (ex is InvalidOperationException or Win32Exception) { }
             throw;
         }
     }

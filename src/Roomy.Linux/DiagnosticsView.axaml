@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Roomy.Linux.DiagnosticsView">
+  <Grid RowDefinitions="Auto,*,Auto" ColumnDefinitions="0.95*,14,1.25*" Margin="0,12,0,0">
+    <StackPanel Grid.ColumnSpan="3" Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
+      <Button Name="RefreshButton" Classes="primary" Content="Обновить данные" Click="Refresh_Click" />
+      <Button Name="CancelButton" Content="Отменить ожидание" IsVisible="False" Click="Cancel_Click" />
+    </StackPanel>
+    <Grid Grid.Row="1" RowDefinitions="*,Auto">
+      <Border Classes="panel">
+        <Grid RowDefinitions="Auto,*">
+          <TextBlock Text="Диски и разделы" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,6" />
+          <ListBox Grid.Row="1" Name="Drives" SelectionChanged="Drive_Changed">
+            <ListBox.ItemTemplate>
+              <DataTemplate><TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" /></DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Grid>
+      </Border>
+      <Border Grid.Row="1" Classes="panel" Margin="0,12,0,0">
+        <StackPanel Spacing="6">
+          <TextBlock Text="Оперативная память" FontSize="19" FontWeight="SemiBold" />
+          <TextBlock Name="MemorySummary" Classes="secondary" TextWrapping="Wrap" />
+          <Button Name="MemoryButton" Content="Тест 32 МиБ ОЗУ" IsEnabled="False" Click="Memory_Click"
+                  HorizontalAlignment="Left" Margin="0,3,0,0" />
+        </StackPanel>
+      </Border>
+    </Grid>
+    <Border Grid.Row="1" Grid.Column="2" Classes="panel">
+      <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto">
+        <TextBlock Text="Выбранное устройство" FontSize="19" FontWeight="SemiBold" />
+        <TextBlock Grid.Row="1" Name="DriveSummary" TextWrapping="Wrap" Classes="secondary" Margin="0,6,0,8" />
+        <WrapPanel Grid.Row="2">
+          <Button Name="SmartButton" Content="Читать SMART" IsEnabled="False" Click="Smart_Click" Margin="0,0,8,6" />
+          <Button Name="FsButton" Content="Проверить ext-раздел" IsEnabled="False" Click="Fs_Click" Margin="0,0,0,6" />
+        </WrapPanel>
+        <CheckBox Grid.Row="3" Name="Elevate" Content="Запросить права администратора для проверки диска"
+                  Margin="0,0,0,8" />
+        <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <SelectableTextBlock Name="Report" TextWrapping="Wrap" />
+        </ScrollViewer>
+        <TextBlock Grid.Row="5" Name="ToolHint" Classes="secondary" FontSize="12" TextWrapping="Wrap"
+                   Margin="0,8,0,0" />
+      </Grid>
+    </Border>
+    <TextBlock Grid.Row="2" Grid.ColumnSpan="3" Name="DiagnosticStatus" Classes="secondary"
+               AutomationProperties.LiveSetting="Polite" TextWrapping="Wrap" Margin="0,9,0,0" />
+  </Grid>
+</UserControl>

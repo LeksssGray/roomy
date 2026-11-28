@@ -57,7 +57,7 @@ public partial class MainWindow : Window
             _projectsReadable = false;
             Status.Text = "Не удалось прочитать локальные настройки Roomy. " + ex.Message;
         }
-        Closed += (_, _) => { _lifetime.Cancel(); _lifetime.Dispose(); };
+        Closed += (_, _) => { Diagnostics.Stop(); _lifetime.Cancel(); _lifetime.Dispose(); };
         if (smoke) Opened += async (_, _) => await SmokeAsync();
     }
 
@@ -72,9 +72,11 @@ public partial class MainWindow : Window
             if (_current?.Size != 5 || Directories.ItemCount != 1) throw new InvalidOperationException("Disk view did not display the fixture.");
             await LoadApplicationsAsync();
             if (Applications.ItemCount == 0) throw new InvalidOperationException("The app view did not load the host package list.");
-            if (Navigation.Items.Count != 4 || !CacheScanButton.IsEnabled || CacheRemoveButton.IsEnabled)
+            if (Navigation.Items.Count != 5 || !CacheScanButton.IsEnabled || CacheRemoveButton.IsEnabled)
                 throw new InvalidOperationException("Cleanup view did not initialize with deletion disabled.");
-            Console.WriteLine("PASS: Avalonia window, scan rendering, application list and cleanup view.");
+            await Diagnostics.RefreshAsync();
+            if (!Diagnostics.LoadedData) throw new InvalidOperationException("Diagnostics did not load Linux kernel data.");
+            Console.WriteLine("PASS: Avalonia window, scan rendering, application list, cleanup view and Linux diagnostics.");
             Close();
         }
         catch (Exception ex)
@@ -173,8 +175,9 @@ public partial class MainWindow : Window
 
     async void Navigation_Changed(object? sender, SelectionChangedEventArgs e)
     {
-        if (Navigation is not null && e.Source == Navigation && Navigation.SelectedIndex == 1 && !_inventoryLoaded)
-            await LoadApplicationsAsync();
+        if (Navigation is null || e.Source != Navigation) return;
+        if (Navigation.SelectedIndex == 1 && !_inventoryLoaded) await LoadApplicationsAsync();
+        if (Navigation.SelectedIndex == 3 && Diagnostics is not null && !Diagnostics.LoadedData) await Diagnostics.RefreshAsync();
     }
 
     async void Refresh_Click(object? sender, RoutedEventArgs e) => await LoadApplicationsAsync();

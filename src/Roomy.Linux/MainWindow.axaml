@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Roomy.Linux"
         x:Class="Roomy.Linux.MainWindow"
         Title="Roomy для Linux" Width="1140" Height="750" MinWidth="850" MinHeight="565"
         WindowStartupLocation="CenterScreen" Background="#111113">
@@ -156,6 +157,9 @@
           <Button Grid.Row="2" Name="CacheRemoveButton" Content="Удалить выбранное…" IsEnabled="False"
                   Click="CacheRemove_Click" Margin="0,12,0,0" />
         </Grid>
+      </TabItem>
+      <TabItem Header="Диагностика">
+        <local:DiagnosticsView Name="Diagnostics" />
       </TabItem>
       <TabItem Name="SettingsTab" Header="Настройки">
         <Border Classes="panel" VerticalAlignment="Top" Margin="0,12,0,0" MaxWidth="670" HorizontalAlignment="Left">

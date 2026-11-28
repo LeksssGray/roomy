@@ -23,7 +23,7 @@ jobs:
   packages:
     runs-on: ubuntu-24.04
     env:
-      LINUX_VERSION: '0.2.0'
+      LINUX_VERSION: '0.3.0'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -32,13 +32,20 @@ jobs:
       - name: Build and verify Linux packages
         run: |
           sudo apt-get update
-          sudo apt-get install -y xvfb xauth desktop-file-utils libfontconfig1 libfreetype6 libx11-6 libice6 libsm6 libxext6 libxrender1 libxi6 libxrandr2 libxcb1 libxkbcommon0
+          sudo apt-get install -y xvfb xauth desktop-file-utils e2fsprogs memtester libfontconfig1 libfreetype6 libx11-6 libice6 libsm6 libxext6 libxrender1 libxi6 libxrandr2 libxcb1 libxkbcommon0
           sh tools/build-linux.sh artifacts/linux "$LINUX_VERSION"
           tar -xzf artifacts/linux/Roomy-Linux-x64.tar.gz -C "$RUNNER_TEMP"
           portable="$RUNNER_TEMP/Roomy-Linux-x64/roomy"
           "$portable" --self-test
           "$portable" --probe
           xvfb-run -a timeout 60 "$portable" --smoke-ui
+          image="$RUNNER_TEMP/roomy-ext4.img"
+          truncate -s 16M "$image"
+          mkfs.ext4 -q -F "$image"
+          before=$(sha256sum "$image")
+          e2fsck -f -n "$image"
+          test "$(sha256sum "$image")" = "$before"
+          timeout 120 memtester 32M 1
 
           sudo apt-get install -y "./artifacts/linux/roomy_${LINUX_VERSION}_amd64.deb"
           test "$(dpkg-query -W -f='${db:Status-Status}' roomy)" = installed
@@ -83,6 +90,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create linux-v0.2.0 dist/Roomy-Linux-x64.tar.gz dist/roomy_0.2.0_amd64.deb \
-            --target "$GITHUB_SHA" --prerelease --latest=false --title "Roomy 0.2.0 для Linux" \
-            --notes "Выборочная очистка пользовательского кэша с предпросмотром, еженедельные уведомления о кэше и переход к штатному удалению через APT, Flatpak и Steam."
+          gh release create linux-v0.3.0 dist/Roomy-Linux-x64.tar.gz dist/roomy_0.3.0_amd64.deb \
+            --target "$GITHUB_SHA" --prerelease --latest=false --title "Roomy 0.3.0 для Linux" \
+            --notes "Диагностика Linux: список дисков и разделов, SMART, состояние TRIM, проверка размонтированных ext-разделов в режиме чтения, статистика и короткий тест оперативной памяти."
