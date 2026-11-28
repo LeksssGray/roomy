@@ -1,10 +1,12 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Text.Json;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Layout;
 using Avalonia.Platform.Storage;
 using Roomy.Core;
 
@@ -21,6 +23,11 @@ public partial class MainWindow : Window
     List<ProjectLink> _links = [];
     bool _inventoryLoaded;
     bool _projectsReadable = true;
+    bool _cleanupBusy;
+    bool _removalBusy;
+    CacheSnapshot? _cachePreview;
+    CacheChoice[] _cacheChoices = [];
+    (string Id, string Name, LinuxFolder[] Folders)? _previousRemoval;
 
     public MainWindow() : this(new LinuxProfile(false), false) { }
 
@@ -28,7 +35,8 @@ public partial class MainWindow : Window
     {
         _profile = profile;
         InitializeComponent();
-        Edition.Text = profile.Installed ? "Linux · 0.1.0" : "Linux Portable · 0.1.0";
+        var version = typeof(MainWindow).Assembly.GetName().Version?.ToString(3);
+        Edition.Text = (profile.Installed ? "Linux · " : "Linux Portable · ") + version;
         SettingsTab.IsVisible = profile.Installed;
         var targets = new List<ScanTarget> { new("Домашняя папка", LinuxProfile.Home), new("Кэш пользователя", LinuxProfile.Cache) };
         targets.AddRange(LinuxMounts.ScanTargets(LinuxMounts.Read()).Select(mount => new ScanTarget(mount.Label, mount.Path)));
@@ -37,7 +45,12 @@ public partial class MainWindow : Window
         try
         {
             _links = profile.ReadProjects();
-            BackgroundOption.IsChecked = profile.Installed && profile.ReadSettings().Background;
+            if (profile.Installed)
+            {
+                var settings = profile.ReadSettings();
+                BackgroundOption.IsChecked = settings.Background;
+                WeeklyOption.IsChecked = settings.WeeklyCache;
+            }
         }
         catch (Exception ex) when (ex is JsonException || IsFileError(ex))
         {
@@ -59,7 +72,9 @@ public partial class MainWindow : Window
             if (_current?.Size != 5 || Directories.ItemCount != 1) throw new InvalidOperationException("Disk view did not display the fixture.");
             await LoadApplicationsAsync();
             if (Applications.ItemCount == 0) throw new InvalidOperationException("The app view did not load the host package list.");
-            Console.WriteLine("PASS: Avalonia window, scan rendering and application list.");
+            if (Navigation.Items.Count != 4 || !CacheScanButton.IsEnabled || CacheRemoveButton.IsEnabled)
+                throw new InvalidOperationException("Cleanup view did not initialize with deletion disabled.");
+            Console.WriteLine("PASS: Avalonia window, scan rendering, application list and cleanup view.");
             Close();
         }
         catch (Exception ex)
@@ -175,6 +190,23 @@ public partial class MainWindow : Window
             _apps = await Task.Run(() => LinuxInventory.ReadAsync(token), token);
             _inventoryLoaded = true;
             ApplyFilter();
+            if (_previousRemoval is { } previous)
+            {
+                if (_apps.Any(app => app.Id == previous.Id))
+                    Status.Text = $"«{previous.Name}» ещё в списке. Завершите удаление и обновите список.";
+                else
+                {
+                    var remaining = previous.Folders.Where(folder => Directory.Exists(folder.Path)).ToArray();
+                    Status.Text = $"«{previous.Name}» больше не найдена. Сохранилось известных папок: {remaining.Length}.";
+                    if (remaining.Length > 0)
+                    {
+                        Applications.SelectedItem = null;
+                        ApplicationTitle.Text = "Остатки · " + previous.Name;
+                        RelatedFolders.ItemsSource = remaining;
+                    }
+                    _previousRemoval = null;
+                }
+            }
         }
         catch (OperationCanceledException) { }
         catch (Exception ex) when (IsFileError(ex) || ex is Win32Exception)
@@ -210,6 +242,7 @@ public partial class MainWindow : Window
         ApplicationTitle.Text = app?.Name ?? "Выберите программу";
         ApplicationSummary.Text = app is null ? "" : string.Join(" · ", new[] { app.Source, app.Version, app.SizeText }.Where(s => s.Length > 0));
         ProjectButton.IsEnabled = UnlinkButton.IsEnabled = app != null && _projectsReadable;
+        RemoveAppButton.IsEnabled = !_removalBusy && app?.RemovalTarget is not null;
         if (app is null || _lifetime.IsCancellationRequested) return;
         using var details = CancellationTokenSource.CreateLinkedTokenSource(_lifetime.Token);
         _details = details;
@@ -232,7 +265,7 @@ public partial class MainWindow : Window
     async Task OpenRelatedAsync()
     {
         if (RelatedFolders.SelectedItem is not LinuxFolder folder) return;
-        if (folder.Title.StartsWith("Файлы пакета ", StringComparison.Ordinal))
+        if (folder.IsSharedPackageFolder)
         {
             try { LinuxCommands.OpenFolder(folder.Path); }
             catch (Win32Exception ex) { Status.Text = "Не удалось открыть файловый менеджер. " + ex.Message; }
@@ -247,14 +280,14 @@ public partial class MainWindow : Window
         if (Applications.SelectedItem is not LinuxApplication app || !_projectsReadable) return;
         var path = await PickFolderAsync("Выберите папку проекта");
         if (path is null) return;
-        var link = new ProjectLink(app.Id, path);
+        var link = new ProjectLink(app.ProjectId, path);
         if (!_links.Contains(link)) await SaveLinksAsync([.._links, link]);
     }
 
     async void Unlink_Click(object? sender, RoutedEventArgs e)
     {
         if (Applications.SelectedItem is not LinuxApplication app || RelatedFolders.SelectedItem is not LinuxFolder folder) return;
-        var link = new ProjectLink(app.Id, folder.Path);
+        var link = new ProjectLink(app.ProjectId, folder.Path);
         if (_links.Contains(link)) await SaveLinksAsync(_links.Where(item => item != link).ToList());
         else Status.Text = "Выберите папку с ручной привязкой.";
     }
@@ -265,19 +298,147 @@ public partial class MainWindow : Window
         catch (Exception ex) when (IsFileError(ex)) { Status.Text = "Не удалось сохранить привязку. " + ex.Message; }
     }
 
-    void Settings_Click(object? sender, RoutedEventArgs e)
+    async void RemoveApp_Click(object? sender, RoutedEventArgs e)
     {
-        var enabled = BackgroundOption.IsChecked == true;
+        if (_removalBusy || Applications.SelectedItem is not LinuxApplication { RemovalTarget: not null } app) return;
+        _removalBusy = true;
+        RemoveAppButton.IsEnabled = false;
         try
         {
-            _profile.SetBackground(enabled);
-            if (enabled)
+            using var preview = CancellationTokenSource.CreateLinkedTokenSource(_lifetime.Token);
+            preview.CancelAfter(TimeSpan.FromSeconds(20));
+            var request = await LinuxRemoval.PrepareAsync(app, preview.Token);
+            if (!ReferenceEquals(Applications.SelectedItem, app) || Navigation.SelectedIndex != 1) return;
+            if (!await ConfirmAsync("Удаление приложения", $"«{app.Name}»\n\n{request.Explanation}", "Открыть удаление")) return;
+            LinuxRemoval.Open(request);
+            var folders = (RelatedFolders.ItemsSource as IEnumerable<LinuxFolder> ?? [])
+                .Where(folder => !folder.IsProject && !folder.IsSharedPackageFolder).ToArray();
+            _previousRemoval = (app.Id, app.Name, folders);
+            Status.Text = "Завершите действие в пакетном менеджере или Steam, затем обновите список Roomy.";
+        }
+        catch (OperationCanceledException) { Status.Text = "Истекло время подготовки удаления."; }
+        catch (Exception ex) when (IsFileError(ex) || ex is Win32Exception or InvalidOperationException)
+        {
+            Status.Text = "Не удалось открыть удаление. " + ex.Message;
+        }
+        finally
+        {
+            _removalBusy = false;
+            RemoveAppButton.IsEnabled = (Applications.SelectedItem as LinuxApplication)?.RemovalTarget is not null;
+        }
+    }
+
+    async void CacheScan_Click(object? sender, RoutedEventArgs e)
+    {
+        if (_cleanupBusy) return;
+        SetCleanupBusy(true);
+        _cachePreview = null;
+        _cacheChoices = [];
+        CacheGroups.ItemsSource = _cacheChoices;
+        Status.Text = "Проверяем известные каталоги кэша…";
+        try
+        {
+            var ct = _lifetime.Token;
+            _cachePreview = await Task.Run(() => CacheCleanup.Scan(LinuxProfile.Cache, DateTimeOffset.UtcNow, ct), ct);
+            _cacheChoices = _cachePreview.Groups.Select(group => new CacheChoice(group)).ToArray();
+            CacheGroups.ItemsSource = _cacheChoices;
+            Status.Text = _cacheChoices.Length == 0 ? "Старых файлов в известных каталогах кэша не найдено."
+                : $"Найдено {Format.Bytes(_cachePreview.Bytes)}. Выберите категории." +
+                  (_cachePreview.Limited ? " Достигнут предел одной проверки." : "") +
+                  (!CacheCleanup.CanRemove ? " Очистка доступна от обычного пользователя." : "");
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex) when (IsFileError(ex)) { Status.Text = "Не удалось проверить кэш. " + ex.Message; }
+        finally { SetCleanupBusy(false); }
+    }
+
+    async void CacheRemove_Click(object? sender, RoutedEventArgs e)
+    {
+        if (_cleanupBusy || _cachePreview is not { } preview || !CacheCleanup.CanRemove) return;
+        var selected = _cacheChoices.Where(group => group.Selected).Select(group => group.Group).ToArray();
+        if (selected.Length == 0) { Status.Text = "Отметьте хотя бы одну категорию."; return; }
+        SetCleanupBusy(true);
+        try
+        {
+            var size = Format.Bytes(selected.Sum(group => group.Bytes));
+            var count = selected.Sum(group => group.Entries.Count);
+            if (!await ConfirmAsync("Очистка кэша", $"Удалить выбранные файлы кэша ({count:N0}, {size})? Файлы будут удалены без помещения в корзину.", "Удалить")) return;
+            var names = selected.Select(group => group.Name).ToHashSet(StringComparer.Ordinal);
+            var ct = _lifetime.Token;
+            _cachePreview = null;
+            _cacheChoices = [];
+            CacheGroups.ItemsSource = _cacheChoices;
+            Status.Text = "Удаляем выбранные файлы…";
+            var result = await Task.Run(() => CacheCleanup.Remove(preview, names, DateTimeOffset.UtcNow, ct), ct);
+            Status.Text = $"Удалено файлов: {result.Removed:N0} ({Format.Bytes(result.Bytes)}). Пропущено: {result.Skipped:N0}.";
+        }
+        catch (OperationCanceledException) { }
+        catch (Exception ex) when (IsFileError(ex) || ex is InvalidOperationException)
+        {
+            Status.Text = "Не удалось завершить очистку. " + ex.Message;
+        }
+        finally { SetCleanupBusy(false); }
+    }
+
+    void SetCleanupBusy(bool busy)
+    {
+        _cleanupBusy = busy;
+        CacheScanButton.IsEnabled = CacheGroups.IsEnabled = !busy;
+        CacheRemoveButton.IsEnabled = !busy && _cacheChoices.Length > 0 && CacheCleanup.CanRemove;
+    }
+
+    internal Task<bool> ConfirmAsync(string title, string message, string confirmText)
+    {
+        var dialog = new Window
+        {
+            Title = title, Width = 510, SizeToContent = SizeToContent.Height, CanResize = false,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+        };
+        var cancel = new Button { Content = "Отмена", IsCancel = true };
+        var confirm = new Button { Content = confirmText };
+        cancel.Click += (_, _) => dialog.Close(false);
+        confirm.Click += (_, _) => dialog.Close(true);
+        dialog.Content = new StackPanel
+        {
+            Margin = new Thickness(22), Spacing = 15,
+            Children =
+            {
+                new ScrollViewer
+                {
+                    MaxHeight = 280, Content = new TextBlock { Text = message, TextWrapping = Avalonia.Media.TextWrapping.Wrap },
+                },
+                new StackPanel
+                {
+                    Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right,
+                    Spacing = 8, Children = { cancel, confirm },
+                },
+            },
+        };
+        return dialog.ShowDialog<bool>(this);
+    }
+
+    internal sealed class CacheChoice(CacheGroup group)
+    {
+        internal CacheGroup Group => group;
+        public string Name => group.Name;
+        public string Details => $"{Format.Bytes(group.Bytes)} · {group.Entries.Count:N0} файлов";
+        public bool Selected { get; set; }
+    }
+
+    void Settings_Click(object? sender, RoutedEventArgs e)
+    {
+        var lowSpace = BackgroundOption.IsChecked == true;
+        var weekly = WeeklyOption.IsChecked == true;
+        try
+        {
+            _profile.SetBackground(lowSpace, weekly);
+            if (lowSpace || weekly)
             {
                 var info = new ProcessStartInfo("/usr/bin/roomy");
                 info.ArgumentList.Add("--background");
                 using var process = Process.Start(info);
             }
-            Status.Text = enabled ? "Автозапуск и проверка свободного места включены." : "Автозапуск и проверка свободного места отключены.";
+            Status.Text = lowSpace || weekly ? "Выбранные фоновые проверки включены." : "Автозапуск и фоновые проверки отключены.";
         }
         catch (Exception ex) when (IsFileError(ex) || ex is Win32Exception) { Status.Text = "Не удалось применить настройки. " + ex.Message; }
     }

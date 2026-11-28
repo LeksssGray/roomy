@@ -4,7 +4,7 @@ set -eu
 repo=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 output=${1:-"$repo/artifacts/linux"}
 case "$output" in /*) ;; *) output="$(pwd)/$output" ;; esac
-version=${2:-0.1.0}
+version=${2:-0.2.0}
 if ! printf '%s\n' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
     printf '%s\n' 'Expected a numeric version such as 0.1.0.' >&2
     exit 2
@@ -52,6 +52,7 @@ Maintainer: Roomy contributors <noreply@users.noreply.github.com>
 Installed-Size: $installed_size
 Depends: libc6 (>= 2.35), ca-certificates, libgcc-s1, libstdc++6, zlib1g, libssl3t64 | libssl3, libicu78 | libicu77 | libicu76 | libicu74 | libicu72 | libicu70, libgssapi-krb5-2, libbrotli1, tzdata, libfontconfig1, libfreetype6, libx11-6, libice6, libsm6, libxext6, libxrender1, libxi6, libxrandr2, libxcb1, libxkbcommon0
 Recommends: xdg-utils, libnotify-bin
+Suggests: sudo, x-terminal-emulator
 Homepage: https://github.com/LeksssGray/roomy
 Description: Disk and application space analyzer
  Analyzes folders and displays installed applications and related data.

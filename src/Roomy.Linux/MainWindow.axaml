@@ -123,13 +123,38 @@
                     </DataTemplate>
                   </ListBox.ItemTemplate>
                 </ListBox>
-                <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="8" Margin="0,10,0,0">
-                  <Button Name="ProjectButton" Content="Привязать проект…" IsEnabled="False" Click="Project_Click" />
-                  <Button Name="UnlinkButton" Content="Отвязать" IsEnabled="False" Click="Unlink_Click" />
-                </StackPanel>
+                <WrapPanel Grid.Row="3" Margin="0,10,0,0">
+                  <Button Name="ProjectButton" Content="Привязать проект…" IsEnabled="False" Click="Project_Click" Margin="0,0,8,5" />
+                  <Button Name="UnlinkButton" Content="Отвязать" IsEnabled="False" Click="Unlink_Click" Margin="0,0,8,5" />
+                  <Button Name="RemoveAppButton" Content="Удалить…" IsEnabled="False" Click="RemoveApp_Click" Margin="0,0,8,5" />
+                </WrapPanel>
               </Grid>
             </Border>
           </Grid>
+        </Grid>
+      </TabItem>
+      <TabItem Header="Очистка">
+        <Grid RowDefinitions="Auto,*,Auto" Margin="0,12,0,0">
+          <StackPanel Spacing="8" Margin="0,0,0,12">
+            <TextBlock Text="Пользовательский кэш" FontSize="22" FontWeight="SemiBold" />
+            <TextBlock Classes="secondary" TextWrapping="Wrap"
+                       Text="Roomy ищет файлы старше двух суток в известных каталогах кэша. Выберите категории после проверки." />
+            <Button Name="CacheScanButton" Classes="primary" Content="Проверить кэш" Click="CacheScan_Click" />
+          </StackPanel>
+          <Border Grid.Row="1" Classes="panel">
+            <ListBox Name="CacheGroups">
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <Grid ColumnDefinitions="*,Auto" Margin="0,3">
+                    <CheckBox Content="{Binding Name}" IsChecked="{Binding Selected, Mode=TwoWay}" />
+                    <TextBlock Grid.Column="1" Text="{Binding Details}" Classes="secondary" VerticalAlignment="Center" />
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Border>
+          <Button Grid.Row="2" Name="CacheRemoveButton" Content="Удалить выбранное…" IsEnabled="False"
+                  Click="CacheRemove_Click" Margin="0,12,0,0" />
         </Grid>
       </TabItem>
       <TabItem Name="SettingsTab" Header="Настройки">
@@ -137,8 +162,9 @@
           <StackPanel Spacing="10">
             <TextBlock FontSize="21" FontWeight="SemiBold" Text="Фоновые проверки" />
             <CheckBox Name="BackgroundOption" Content="Запускать Roomy при входе и проверять свободное место" />
+            <CheckBox Name="WeeklyOption" Content="Запускать Roomy при входе и проверять кэш раз в неделю" />
             <TextBlock TextWrapping="Wrap" Classes="secondary"
-                       Text="Roomy проверяет свободное место каждые 30 минут и уведомляет, если осталось меньше 10 ГБ. Проверка работает в сеансе пользователя." />
+                       Text="Проверка места выполняется каждые 30 минут. Roomy уведомляет при остатке меньше 10 ГБ или когда находит от 1 ГБ старого кэша." />
             <Button Click="Settings_Click" Classes="primary" Content="Сохранить" />
           </StackPanel>
         </Border>

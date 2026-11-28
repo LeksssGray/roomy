@@ -17,6 +17,14 @@ static class LinuxChecks
             {
                 var details = LinuxInventory.DetailsAsync(app, [], CancellationToken.None).GetAwaiter().GetResult();
                 if (details.Folders.Count == 0) throw new InvalidOperationException("dpkg-query did not return bash package paths.");
+                Equal<string?>(null, app.RemovalTarget);
+            }
+            if (profile.Installed && apps.Any(app => app.Identifier == "roomy"))
+            {
+                using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(15));
+                var plan = LinuxCommands.ReadAsync("/usr/bin/apt-get", LinuxRemoval.AptArguments("roomy", simulate: true),
+                    timeout.Token).GetAwaiter().GetResult();
+                Equal(true, plan is not null && LinuxRemoval.AptRemovals(plan).Contains("roomy"));
             }
         }
         Console.WriteLine($"Installed edition: {profile.Installed}. Mounts: {mounts.Count}; packages and games: {apps.Count}.");
@@ -37,11 +45,20 @@ static class LinuxChecks
         Equal("/media/Project Drive", mounts[2].Path);
         Equal(2, LinuxMounts.ScanTargets(mounts).Count());
         Equal(2, LinuxMounts.Boundaries(mounts, "/").Count);
-        var applications = LinuxInventory.ParseDebian("installed\tcode\t1.2\t500\nconfig-files\tremoved\t1\t90").ToArray();
-        Equal(1, applications.Length);
+        var applications = LinuxInventory.ParseDebian(
+            "installed\tcode\t1.2\t500\t\t\toptional\ninstalled\tbash\t1\t90\tyes\t\trequired\nconfig-files\tremoved\t1\t90\t\t\toptional").ToArray();
+        Equal(2, applications.Length);
         Equal<long?>(512000, applications[0].Estimate);
-        var flatpak = LinuxInventory.ParseFlatpak("org.example.Editor\tEditor\t1.2\tuser\t5.4 MB\n").Single();
+        Equal("code", applications[0].RemovalTarget);
+        Equal<string?>(null, applications[1].RemovalTarget);
+        var flatpak = LinuxInventory.ParseFlatpak("org.example.Editor\tEditor\t1.2\tuser\t5.4 MB\torg.example.Editor/x86_64/stable\n").Single();
         Equal<long?>(5_400_000, flatpak.Estimate);
+        Equal("app/org.example.Editor/x86_64/stable", flatpak.RemovalTarget);
+        Equal("flatpak:user:org.example.Editor", flatpak.ProjectId);
+        Equal<string?>(null, LinuxRemoval.FlatpakReference("org.example.Editor", "app/org.other.Editor/x86_64/stable"));
+        Equal(true, LinuxRemoval.AptArguments("roomy", simulate: true).Contains("-s"));
+        Equal(false, LinuxRemoval.AptArguments("roomy", simulate: false).Contains("-y"));
+        Equal("roomy:amd64,related", string.Join(',', LinuxRemoval.AptRemovals("Remv roomy:amd64 [0.1.0]\nRemv related [1.0]\nRemv ")));
 
         var fixture = Directory.CreateTempSubdirectory("roomy-linux-test-");
         try
@@ -77,11 +94,68 @@ static class LinuxChecks
             installed.SetBackground(false);
             Equal(false, installed.ReadSettings().Background);
             Equal(false, File.Exists(autostart));
+            installed.SetBackground(false, weeklyCache: true);
+            Equal(true, installed.ReadSettings().Enabled);
+            Equal(true, File.Exists(autostart));
+            var now = DateTimeOffset.UtcNow;
+            var state = new LinuxBackgroundState(now, now);
+            installed.SaveBackgroundState(state);
+            Equal(state, installed.ReadBackgroundState());
+            Equal(false, BackgroundChecks.CacheIsDue(state, now.AddDays(6)));
+            Equal(true, BackgroundChecks.CacheIsDue(state, now.AddDays(7)));
+            Equal(false, BackgroundChecks.CanNotify(state, now.AddHours(23)));
+            if (OperatingSystem.IsLinux()) CheckCleanup(fixture, now);
         }
         finally { fixture.Delete(recursive: true); }
 
         Console.WriteLine("PASS: disk scan, mount boundaries, package formats, workspace discovery, project links and XDG autostart.");
         return 0;
+    }
+
+    static void CheckCleanup(DirectoryInfo fixture, DateTimeOffset now)
+    {
+        var cache = fixture.CreateSubdirectory("cache");
+        var normal = cache.CreateSubdirectory("thumbnails/normal");
+        var large = cache.CreateSubdirectory("thumbnails/large");
+        var pip = cache.CreateSubdirectory("pip/wheels");
+        var outside = fixture.CreateSubdirectory("outside");
+        string Write(DirectoryInfo directory, string name)
+        {
+            var file = Path.Combine(directory.FullName, name);
+            File.WriteAllText(file, "existing payload");
+            File.SetLastWriteTimeUtc(file, now.UtcDateTime.AddDays(-3));
+            return file;
+        }
+        var old = Write(normal, "old.png");
+        var changed = Write(normal, "changed.png");
+        var recent = Write(normal, "fresh.png");
+        File.SetLastWriteTimeUtc(recent, now.UtcDateTime);
+        var redirected = Write(large, "redirected.png");
+        var unselected = Write(pip, "unselected.whl");
+        var outsideFile = Write(outside, "redirected.png");
+        _ = Write(cache, "unknown.png");
+        File.CreateSymbolicLink(Path.Combine(normal.FullName, "file-link"), outsideFile);
+        Directory.CreateSymbolicLink(Path.Combine(normal.FullName, "dir-link"), outside.FullName);
+        var hardlink = Path.Combine(normal.FullName, "hardlink.png");
+        var linkResult = LinuxCommands.ReadAsync("/usr/bin/ln", [outsideFile, hardlink], CancellationToken.None).GetAwaiter().GetResult();
+        if (linkResult is null) throw new InvalidOperationException("Could not create the hard-link fixture.");
+        var preview = CacheCleanup.Scan(cache.FullName, now, CancellationToken.None);
+        var thumbs = preview.Groups.Single(group => group.Name == "Миниатюры");
+        Equal(3, thumbs.Entries.Count);
+        Equal(2, preview.Groups.Count);
+        if (!CacheCleanup.CanRemove) return;
+        File.AppendAllText(changed, " changed after preview");
+        var moved = Path.Combine(fixture.FullName, "moved-after-preview");
+        Directory.Move(large.FullName, moved);
+        Directory.CreateSymbolicLink(large.FullName, outside.FullName);
+        var result = CacheCleanup.Remove(preview, new HashSet<string>(StringComparer.Ordinal) { thumbs.Name }, now, CancellationToken.None);
+        Equal(1, result.Removed);
+        Equal(2, result.Skipped);
+        Equal(false, File.Exists(old));
+        Equal(true, File.Exists(changed) && File.Exists(recent) && File.Exists(unselected) &&
+            File.Exists(redirected) && File.Exists(Path.Combine(moved, "redirected.png")) &&
+            File.Exists(outsideFile) && File.Exists(hardlink) && File.Exists(Path.Combine(cache.FullName, "unknown.png")));
+        Console.WriteLine("PASS: selective cache cleanup skips recent, changed, unknown, symbolic and hard-linked files.");
     }
 
     static void AssertCancelled(string path)

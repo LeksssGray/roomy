@@ -5,26 +5,28 @@ using Roomy.Core;
 
 namespace Roomy.Linux;
 
-public sealed record LinuxFolder(string Title, string Path);
+public sealed record LinuxFolder(string Title, string Path, bool IsProject = false, bool IsSharedPackageFolder = false);
 public sealed record LinuxApplication(string Id, string Name, string Version, string Source, long? Estimate,
     string Identifier, string Installation, IReadOnlyList<LinuxFolder> Folders)
 {
     public string Caption => $"{Name} · {Source}";
     public string SizeText => Estimate is { } bytes ? "≈ " + Format.Bytes(bytes) : "Нет оценки";
+    public string ProjectId => Source == LinuxInventory.Flatpak ? $"flatpak:{Installation}:{Identifier}" : Id;
+    public string? RemovalTarget { get; init; }
 }
 
 static class LinuxInventory
 {
-    const string Debian = "APT / dpkg";
-    const string Flatpak = "Flatpak";
-    const string Steam = "Steam";
-    const string DebianList = "${db:Status-Status}\t${binary:Package}\t${Version}\t${Installed-Size}\n";
+    internal const string Debian = "APT / dpkg";
+    internal const string Flatpak = "Flatpak";
+    internal const string Steam = "Steam";
+    const string DebianList = "${db:Status-Status}\t${binary:Package}\t${Version}\t${Installed-Size}\t${Essential}\t${Protected}\t${Priority}\n";
 
     public static async Task<List<LinuxApplication>> ReadAsync(CancellationToken ct)
     {
         var dpkg = LinuxCommands.ReadAsync("/usr/bin/dpkg-query", ["-W", "-f=" + DebianList], ct);
         var flatpak = LinuxCommands.ReadAsync("/usr/bin/flatpak",
-            ["list", "--app", "--columns=application,name,version,installation,size"], ct);
+            ["list", "--app", "--columns=application,name,version,installation,size,ref"], ct);
         var steam = ReadSteam(ct);
         await Task.WhenAll(dpkg, flatpak);
         return ParseDebian((await dpkg) ?? "").Concat(ParseFlatpak((await flatpak) ?? "")).Concat(steam)
@@ -37,11 +39,13 @@ static class LinuxInventory
         foreach (var line in output.Split('\n', StringSplitOptions.RemoveEmptyEntries))
         {
             var fields = line.TrimEnd('\r').Split('\t');
-            if (fields.Length != 4 || fields[0] != "installed" ||
-                !Regex.IsMatch(fields[1], "^[a-z0-9][a-z0-9.+-]*(?::[a-z0-9-]+)?$")) continue;
+            if (fields.Length != 7 || fields[0] != "installed" || !LinuxRemoval.IsDebianName(fields[1])) continue;
             yield return new("deb:" + fields[1], fields[1], fields[2], Debian,
                 long.TryParse(fields[3], out var kb) && kb is >= 0 and <= long.MaxValue / 1024 ? kb * 1024 : null,
-                fields[1], "", []);
+                fields[1], "", [])
+            {
+                RemovalTarget = fields[4] == "yes" || fields[5] == "yes" || fields[6] == "required" ? null : fields[1],
+            };
         }
     }
 
@@ -51,9 +55,13 @@ static class LinuxInventory
         {
             var fields = line.TrimEnd('\r').Split('\t');
             if (fields.Length < 5 || !Regex.IsMatch(fields[0], "^[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+){2,}$")) continue;
-            yield return new($"flatpak:{fields[3]}:{fields[0]}", fields[1].Length > 0 ? fields[1] : fields[0],
+            var reference = fields.Length > 5 ? LinuxRemoval.FlatpakReference(fields[0], fields[5]) : null;
+            yield return new($"flatpak:{fields[3]}:{reference ?? fields[0]}", fields[1].Length > 0 ? fields[1] : fields[0],
                 fields[2], Flatpak, FlatpakSize(fields[4]), fields[0], fields[3],
-                [new("Данные Flatpak", Path.Combine(LinuxProfile.Home, ".var/app", fields[0]))]);
+                [new("Данные Flatpak", Path.Combine(LinuxProfile.Home, ".var/app", fields[0]))])
+            {
+                RemovalTarget = reference,
+            };
         }
     }
 
@@ -102,7 +110,10 @@ static class LinuxInventory
                 games.Add(new("steam:" + id, name, "", Steam, long.TryParse(Field("SizeOnDisk"), out var bytes) && bytes > 0 ? bytes : null,
                     id, "", [new("Папка игры", path),
                         new("Кэш шейдеров", Path.Combine(library, "steamapps/shadercache", id)),
-                        new("Префикс Proton", Path.Combine(library, "steamapps/compatdata", id))]));
+                        new("Префикс Proton", Path.Combine(library, "steamapps/compatdata", id))])
+                {
+                    RemovalTarget = id,
+                });
             }
         }
         return games;
@@ -134,7 +145,7 @@ static class LinuxInventory
             foreach (var group in installedFiles.GroupBy(p => p.StartsWith("/usr/share/", StringComparison.Ordinal) ? "/usr/share" :
                          p.StartsWith("/usr/lib/", StringComparison.Ordinal) ? "/usr/lib" : Path.GetDirectoryName(p) ?? "/")
                          .OrderByDescending(g => g.Count()).Take(8))
-                folders.Add(new($"Файлы пакета в каталоге ({group.Count()})", group.Key));
+                folders.Add(new($"Файлы пакета в каталоге ({group.Count()})", group.Key, IsSharedPackageFolder: true));
             packageDetails = installedFiles.Count > 0
                 ? $"Файлы пакета: {installedFiles.Count:N0}, измерено {Format.Bytes(measured)}." : "";
         }
@@ -142,7 +153,7 @@ static class LinuxInventory
         {
             var scope = app.Installation switch { "user" => "--user", "system" => "--system", _ => "--installation=" + app.Installation };
             var path = (await LinuxCommands.ReadAsync("/usr/bin/flatpak",
-                ["info", "--show-location", scope, app.Identifier], ct))?.Trim();
+                ["info", "--show-location", scope, app.RemovalTarget ?? app.Identifier], ct))?.Trim();
             if (path is not null && Path.IsPathFullyQualified(path)) folders.Add(new("Папка установки Flatpak", path));
         }
 
@@ -165,9 +176,10 @@ static class LinuxInventory
                 _ => Path.Combine(LinuxProfile.Config, "Code"),
             };
             foreach (var path in ReadWorkspaceFolders(Path.Combine(profile, "User/workspaceStorage"), ct))
-                folders.Add(new("Рабочая область VS Code", path));
+                folders.Add(new("Рабочая область VS Code", path, IsProject: true));
         }
-        folders.AddRange(links.Where(link => link.ApplicationId == app.Id).Select(link => new LinuxFolder("Ручная привязка проекта", link.Path)));
+        folders.AddRange(links.Where(link => link.ApplicationId == app.ProjectId)
+            .Select(link => new LinuxFolder("Ручная привязка проекта", link.Path, IsProject: true)));
         return (folders.Where(folder => Directory.Exists(folder.Path)).DistinctBy(folder => folder.Path, StringComparer.Ordinal).ToArray(), packageDetails);
     }
 

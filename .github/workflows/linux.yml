@@ -23,7 +23,7 @@ jobs:
   packages:
     runs-on: ubuntu-24.04
     env:
-      LINUX_VERSION: '0.1.0'
+      LINUX_VERSION: '0.2.0'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -53,6 +53,7 @@ jobs:
             apt-get update
             DEBIAN_FRONTEND=noninteractive apt-get install -y /packages/roomy_*_amd64.deb xvfb xauth
             roomy --self-test
+            runuser -u nobody -- roomy --self-test
             roomy --probe
             xvfb-run -a timeout 60 roomy --smoke-ui
             apt-get remove -y roomy
@@ -82,6 +83,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create linux-v0.1.0 dist/Roomy-Linux-x64.tar.gz dist/roomy_0.1.0_amd64.deb \
-            --target "$GITHUB_SHA" --prerelease --latest=false --title "Roomy 0.1.0 для Linux" \
-            --notes "Первая версия для Linux x64. Карта диска, анализ пакетов APT и Flatpak, библиотеки Steam и привязки проектов. Анализ выполняется в режиме чтения."
+          gh release create linux-v0.2.0 dist/Roomy-Linux-x64.tar.gz dist/roomy_0.2.0_amd64.deb \
+            --target "$GITHUB_SHA" --prerelease --latest=false --title "Roomy 0.2.0 для Linux" \
+            --notes "Выборочная очистка пользовательского кэша с предпросмотром, еженедельные уведомления о кэше и переход к штатному удалению через APT, Flatpak и Steam."
