@@ -11,7 +11,8 @@ public sealed record LinuxBackgroundState(DateTimeOffset? LastCacheCheck = null,
 
 public sealed class LinuxProfile(bool installed, string? dataDirectory = null, string? configDirectory = null)
 {
-    public static string Home => Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+    public static string Home => Environment.GetFolderPath(Environment.SpecialFolder.UserProfile,
+        Environment.SpecialFolderOption.DoNotVerify);
     public static string Cache => Xdg("XDG_CACHE_HOME", ".cache");
     public static string Config => Xdg("XDG_CONFIG_HOME", ".config");
     public static string Data => Xdg("XDG_DATA_HOME", ".local/share");
@@ -27,7 +28,10 @@ public sealed class LinuxProfile(bool installed, string? dataDirectory = null, s
     static string Xdg(string variable, string fallback)
     {
         var value = Environment.GetEnvironmentVariable(variable);
-        return value is not null && Path.IsPathFullyQualified(value) ? value : Path.GetFullPath(fallback, Home);
+        if (value is not null && Path.IsPathFullyQualified(value)) return value;
+        var home = Home;
+        if (!Path.IsPathFullyQualified(home)) throw new InvalidOperationException("Не удалось определить домашний каталог пользователя.");
+        return Path.GetFullPath(fallback, home);
     }
 
     public List<ProjectLink> ReadProjects() => Read<List<ProjectLink>>(ProjectFile) ?? [];

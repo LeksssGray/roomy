@@ -10,11 +10,11 @@ static class Program
     {
         CultureInfo.DefaultThreadCurrentCulture = CultureInfo.GetCultureInfo("ru-RU");
         CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.GetCultureInfo("ru-RU");
-        var installed = args.Contains("--installed");
-        var profile = new LinuxProfile(installed);
         try
         {
             if (args.Contains("--self-test")) return LinuxChecks.Run();
+            var installed = args.Contains("--installed");
+            var profile = new LinuxProfile(installed);
             if (args.Contains("--probe")) return LinuxChecks.Probe(profile);
             if (args.Contains("--background")) return installed ? BackgroundChecks.RunAsync(profile).GetAwaiter().GetResult() : 2;
             return AppBuilder.Configure(() => new App(profile, args.Contains("--smoke-ui")))
