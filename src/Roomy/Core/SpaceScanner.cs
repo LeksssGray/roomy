@@ -16,11 +16,11 @@ public sealed class SpaceNode
 public sealed record BigFile(string FullPath, long Size);
 
 /// <summary>Walks a whole drive and builds a folder-size tree. Read-only.</summary>
-public sealed class SpaceScanner
+public sealed class SpaceScanner(long minimumBigFileBytes = 50L * 1024 * 1024)
 {
     const int BigCount = 40;
 
-    long _files, _bytes, _bigFloor = 50L * 1024 * 1024;
+    long _files, _bytes, _bigFloor = minimumBigFileBytes;
     readonly object _gate = new();
     readonly List<BigFile> _big = [];
 
@@ -40,14 +40,14 @@ public sealed class SpaceScanner
         ReturnSpecialDirectories = false,
     };
 
-    public SpaceNode Scan(string root, CancellationToken ct = default)
+    public SpaceNode Scan(string root, CancellationToken ct = default, IReadOnlySet<string>? boundaries = null)
     {
         var node = new SpaceNode { Name = root, FullPath = root };
-        ScanNode(node, 0, ct);
+        ScanNode(node, 0, ct, boundaries);
         return node;
     }
 
-    void ScanNode(SpaceNode node, int depth, CancellationToken ct)
+    void ScanNode(SpaceNode node, int depth, CancellationToken ct, IReadOnlySet<string>? boundaries)
     {
         ct.ThrowIfCancellationRequested();
         var dirs = new List<SpaceNode>();
@@ -59,15 +59,18 @@ public sealed class SpaceScanner
                 (ref FileSystemEntry x) => (x.FileName.ToString(), x.IsDirectory, x.IsDirectory ? 0 : x.Length), Flat);
             foreach (var (name, dir, len) in e)
             {
+                ct.ThrowIfCancellationRequested();
+                string? path = boundaries is null ? null : Path.Combine(node.FullPath, name);
+                if (path is not null && boundaries!.Contains(path)) continue;
                 if (dir)
                 {
-                    dirs.Add(new SpaceNode { Name = name, FullPath = Path.Combine(node.FullPath, name), Parent = node });
+                    dirs.Add(new SpaceNode { Name = name, FullPath = path ?? Path.Combine(node.FullPath, name), Parent = node });
                 }
                 else
                 {
                     fileBytes += len;
                     fileCount++;
-                    if (len > Interlocked.Read(ref _bigFloor)) Track(Path.Combine(node.FullPath, name), len);
+                    if (len > Interlocked.Read(ref _bigFloor)) Track(path ?? Path.Combine(node.FullPath, name), len);
                 }
             }
         }
@@ -79,9 +82,9 @@ public sealed class SpaceScanner
         Interlocked.Add(ref _bytes, fileBytes);
 
         if (depth < 3 && dirs.Count > 1)
-            Parallel.ForEach(dirs, new ParallelOptions { CancellationToken = ct }, d => ScanNode(d, depth + 1, ct));
+            Parallel.ForEach(dirs, new ParallelOptions { CancellationToken = ct }, d => ScanNode(d, depth + 1, ct, boundaries));
         else
-            foreach (var d in dirs) ScanNode(d, depth + 1, ct);
+            foreach (var d in dirs) ScanNode(d, depth + 1, ct, boundaries);
 
         dirs.Sort((a, b) => b.Size.CompareTo(a.Size));
         node.Children = dirs;

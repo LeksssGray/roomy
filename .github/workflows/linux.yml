@@ -1,0 +1,87 @@
+name: Linux
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/Roomy.Linux/**'
+      - 'src/Roomy/Core/SpaceScanner.cs'
+      - 'src/Roomy/Core/Format.cs'
+      - 'tools/build-linux.sh'
+      - '.github/workflows/linux.yml'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the verified Linux packages as a prerelease
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  packages:
+    runs-on: ubuntu-24.04
+    env:
+      LINUX_VERSION: '0.1.0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build and verify Linux packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth desktop-file-utils libfontconfig1 libfreetype6 libx11-6 libice6 libsm6 libxext6 libxrender1 libxi6 libxrandr2 libxcb1 libxkbcommon0
+          sh tools/build-linux.sh artifacts/linux "$LINUX_VERSION"
+          tar -xzf artifacts/linux/Roomy-Linux-x64.tar.gz -C "$RUNNER_TEMP"
+          portable="$RUNNER_TEMP/Roomy-Linux-x64/roomy"
+          "$portable" --self-test
+          "$portable" --probe
+          xvfb-run -a timeout 60 "$portable" --smoke-ui
+
+          sudo apt-get install -y "./artifacts/linux/roomy_${LINUX_VERSION}_amd64.deb"
+          test "$(dpkg-query -W -f='${db:Status-Status}' roomy)" = installed
+          desktop-file-validate /usr/share/applications/roomy.desktop
+          roomy --probe
+          xvfb-run -a timeout 60 roomy --smoke-ui
+          sudo apt-get remove -y roomy
+          test ! -e /usr/bin/roomy
+      - name: Verify the Debian package on Debian 13
+        run: |
+          docker run --rm --mount "type=bind,src=$PWD/artifacts/linux,dst=/packages,readonly" debian:13-slim sh -ec '
+            apt-get update
+            DEBIAN_FRONTEND=noninteractive apt-get install -y /packages/roomy_*_amd64.deb xvfb xauth
+            roomy --self-test
+            roomy --probe
+            xvfb-run -a timeout 60 roomy --smoke-ui
+            apt-get remove -y roomy
+            test ! -e /usr/bin/roomy
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roomy-linux-x64
+          path: |
+            artifacts/linux/*.deb
+            artifacts/linux/*.tar.gz
+          if-no-files-found: error
+
+  release:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish
+    needs: packages
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: roomy-linux-x64
+          path: dist
+      - name: Publish Linux preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create linux-v0.1.0 dist/Roomy-Linux-x64.tar.gz dist/roomy_0.1.0_amd64.deb \
+            --target "$GITHUB_SHA" --prerelease --latest=false --title "Roomy 0.1.0 для Linux" \
+            --notes "Первая версия для Linux x64. Карта диска, анализ пакетов APT и Flatpak, библиотеки Steam и привязки проектов. Анализ выполняется в режиме чтения."

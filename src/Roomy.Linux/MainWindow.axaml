@@ -1,0 +1,150 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Roomy.Linux.MainWindow"
+        Title="Roomy для Linux" Width="1140" Height="750" MinWidth="850" MinHeight="565"
+        WindowStartupLocation="CenterScreen" Background="#111113">
+  <Window.Styles>
+    <Style Selector="Border.panel">
+      <Setter Property="Background" Value="#18181B" />
+      <Setter Property="BorderBrush" Value="#2D2D32" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="12" />
+      <Setter Property="Padding" Value="14" />
+    </Style>
+    <Style Selector="TextBlock.secondary">
+      <Setter Property="Foreground" Value="#A1A1AA" />
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="#70DDA2" />
+      <Setter Property="Foreground" Value="#111713" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="ListBox">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+    </Style>
+  </Window.Styles>
+  <Grid Margin="26,24" RowDefinitions="Auto,*,Auto">
+    <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+      <TextBlock FontSize="31" FontWeight="Bold" Text="Roomy" />
+      <TextBlock Grid.Column="1" Name="Edition" Classes="secondary" VerticalAlignment="Center" />
+    </Grid>
+    <TabControl Grid.Row="1" Name="Navigation" SelectionChanged="Navigation_Changed">
+      <TabItem Header="Карта диска">
+        <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="0,12,0,0">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <ComboBox Name="Targets" Width="220" AutomationProperties.Name="Область сканирования">
+              <ComboBox.ItemTemplate>
+                <DataTemplate><TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" /></DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <Button Name="ScanButton" Classes="primary" Click="Scan_Click" Content="Проверить" />
+            <Button Name="FolderButton" Click="Folder_Click" Content="Выбрать папку…" />
+            <Button Name="CancelButton" Click="Cancel_Click" Content="Отменить" IsVisible="False" />
+          </StackPanel>
+          <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto" Margin="0,14,0,10">
+            <Button Name="UpButton" Content="↑ Выше" IsEnabled="False" Click="Up_Click" Margin="0,0,10,0" />
+            <TextBlock Grid.Column="1" Name="CurrentPath" Text="Выберите область для проверки" FontSize="15"
+                       TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="2" Name="CurrentSize" Foreground="#70DDA2" FontWeight="SemiBold"
+                       VerticalAlignment="Center" Margin="10,0,0,0" />
+          </Grid>
+          <Grid Grid.Row="2" ColumnDefinitions="1.25*,14,*">
+            <Border Classes="panel">
+              <Grid RowDefinitions="Auto,*">
+                <TextBlock Text="Папки" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,8" />
+                <ListBox Grid.Row="1" Name="Directories" DoubleTapped="Directory_DoubleTapped" KeyDown="Directory_KeyDown">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate>
+                      <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" Margin="0,2">
+                        <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" />
+                        <TextBlock Grid.Column="1" Text="{Binding SizeText}" Classes="secondary" />
+                        <ProgressBar Grid.Row="1" Grid.ColumnSpan="2" Height="3" Margin="0,5,0,0"
+                                     Maximum="100" Value="{Binding Percent}" Foreground="#70DDA2" />
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+              </Grid>
+            </Border>
+            <Border Grid.Column="2" Classes="panel">
+              <Grid RowDefinitions="Auto,*">
+                <TextBlock Text="Крупные файлы" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,8" />
+                <ListBox Grid.Row="1" Name="LargeFiles" DoubleTapped="BigFile_DoubleTapped">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate>
+                      <Grid ColumnDefinitions="*,Auto" Margin="0,2">
+                        <StackPanel Spacing="3" Margin="0,0,8,0">
+                          <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                          <TextBlock Text="{Binding Directory}" Classes="secondary" FontSize="12" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="1" Text="{Binding SizeText}" Classes="secondary" />
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+              </Grid>
+            </Border>
+          </Grid>
+          <ProgressBar Grid.Row="3" Name="DiskProgress" IsIndeterminate="True" IsVisible="False" Margin="0,8,0,0" />
+        </Grid>
+      </TabItem>
+      <TabItem Header="Программы">
+        <Grid RowDefinitions="Auto,*" Margin="0,12,0,0">
+          <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+            <TextBox Name="Search" Watermark="Название, пакет или источник" TextChanged="Search_Changed" />
+            <Button Grid.Column="1" Name="RefreshButton" Content="Обновить" Click="Refresh_Click" Margin="8,0,0,0" />
+          </Grid>
+          <Grid Grid.Row="1" ColumnDefinitions="1.05*,14,*">
+            <Border Classes="panel">
+              <ListBox Name="Applications" SelectionChanged="Application_Changed">
+                <ListBox.ItemTemplate>
+                  <DataTemplate>
+                    <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" Margin="0,2">
+                      <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,0,10,0" />
+                      <TextBlock Grid.Row="1" Text="{Binding Source}" Classes="secondary" FontSize="12" />
+                      <TextBlock Grid.Column="1" Grid.RowSpan="2" Text="{Binding SizeText}" VerticalAlignment="Center" Classes="secondary" />
+                    </Grid>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </Border>
+            <Border Grid.Column="2" Classes="panel">
+              <Grid RowDefinitions="Auto,Auto,*,Auto">
+                <TextBlock Name="ApplicationTitle" FontSize="24" FontWeight="SemiBold" TextWrapping="Wrap" Text="Выберите программу" />
+                <TextBlock Grid.Row="1" Name="ApplicationSummary" Classes="secondary" TextWrapping="Wrap" Margin="0,5,0,12" />
+                <ListBox Grid.Row="2" Name="RelatedFolders" DoubleTapped="Related_DoubleTapped" KeyDown="Related_KeyDown">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate>
+                      <StackPanel Spacing="3" Margin="0,2">
+                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding Path}" Classes="secondary" FontSize="12" TextTrimming="CharacterEllipsis" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+                <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="8" Margin="0,10,0,0">
+                  <Button Name="ProjectButton" Content="Привязать проект…" IsEnabled="False" Click="Project_Click" />
+                  <Button Name="UnlinkButton" Content="Отвязать" IsEnabled="False" Click="Unlink_Click" />
+                </StackPanel>
+              </Grid>
+            </Border>
+          </Grid>
+        </Grid>
+      </TabItem>
+      <TabItem Name="SettingsTab" Header="Настройки">
+        <Border Classes="panel" VerticalAlignment="Top" Margin="0,12,0,0" MaxWidth="670" HorizontalAlignment="Left">
+          <StackPanel Spacing="10">
+            <TextBlock FontSize="21" FontWeight="SemiBold" Text="Фоновые проверки" />
+            <CheckBox Name="BackgroundOption" Content="Запускать Roomy при входе и проверять свободное место" />
+            <TextBlock TextWrapping="Wrap" Classes="secondary"
+                       Text="Roomy проверяет свободное место каждые 30 минут и уведомляет, если осталось меньше 10 ГБ. Проверка работает в сеансе пользователя." />
+            <Button Click="Settings_Click" Classes="primary" Content="Сохранить" />
+          </StackPanel>
+        </Border>
+      </TabItem>
+    </TabControl>
+    <TextBlock Grid.Row="2" Name="Status" AutomationProperties.LiveSetting="Polite" Classes="secondary"
+               TextWrapping="Wrap" Margin="0,9,0,0" Text="Проверки выполняются в режиме чтения." />
+  </Grid>
+</Window>
