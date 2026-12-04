@@ -23,7 +23,9 @@ public partial class DiagnosticsView : UserControl
         InitializeComponent();
         if (_mac)
         {
-            Elevate.IsVisible = MemoryButton.IsVisible = false;
+            MemoryButton.IsVisible = false;
+            Elevate.IsEnabled = true;
+            Elevate.Content = "Разрешить macOS временно отключать смонтированные тома";
             FsButton.Content = "Проверить выбранные тома";
             SmartButton.Content = "Состояние и SMART";
             return;
@@ -230,10 +232,10 @@ public partial class DiagnosticsView : UserControl
                 try
                 {
                     var (result, changed) = drive is MacDrive volume
-                        ? (await MacDiagnostics.VerifyAsync(volume, step.Token, AppendReport), false)
+                        ? await MacDiagnostics.VerifyAsync(volume, elevate, step.Token, AppendReport)
                         : await LinuxDiagnostics.FileSystemAsync((LinuxDrive)drive, elevate, step.Token, AppendReport);
                     if (result.ExitCode != 0 || changed) failed++;
-                    if (changed) AppendReport("Состояние монтирования изменилось. Требуется повторная проверка.");
+                    if (changed) AppendReport("Состояние монтирования изменилось. Проверьте, доступен ли том.");
                     AppendReport(result.ExitCode == 0 && !changed ? "Проверка завершилась без ошибок." :
                         $"Код завершения: {result.ExitCode}.");
                 }

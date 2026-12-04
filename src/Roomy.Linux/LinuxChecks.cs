@@ -16,8 +16,9 @@ static class LinuxChecks
         if (volumeName is not null)
         {
             var volume = devices.Single(drive => drive.IsVolume && drive.Name == volumeName);
-            var result = await MacDiagnostics.VerifyAsync(volume, timeout.Token, Console.WriteLine);
-            if (result.ExitCode != 0) throw new InvalidOperationException($"Volume verification returned {result.ExitCode}.");
+            var (result, changed) = await MacDiagnostics.VerifyAsync(volume, allowMounted: false, timeout.Token, Console.WriteLine);
+            if (result.ExitCode != 0 || changed)
+                throw new InvalidOperationException($"Volume verification returned {result.ExitCode}, mount changed: {changed}.");
         }
         return 0;
     }

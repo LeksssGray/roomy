@@ -40,10 +40,11 @@ jobs:
           app="$RUNNER_TEMP/roomy/Roomy.app/Contents/MacOS/Roomy.Linux"
           "$app" --self-test
           volume="RoomyFixture-$GITHUB_RUN_ID"
-          mount="$RUNNER_TEMP/$volume"
           hdiutil create -quiet -size 64m -fs 'JHFS+' -volname "$volume" "$RUNNER_TEMP/roomy-fixture.dmg"
-          hdiutil attach -quiet -readonly -nobrowse -mountpoint "$mount" "$RUNNER_TEMP/roomy-fixture.dmg"
-          trap 'hdiutil detach -quiet "$mount"' EXIT
+          attachment=$(hdiutil attach -readonly -nomount "$RUNNER_TEMP/roomy-fixture.dmg")
+          disk=$(printf '%s\n' "$attachment" | awk 'NR == 1 {print $1}')
+          test -b "$disk"
+          trap 'hdiutil detach "$disk"' EXIT
           "$app" --probe "$volume"
           "$app" --smoke-ui
       - uses: actions/upload-artifact@v4

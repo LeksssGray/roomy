@@ -36,6 +36,7 @@ internal static class MacDiagnostics
             if (!IsDiskId(id)) return;
             var content = Text(data, "Content");
             var name = Text(data, "VolumeName");
+            if (name.Length == 0) name = Text(data, "Name");
             var volume = apfs || content is "Apple_HFS" or "Apple_APFS" && name.Length > 0;
             if (whole || volume)
                 drives.Add(new(id, name.Length != 0 ? name : whole ? "Диск" : "Том APFS",
@@ -66,14 +67,22 @@ internal static class MacDiagnostics
         return string.Join('\n', details);
     }
 
-    public static async Task<CommandResult> VerifyAsync(MacDrive drive, CancellationToken ct, Action<string> writeLine)
+    public static async Task<(CommandResult Output, bool MountChanged)> VerifyAsync(MacDrive drive, bool allowMounted,
+        CancellationToken ct, Action<string> writeLine)
     {
         var args = VerifyArguments(drive);
         var info = await DiskInfoAsync(drive, ct);
         if (Text(info, "FilesystemType") is not ("apfs" or "hfs"))
             throw new InvalidOperationException("Проверка доступна для томов APFS и HFS+.");
-        return await LinuxCommands.RunAsync(DiskUtil, args, ct, writeLine)
+        var mount = Text(info, "MountPoint");
+        var mounted = mount.Length != 0 || info.GetValueOrDefault("Mounted")?.Name == "true";
+        if (mounted && !allowMounted)
+            throw new InvalidOperationException("Том смонтирован. Разрешите временное отключение перед проверкой.");
+        var result = await LinuxCommands.RunAsync(DiskUtil, args, ct, writeLine)
             ?? throw new IOException("Не удалось запустить проверку тома.");
+        var after = await DiskInfoAsync(drive, ct);
+        return (result, mount != Text(after, "MountPoint") ||
+            mounted != (Text(after, "MountPoint").Length != 0 || after.GetValueOrDefault("Mounted")?.Name == "true"));
     }
 
     internal static string[] VerifyArguments(MacDrive drive)
