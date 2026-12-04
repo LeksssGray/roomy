@@ -1,4 +1,4 @@
-// Guide content for roomy.krezio.xyz/guides. Bodies are plain HTML.
+// Guide content for the Roomy website. Bodies are plain HTML.
 // Run `node tools/build-site.mjs` after editing.
 
 export const guides = [

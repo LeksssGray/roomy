@@ -6,9 +6,10 @@ import { fileURLToPath } from "node:url";
 import { guides } from "./guides.mjs";
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
-const BASE = "https://roomy.krezio.xyz";
+const BASE = "https://leksssgray.github.io/roomy";
+const PROJECT_ROOT = new URL(BASE).pathname + "/";
 const UPDATED = "2026-11-12";
-const DOWNLOAD = "https://github.com/krezio/roomy/releases/latest/download/Roomy-Setup.exe";
+const DOWNLOAD = "https://github.com/LeksssGray/roomy/releases/latest/download/Roomy-Setup.exe";
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
@@ -159,14 +160,14 @@ ${cta("../")}
 
 // ---------- 404 ----------
 write("404.html",
-  head({ title: "Page not found | Roomy", description: "This page doesn't exist.", url: `${BASE}/404.html`, root: "/" })
+  head({ title: "Page not found | Roomy", description: "This page doesn't exist.", url: `${BASE}/404.html`, root: PROJECT_ROOT })
     .replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">') + `
   <main class="doc" style="text-align:center">
     <h1>Nothing here</h1>
     <p>This page doesn't exist, but there's plenty of free space on it.</p>
-    <p><a class="btn btn-light" href="/">Back to Roomy</a> <a class="btn btn-dark" href="/guides/">Read the guides</a></p>
+    <p><a class="btn btn-light" href="${PROJECT_ROOT}">Back to Roomy</a> <a class="btn btn-dark" href="${PROJECT_ROOT}guides/">Read the guides</a></p>
   </main>
-` + foot("/"));
+` + foot(PROJECT_ROOT));
 
 // ---------- sitemap ----------
 const urls = [

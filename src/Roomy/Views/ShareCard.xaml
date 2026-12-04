@@ -51,7 +51,7 @@
             </Grid>
 
             <Grid Grid.Row="2">
-                <TextBlock Text="roomy.krezio.xyz" FontSize="26" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
+                <TextBlock Text="leksssgray.github.io/roomy" FontSize="26" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}" />
                 <TextBlock Text="Бесплатно · Без рекламы · Без регистрации" FontSize="24" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Right" />
             </Grid>
         </Grid>
