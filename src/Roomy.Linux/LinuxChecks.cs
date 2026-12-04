@@ -83,6 +83,11 @@ static class LinuxChecks
         Equal(false, LinuxRemoval.AptArguments("roomy", simulate: false).Contains("-y"));
         Equal("roomy:amd64,related", string.Join(',', LinuxRemoval.AptRemovals("Remv roomy:amd64 [0.1.0]\nRemv related [1.0]\nRemv ")));
         CheckDiagnostics();
+        Equal(2048L, LinuxSwap.RecommendedSize(8192, 2048, 0, 0));
+        Equal(0L, LinuxSwap.RecommendedSize(8192, 2048, 4096, 0));
+        Equal(3072L, LinuxSwap.RecommendedSize(8192, 0, 0, 1024));
+        Equal(256L, LinuxSwap.ReadManagedSize(["/dev/zram0 partition 1048576 0 100",
+            "/var/lib/roomyswap/swapfile file 262140 0 -2"]));
         CheckMacDiagnostics();
 
         var fixture = Directory.CreateTempSubdirectory("roomy-linux-test-");

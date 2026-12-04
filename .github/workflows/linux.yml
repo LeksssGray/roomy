@@ -8,6 +8,7 @@ on:
       - 'src/Roomy/Core/SpaceScanner.cs'
       - 'src/Roomy/Core/Format.cs'
       - 'tools/build-linux.sh'
+      - 'tools/roomy-swap-linux.sh'
       - '.github/workflows/linux.yml'
   workflow_dispatch:
     inputs:
@@ -33,6 +34,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y xvfb xauth desktop-file-utils e2fsprogs memtester libfontconfig1 libfreetype6 libx11-6 libice6 libsm6 libxext6 libxrender1 libxi6 libxrandr2 libxcb1 libxkbcommon0
+          sh -n tools/roomy-swap-linux.sh
           sh tools/build-linux.sh artifacts/linux "$LINUX_VERSION"
           tar -xzf artifacts/linux/Roomy-Linux-x64.tar.gz -C "$RUNNER_TEMP"
           portable="$RUNNER_TEMP/Roomy-Linux-x64/roomy"
@@ -49,6 +51,14 @@ jobs:
 
           sudo apt-get install -y "./artifacts/linux/roomy_${LINUX_VERSION}_amd64.deb"
           test "$(dpkg-query -W -f='${db:Status-Status}' roomy)" = installed
+          test "$(stat -c '%u:%a' /usr/lib/roomy/roomy-swap)" = 0:755
+          sudo /usr/lib/roomy/roomy-swap install 256
+          trap 'sudo /usr/lib/roomy/roomy-swap remove' EXIT
+          grep -q '^/var/lib/roomyswap/swapfile[[:space:]]' /proc/swaps
+          test "$(systemctl is-enabled var-lib-roomyswap-swapfile.swap)" = enabled
+          sudo /usr/lib/roomy/roomy-swap remove
+          trap - EXIT
+          ! grep -q '^/var/lib/roomyswap/swapfile[[:space:]]' /proc/swaps
           desktop-file-validate /usr/share/applications/roomy.desktop
           roomy --probe
           xvfb-run -a timeout 60 roomy --smoke-ui

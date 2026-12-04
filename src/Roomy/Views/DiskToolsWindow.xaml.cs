@@ -78,6 +78,8 @@ public partial class DiskToolsWindow : Window
                 }
             }
 
+            if (operation is DiskOperation.PageFile or DiskOperation.ApplyPageFile or DiskOperation.AutoPageFile)
+                return await RunPageFileAsync(operation);
             if (!Admin.IsElevated) return await OpenElevatedAsync(operation, volumeOperation ? roots : []);
             if (volumeOperation) return await RunQueueAsync(operation, roots);
             var cancel = operation == DiskOperation.CancelMemory;
@@ -157,6 +159,36 @@ public partial class DiskToolsWindow : Window
 
     async void Memory_Click(object sender, RoutedEventArgs e) => await RunAsync(DiskOperation.ScheduleMemory);
     async void CancelMemory_Click(object sender, RoutedEventArgs e) => await RunAsync(DiskOperation.CancelMemory);
+    async void PageFile_Click(object sender, RoutedEventArgs e) => await RunAsync(DiskOperation.PageFile);
+    async void ApplyPageFile_Click(object sender, RoutedEventArgs e) => await RunAsync(DiskOperation.ApplyPageFile);
+    async void AutoPageFile_Click(object sender, RoutedEventArgs e) => await RunAsync(DiskOperation.AutoPageFile);
+
+    async Task<string> RunPageFileAsync(DiskOperation operation)
+    {
+        if (operation != DiskOperation.PageFile && !Admin.IsElevated)
+            return await OpenElevatedAsync(operation, []);
+
+        PageFilePlan plan;
+        try { plan = await Task.Run(PageFile.Read); }
+        catch (Exception ex) when (!Admin.IsElevated && ex.HResult is
+            (unchecked((int)0x80041003) or unchecked((int)0x80070005)))
+        {
+            return await OpenElevatedAsync(operation, []);
+        }
+        Report.Text = plan.Report;
+        if (operation == DiskOperation.PageFile) return "Файл подкачки Windows";
+        var automatic = operation == DiskOperation.AutoPageFile;
+        if (!automatic && plan.Blocked is { } blocked) return blocked;
+        var prompt = automatic ? "Передать управление размером файла подкачки Windows?" :
+            $"Задать для {plan.Path} начальный размер {plan.Initial:N0} МиБ и предел {plan.Maximum:N0} МиБ?";
+        if (MessageBox.Show(this, prompt, "Файл подкачки · Roomy", MessageBoxButton.YesNo,
+                MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes)
+            return "Параметры подкачки сохранены без изменений.";
+
+        var updated = await Task.Run(() => PageFile.Apply(automatic ? null : plan));
+        Report.Text = updated.Report;
+        return "Настройки подкачки сохранены. Для применения перезагрузите компьютер.";
+    }
 
     async void Restart_Click(object sender, RoutedEventArgs e)
     {

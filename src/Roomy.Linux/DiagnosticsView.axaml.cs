@@ -14,6 +14,7 @@ public partial class DiagnosticsView : UserControl
     LinuxMemory? _memory;
     bool _closed;
     bool _queue;
+    bool _configuringSwap;
     bool _stopQueue;
     readonly bool _mac = OperatingSystem.IsMacOS();
     public bool LoadedData { get; private set; }
@@ -23,7 +24,7 @@ public partial class DiagnosticsView : UserControl
         InitializeComponent();
         if (_mac)
         {
-            MemoryButton.IsVisible = false;
+            MemoryButton.IsVisible = SwapControls.IsVisible = false;
             Elevate.IsEnabled = true;
             Elevate.Content = "Разрешить macOS временно отключать смонтированные тома";
             FsButton.Content = "Проверить выбранные тома";
@@ -283,6 +284,52 @@ public partial class DiagnosticsView : UserControl
             DiagnosticStatus.Text = "Тест выделенной области памяти завершён.";
         });
 
+    async void Swap_Click(object? sender, RoutedEventArgs e) =>
+        await ExecuteAsync("Читаем параметры подкачки…", TimeSpan.FromSeconds(15), async ct =>
+        {
+            Report.Text = (await Task.Run(LinuxSwap.Read, ct)).Report;
+            DiagnosticStatus.Text = "Подкачка Linux";
+        });
+
+    async void InstallSwap_Click(object? sender, RoutedEventArgs e) => await ApplySwapAsync(remove: false);
+    async void RemoveSwap_Click(object? sender, RoutedEventArgs e) => await ApplySwapAsync(remove: true);
+
+    async Task ApplySwapAsync(bool remove)
+    {
+        if (TopLevel.GetTopLevel(this) is not MainWindow owner) return;
+        _configuringSwap = true;
+        try
+        {
+            await ExecuteAsync("Проверяем параметры подкачки…", Timeout.InfiniteTimeSpan, async ct =>
+            {
+                var plan = await Task.Run(LinuxSwap.Read, ct);
+                Report.Text = plan.Report;
+                if (!LinuxSwap.CanManage || (remove ? !plan.Configured : plan.Suggested == 0 || plan.InstallBlocked != null))
+                {
+                    DiagnosticStatus.Text = remove ? "Файл Roomy недоступен для снятия." :
+                        plan.InstallBlocked ?? "Дополнительная подкачка не требуется.";
+                    return;
+                }
+
+                var description = remove ? "Отключить и удалить только отдельный файл подкачки Roomy?" :
+                    $"Создать и активировать отдельный файл подкачки Roomy размером {plan.Suggested:N0} МиБ? Файл будет подключаться при загрузке.";
+                if (!await owner.ConfirmAsync("Подкачка Linux", description, remove ? "Снять файл" : "Установить"))
+                {
+                    DiagnosticStatus.Text = "Действие отменено.";
+                    return;
+                }
+
+                DiagnosticStatus.Text = "Применяем подкачку…";
+                Report.Text = "";
+                var result = await LinuxSwap.ApplyAsync(remove ? null : plan.Suggested, ct, AppendReport);
+                if (result.ExitCode == 0)
+                    AppendReport((await Task.Run(LinuxSwap.Read, ct)).Report);
+                DiagnosticStatus.Text = result.ExitCode == 0 ? "Подкачка обновлена." : $"Настройки не применены. Код: {result.ExitCode}.";
+            });
+        }
+        finally { _configuringSwap = false; UpdateButtons(); }
+    }
+
     static string CommandText(CommandResult result)
     {
         var text = (result.Output + "\n" + result.Error).Replace("\b", "").Replace("\r", "").Trim();
@@ -313,11 +360,13 @@ public partial class DiagnosticsView : UserControl
     {
         var busy = _active is not null;
         RefreshButton.IsEnabled = Drives.IsEnabled = !busy;
-        CancelButton.IsVisible = busy && !_queue;
+        CancelButton.IsVisible = busy && !_queue && !_configuringSwap;
         if (!_queue) StopQueueButton.IsVisible = false;
         SmartButton.IsEnabled = !busy && Drives.SelectedItems?.Count == 1 &&
             (Drives.SelectedItem is MacDrive || Drives.SelectedItem is LinuxDrive { Type: "disk" } && LinuxDiagnostics.SmartTool is not null);
         FsButton.IsEnabled = !busy && Drives.SelectedItems?.Cast<object>().Any(CanCheck) == true;
         MemoryButton.IsEnabled = !busy && _memory?.Available >= 192L * 1024 * 1024 && LinuxDiagnostics.MemoryTool is not null;
+        SwapButton.IsEnabled = !busy;
+        InstallSwapButton.IsEnabled = RemoveSwapButton.IsEnabled = !busy && !_mac && LinuxSwap.CanManage;
     }
 }

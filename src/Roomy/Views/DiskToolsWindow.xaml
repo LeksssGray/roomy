@@ -1,7 +1,7 @@
 <Window x:Class="Roomy.Views.DiskToolsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Диагностика · Roomy" Width="740" Height="650" MinWidth="620" MinHeight="580"
+        Title="Диагностика · Roomy" Width="740" Height="680" MinWidth="620" MinHeight="610"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}"
         FontFamily="{StaticResource UiFont}" FontSize="14">
@@ -48,6 +48,13 @@
                        Text="Проверка ОЗУ выполняется один раз при следующей перезагрузке компьютера." />
             <Button x:Name="RestartButton" Content="Перезагрузить сейчас" Style="{StaticResource SecondaryButton}"
                     HorizontalAlignment="Left" Margin="0,0,0,10" Visibility="Collapsed" Click="Restart_Click" />
+            <WrapPanel Margin="0,0,0,10">
+                <Button Content="Файл подкачки" Style="{StaticResource SecondaryButton}" Click="PageFile_Click" />
+                <Button Content="Применить расчёт" Style="{StaticResource SecondaryButton}"
+                        Margin="8,0,0,0" Click="ApplyPageFile_Click" />
+                <Button Content="Управление Windows" Style="{StaticResource SecondaryButton}"
+                        Margin="8,0,0,0" Click="AutoPageFile_Click" />
+            </WrapPanel>
         </StackPanel>
         <Grid Grid.Row="1" Margin="0,0,0,8">
             <Grid.ColumnDefinitions>

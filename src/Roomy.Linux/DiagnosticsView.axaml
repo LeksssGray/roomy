@@ -25,6 +25,11 @@
           <TextBlock Name="MemorySummary" Classes="secondary" TextWrapping="Wrap" />
           <Button Name="MemoryButton" Content="Тест 32 МиБ ОЗУ" IsEnabled="False" Click="Memory_Click"
                   HorizontalAlignment="Left" Margin="0,3,0,0" />
+          <WrapPanel Name="SwapControls">
+            <Button Name="SwapButton" Content="Подкачка" Click="Swap_Click" Margin="0,0,6,6" />
+            <Button Name="InstallSwapButton" Content="Установить расчёт" Click="InstallSwap_Click" Margin="0,0,6,6" />
+            <Button Name="RemoveSwapButton" Content="Снять файл Roomy" Click="RemoveSwap_Click" Margin="0,0,0,6" />
+          </WrapPanel>
         </StackPanel>
       </Border>
     </Grid>

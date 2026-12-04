@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Roomy.Core;
 
-public enum DiskOperation { Check, Health, Analyze, Optimize, ScheduleMemory, CancelMemory }
+public enum DiskOperation { Check, Health, Analyze, Optimize, ScheduleMemory, CancelMemory, PageFile, ApplyPageFile, AutoPageFile }
 
 public static class DiskTools
 {

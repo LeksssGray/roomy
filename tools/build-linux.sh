@@ -26,6 +26,7 @@ cat > "$package/usr/bin/roomy" <<'EOF'
 exec /usr/lib/roomy/Roomy.Linux --installed "$@"
 EOF
 chmod 755 "$package/usr/bin/roomy" "$payload/Roomy.Linux"
+install -m 755 "$repo/tools/roomy-swap-linux.sh" "$payload/roomy-swap"
 
 cat > "$package/usr/share/applications/roomy.desktop" <<'EOF'
 [Desktop Entry]
@@ -52,7 +53,7 @@ Maintainer: Roomy contributors <noreply@users.noreply.github.com>
 Installed-Size: $installed_size
 Depends: util-linux, libc6 (>= 2.35), ca-certificates, libgcc-s1, libstdc++6, zlib1g, libssl3t64 | libssl3, libicu78 | libicu77 | libicu76 | libicu74 | libicu72 | libicu70, libgssapi-krb5-2, libbrotli1, tzdata, libfontconfig1, libfreetype6, libx11-6, libice6, libsm6, libxext6, libxrender1, libxi6, libxrandr2, libxcb1, libxkbcommon0
 Recommends: xdg-utils, libnotify-bin
-Suggests: sudo, x-terminal-emulator, smartmontools, e2fsprogs, memtester, pkexec
+Suggests: sudo, x-terminal-emulator, smartmontools, e2fsprogs, memtester, pkexec, systemd
 Homepage: https://github.com/LeksssGray/roomy
 Description: Disk and application space analyzer
  Analyzes folders and displays installed applications and related data.
@@ -61,6 +62,7 @@ EOF
 portable="$stage/Roomy-Linux-x64"
 mkdir "$portable"
 cp -a "$payload/." "$portable/"
+rm -- "$portable/roomy-swap"
 install -m 644 "$repo/LICENSE" "$portable/LICENSE"
 cat > "$portable/roomy" <<'EOF'
 #!/bin/sh
