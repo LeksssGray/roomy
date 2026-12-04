@@ -24,7 +24,7 @@ jobs:
   packages:
     runs-on: ubuntu-24.04
     env:
-      LINUX_VERSION: '0.3.0'
+      LINUX_VERSION: '0.4.0'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -88,6 +88,8 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.publish
     needs: packages
     runs-on: ubuntu-24.04
+    env:
+      LINUX_VERSION: '0.4.0'
     permissions:
       contents: write
     steps:
@@ -100,6 +102,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create linux-v0.3.0 dist/Roomy-Linux-x64.tar.gz dist/roomy_0.3.0_amd64.deb \
-            --target "$GITHUB_SHA" --prerelease --latest=false --title "Roomy 0.3.0 для Linux" \
-            --notes "Диагностика Linux: список дисков и разделов, SMART, состояние TRIM, проверка размонтированных ext-разделов в режиме чтения, статистика и короткий тест оперативной памяти."
+          gh release create "linux-v$LINUX_VERSION" dist/Roomy-Linux-x64.tar.gz "dist/roomy_${LINUX_VERSION}_amd64.deb" \
+            --target "$GITHUB_SHA" --prerelease --latest=false --title "Roomy $LINUX_VERSION для Linux" \
+            --notes "Диагностика дисков и памяти, очередь проверок и управление файлом подкачки Roomy."

@@ -15,12 +15,12 @@ Roomy помогает разобраться, куда ушло место на
 
 ## Linux
 
-Версия для Ubuntu и Debian x64. На рабочем столе с Wayland используется XWayland. [Скачать Linux Portable или пакет `.deb`](https://github.com/LeksssGray/roomy/releases/tag/linux-v0.3.0)
+Версия для Ubuntu и Debian x64. На рабочем столе с Wayland используется XWayland. [Linux Portable](https://github.com/LeksssGray/roomy/releases/latest/download/Roomy-Linux-x64.tar.gz) · [Пакет `.deb`](https://github.com/LeksssGray/roomy/releases/latest/download/roomy_0.4.0_amd64.deb)
 
 | Вариант | Запуск |
 | --- | --- |
 | Portable `.tar.gz` | Распакуйте архив и запустите `./roomy`. Привязки проектов сохраняются в `Roomy-data` рядом с приложением. |
-| Пакет `.deb` | Выполните `sudo apt install ./roomy_0.3.0_amd64.deb`. Затем откройте Roomy из меню приложений или командой `roomy`. |
+| Пакет `.deb` | Выполните `sudo apt install ./roomy_0.4.0_amd64.deb`. Затем откройте Roomy из меню приложений или командой `roomy`. |
 
 В **«Карте диска»** можно просканировать домашнюю папку, пользовательский кэш, том или выбранный каталог. Двойной щелчок по папке раскрывает её, а по крупному файлу открывает каталог в файловом менеджере. Размер отражает размеры доступных файлов. Вложенные точки монтирования и символические ссылки пропускаются.
 
@@ -50,7 +50,7 @@ sh tools/build-linux.sh
 
 Сборка для Apple Silicon и Intel открывает окно диагностики Roomy. В нём доступны список дисков и томов, проверка выбранных томов APFS и HFS+ в режиме чтения, состояние SMART по данным macOS и сведения об оперативной памяти. Чтобы проверить смонтированный том, разрешите временное отключение в окне Roomy. Для аппаратного теста используется [Apple Diagnostics при запуске Mac](https://support.apple.com/102550).
 
-Архивы с `Roomy.app` доступны в артефактах [сборки macOS](https://github.com/LeksssGray/roomy/actions/workflows/macos.yml). Это сборки с локальной подписью без нотариального заверения Apple. Для сборки на Mac с .NET 10 SDK запустите:
+[Скачать для Apple Silicon](https://github.com/LeksssGray/roomy/releases/latest/download/Roomy-macOS-arm64.zip) · [Скачать для Intel](https://github.com/LeksssGray/roomy/releases/latest/download/Roomy-macOS-x64.zip). Это сборки с локальной подписью без нотариального заверения Apple. Для сборки на Mac с .NET 10 SDK запустите:
 
 ```sh
 sh tools/build-macos.sh

@@ -10,7 +10,7 @@ case "$arch" in
     x64|x86_64) arch=x64; rid=osx-x64 ;;
     *) printf '%s\n' 'Expected arm64 or x64.' >&2; exit 2 ;;
 esac
-version=${3:-0.3.0}
+version=${3:-0.4.0}
 if ! printf '%s\n' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
     printf '%s\n' 'Expected a numeric version such as 0.3.0.' >&2
     exit 2

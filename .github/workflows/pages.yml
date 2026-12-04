@@ -23,7 +23,18 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Set the project paths in the 404 page
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          sed -i -E "s#(href|src)=\"/#\1=\"$BASE_PATH/#g" site/404.html
+      - name: Ensure the deployed landing and assets are present
+        run: |
+          test -s site/index.html
+          test -s site/styles.css
+          test -s site/assets/logo.svg
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

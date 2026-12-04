@@ -3,6 +3,12 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Numeric release version
+        required: true
+        default: '0.4.0'
 
 permissions:
   contents: write
@@ -20,7 +26,7 @@ jobs:
       - name: Build portable and installed editions
         shell: pwsh
         env:
-          RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_VERSION: ${{ inputs.version || github.ref_name }}
         run: |
           $download = Join-Path $env:RUNNER_TEMP 'innosetup-6.7.4.exe'
           $compiler = Join-Path $env:RUNNER_TEMP 'Inno Setup'
@@ -31,9 +37,18 @@ jobs:
           }
           $setup = Start-Process -FilePath $download -ArgumentList @('/PORTABLE=1', "/DIR=`"$compiler`"", '/VERYSILENT', '/NORESTART', '/SUPPRESSMSGBOXES', '/SP-', '/TASKS=') -WindowStyle Hidden -Wait -PassThru
           if ($setup.ExitCode -ne 0) { throw 'Inno Setup compiler setup failed.' }
-          & ./tools/build-windows.ps1 -InnoCompiler (Join-Path $compiler 'ISCC.exe') -Version $env:RELEASE_TAG.TrimStart('v')
+          & ./tools/build-windows.ps1 -InnoCompiler (Join-Path $compiler 'ISCC.exe') -Version $env:RELEASE_VERSION.TrimStart('v')
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roomy-windows-x64
+          path: |
+            artifacts/windows/Roomy-Setup.exe
+            artifacts/windows/Roomy-Portable.exe
+          if-no-files-found: error
 
       - name: Upload to the release
+        if: github.ref_type == 'tag'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}

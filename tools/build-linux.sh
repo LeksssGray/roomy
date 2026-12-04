@@ -4,7 +4,7 @@ set -eu
 repo=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 output=${1:-"$repo/artifacts/linux"}
 case "$output" in /*) ;; *) output="$(pwd)/$output" ;; esac
-version=${2:-0.3.0}
+version=${2:-0.4.0}
 if ! printf '%s\n' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
     printf '%s\n' 'Expected a numeric version such as 0.1.0.' >&2
     exit 2
