@@ -55,10 +55,11 @@ public partial class App : Application
                 WindowStartupLocation = WindowStartupLocation.CenterScreen,
                 ShowInTaskbar = true
             };
-            tools.SelectVolume(args.ElementAtOrDefault(2));
+            var requestedRoots = args[2..].Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+            tools.SelectVolumes(requestedRoots);
             MainWindow = tools;
             tools.Show();
-            await tools.RunAsync(operation);
+            await tools.RunAsync(operation, requestedRoots);
             return;
         }
 

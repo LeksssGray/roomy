@@ -80,7 +80,7 @@ static class ProgramChecks
             if (window.IsVisible) window.Close();
         }
         Console.WriteLine("PASS: program search, drive filter, treemap selection, folder navigation and demo restrictions.");
-        var tools = new DiskToolsWindow([@"C:\"], demo: true)
+        var tools = new DiskToolsWindow([@"C:\", @"D:\"], demo: true)
         {
             Left = -20000, Top = -20000, ShowActivated = false,
             WindowStartupLocation = WindowStartupLocation.Manual,
@@ -88,11 +88,26 @@ static class ProgramChecks
         tools.Show();
         try
         {
-            Require(new[] { "CheckButton", "HealthButton", "AnalyzeButton", "OptimizeButton", "MemoryButton", "MemoryResultButton" }
+            Require(new[] { "CheckButton", "HealthButton", "AnalyzeButton", "OptimizeButton", "MemoryButton", "CancelMemoryButton", "MemoryResultButton" }
                 .All(name => tools.FindName(name) is Button { IsEnabled: false }),
                 "The disk tools must stay inactive in demo mode.");
+            var volumes = (ListBox)tools.FindName("Volumes");
+            Require(volumes.SelectionMode == SelectionMode.Multiple && volumes.Items.Count == 2,
+                "The diagnostics window must accept multiple volumes.");
         }
         finally { tools.Close(); }
+        var activeTools = new DiskToolsWindow([@"C:\", @"D:\"], demo: false);
+        try
+        {
+            var volumes = (ListBox)activeTools.FindName("Volumes");
+            var check = (Button)activeTools.FindName("CheckButton");
+            volumes.SelectedItems.Add(@"D:\");
+            Require(volumes.SelectedItems.Count == 2 && check.IsEnabled,
+                "Selecting a second volume must preserve the initial selection.");
+            volumes.SelectedItems.Clear();
+            Require(!check.IsEnabled, "Volume actions must be disabled when the selection is empty.");
+        }
+        finally { activeTools.Close(); }
         Console.WriteLine("PASS: disk diagnostics dialog and demo restrictions.");
     }
 
@@ -209,9 +224,20 @@ static class ProgramChecks
             var analysis = DiskTools.VolumeTool(DiskOperation.Analyze, @"d:\");
             var optimization = DiskTools.VolumeTool(DiskOperation.Optimize, @"d:\");
             Require(analysis?.FileName == Path.Combine(Environment.SystemDirectory, "defrag.exe") &&
-                analysis.ArgumentList.SequenceEqual(["D:", "/A", "/V"]) &&
-                optimization?.ArgumentList.SequenceEqual(["D:", "/O", "/V"]) == true,
+                analysis.ArgumentList.SequenceEqual(["D:", "/A", "/U", "/V"]) &&
+                optimization?.ArgumentList.SequenceEqual(["D:", "/O", "/U", "/V"]) == true,
                 "Analysis and media-specific optimization must use separate commands for the selected volume.");
+            var schedule = DiskTools.MemoryScheduleTool(cancel: false);
+            Require(schedule is { UseShellExecute: false, CreateNoWindow: true, RedirectStandardOutput: true } &&
+                schedule.FileName == Path.Combine(Environment.SystemDirectory, "bcdedit.exe") &&
+                schedule.ArgumentList.SequenceEqual(["/bootsequence", "{memdiag}", "/addfirst"]) &&
+                DiskTools.MemoryScheduleTool(cancel: true).ArgumentList.SequenceEqual(["/bootsequence", "{memdiag}", "/remove"]),
+                "Scheduling must preserve other one-time boot entries and run without a console.");
+            var restart = DiskTools.RestartTool();
+            Require(restart is { UseShellExecute: false, CreateNoWindow: true } &&
+                restart.ArgumentList.SequenceEqual(["/r", "/t", "0", "/d", "p:1:1"]),
+                "The planned restart must allow apps to handle shutdown normally.");
+            Require(!string.IsNullOrWhiteSpace(DiskTools.MemoryUsage()), "Memory usage must be available without a system dialog.");
         }
         finally { root.Delete(recursive: true); }
         Console.WriteLine("PASS: workspace metadata, persisted residues, registry executable matching and read-only disk command.");

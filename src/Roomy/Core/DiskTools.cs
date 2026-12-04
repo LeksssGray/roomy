@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Diagnostics.Eventing.Reader;
 using System.Runtime.InteropServices;
@@ -5,7 +6,7 @@ using System.Text;
 
 namespace Roomy.Core;
 
-public enum DiskOperation { Check, Health, Analyze, Optimize }
+public enum DiskOperation { Check, Health, Analyze, Optimize, ScheduleMemory, CancelMemory }
 
 public static class DiskTools
 {
@@ -21,7 +22,20 @@ public static class DiskTools
             DiskOperation.Optimize => ("defrag.exe", "/O"),
             _ => throw new ArgumentOutOfRangeException(nameof(operation))
         };
-        var encoding = CodePagesEncodingProvider.Instance.GetEncoding((int)GetOEMCP()) ?? Encoding.UTF8;
+        var volume = $"{char.ToUpperInvariant(root[0])}:";
+        return option == null ? HiddenTool(tool, volume) : HiddenTool(tool, volume, option, "/U", "/V");
+    }
+
+    public static ProcessStartInfo MemoryScheduleTool(bool cancel) =>
+        HiddenTool("bcdedit.exe", "/bootsequence", "{memdiag}", cancel ? "/remove" : "/addfirst");
+
+    public static ProcessStartInfo RestartTool() => HiddenTool("shutdown.exe", "/r", "/t", "0", "/d", "p:1:1");
+
+    static ProcessStartInfo HiddenTool(string tool, params string[] arguments)
+    {
+        // CHKDSK writes the ANSI code page to redirected streams. The other tools use OEM.
+        var codePage = tool == "chkdsk.exe" ? GetACP() : GetOEMCP();
+        var encoding = CodePagesEncodingProvider.Instance.GetEncoding((int)codePage) ?? Encoding.UTF8;
         var info = new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, tool))
         {
             UseShellExecute = false,
@@ -32,29 +46,35 @@ public static class DiskTools
             StandardOutputEncoding = encoding,
             StandardErrorEncoding = encoding
         };
-        info.ArgumentList.Add($"{char.ToUpperInvariant(root[0])}:");
-        if (option != null)
-        {
-            info.ArgumentList.Add(option);
-            info.ArgumentList.Add("/V");
-        }
+        foreach (var argument in arguments) info.ArgumentList.Add(argument);
         return info;
     }
 
-    public static async Task<(int ExitCode, string Report)> RunVolumeToolAsync(DiskOperation operation, string root)
+    public static Task<int> RunVolumeToolAsync(DiskOperation operation, string root, Action<string> writeLine)
     {
         var info = VolumeTool(operation, root);
         if (info == null || new DriveInfo(root) is not { DriveType: DriveType.Fixed, IsReady: true })
             throw new IOException("Выбранный локальный том недоступен.");
 
+        return RunToolAsync(info, writeLine);
+    }
+
+    public static Task<int> SetMemoryScheduleAsync(bool cancel, Action<string> writeLine) =>
+        RunToolAsync(MemoryScheduleTool(cancel), writeLine);
+
+    public static Task<int> RestartAsync(Action<string> writeLine) => RunToolAsync(RestartTool(), writeLine);
+
+    static async Task<int> RunToolAsync(ProcessStartInfo info, Action<string> writeLine)
+    {
         using var process = Process.Start(info) ?? throw new InvalidOperationException("Windows не запустила средство.");
         process.StandardInput.Close();
-        var output = process.StandardOutput.ReadToEndAsync();
-        var errors = process.StandardError.ReadToEndAsync();
-        await process.WaitForExitAsync();
-        var report = string.Join(Environment.NewLine, new[] { (await output).Trim(), (await errors).Trim() }
-            .Where(part => part.Length > 0));
-        return (process.ExitCode, report);
+        await Task.WhenAll(process.WaitForExitAsync(), ReadLinesAsync(process.StandardOutput), ReadLinesAsync(process.StandardError));
+        return process.ExitCode;
+
+        async Task ReadLinesAsync(StreamReader stream)
+        {
+            while (await stream.ReadLineAsync() is { } line) writeLine(line);
+        }
     }
 
     public static string StorageHealth()
@@ -121,9 +141,28 @@ public static class DiskTools
         return $"{result.TimeCreated:g} · Событие {result.Id}\n{result.FormatDescription()}";
     }
 
-    public static ProcessStartInfo MemoryScheduler() =>
-        new(Path.Combine(Environment.SystemDirectory, "MdSched.exe")) { UseShellExecute = true };
+    public static string MemoryUsage()
+    {
+        var status = new MemoryStatus { Length = (uint)Marshal.SizeOf<MemoryStatus>() };
+        if (!GlobalMemoryStatusEx(ref status)) throw new Win32Exception(Marshal.GetLastWin32Error());
+        return $"Занято ОЗУ: {status.Load}%\nДоступно: {Format.Bytes((long)status.AvailablePhysical)} из {Format.Bytes((long)status.TotalPhysical)}";
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct MemoryStatus
+    {
+        public uint Length, Load;
+        public ulong TotalPhysical, AvailablePhysical, TotalPageFile, AvailablePageFile;
+        public ulong TotalVirtual, AvailableVirtual, AvailableExtendedVirtual;
+    }
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    static extern bool GlobalMemoryStatusEx(ref MemoryStatus status);
 
     [DllImport("kernel32.dll")]
     static extern uint GetOEMCP();
+
+    [DllImport("kernel32.dll")]
+    static extern uint GetACP();
 }
