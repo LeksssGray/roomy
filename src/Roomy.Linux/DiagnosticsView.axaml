@@ -5,12 +5,14 @@
     <StackPanel Grid.ColumnSpan="3" Orientation="Horizontal" Spacing="8" Margin="0,0,0,12">
       <Button Name="RefreshButton" Classes="primary" Content="Обновить данные" Click="Refresh_Click" />
       <Button Name="CancelButton" Content="Отменить ожидание" IsVisible="False" Click="Cancel_Click" />
+      <Button Name="StopQueueButton" Content="Остановить после текущего" IsVisible="False" Click="StopQueue_Click" />
     </StackPanel>
     <Grid Grid.Row="1" RowDefinitions="*,Auto">
       <Border Classes="panel">
         <Grid RowDefinitions="Auto,*">
           <TextBlock Text="Диски и разделы" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,6" />
-          <ListBox Grid.Row="1" Name="Drives" SelectionChanged="Drive_Changed">
+          <ListBox Grid.Row="1" Name="Drives" SelectionMode="Multiple,Toggle" SelectionChanged="Drive_Changed"
+                   AutomationProperties.Name="Выбранные диски и разделы">
             <ListBox.ItemTemplate>
               <DataTemplate><TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" /></DataTemplate>
             </ListBox.ItemTemplate>

@@ -13,7 +13,7 @@ public sealed partial class App(LinuxProfile profile, bool smoke) : Application
     public override void OnFrameworkInitializationCompleted()
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
-            desktop.MainWindow = new MainWindow(profile, smoke);
+            desktop.MainWindow = OperatingSystem.IsMacOS() ? new MacWindow(smoke) : new MainWindow(profile, smoke);
         base.OnFrameworkInitializationCompleted();
     }
 }

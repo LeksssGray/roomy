@@ -13,9 +13,13 @@ static class Program
         try
         {
             if (args.Contains("--self-test")) return LinuxChecks.Run();
-            var installed = args.Contains("--installed");
+            var mac = OperatingSystem.IsMacOS();
+            var probe = Array.IndexOf(args, "--probe");
+            if (mac && probe >= 0)
+                return LinuxChecks.ProbeMacAsync(args.ElementAtOrDefault(probe + 1)).GetAwaiter().GetResult();
+            var installed = !mac && args.Contains("--installed");
             var profile = new LinuxProfile(installed);
-            if (args.Contains("--probe")) return LinuxChecks.Probe(profile);
+            if (probe >= 0) return LinuxChecks.Probe(profile);
             if (args.Contains("--background")) return installed ? BackgroundChecks.RunAsync(profile).GetAwaiter().GetResult() : 2;
             return AppBuilder.Configure(() => new App(profile, args.Contains("--smoke-ui")))
                 .UsePlatformDetect().StartWithClassicDesktopLifetime(args);

@@ -13,18 +13,23 @@ static class LinuxCommands
         return result is { ExitCode: 0 } ? result.Output : null;
     }
 
-    public static async Task<CommandResult?> RunAsync(string program, IEnumerable<string> arguments, CancellationToken ct)
+    public static async Task<CommandResult?> RunAsync(string program, IEnumerable<string> arguments, CancellationToken ct,
+        Action<string>? writeLine = null)
     {
         if (!File.Exists(program)) return null;
-        var info = new ProcessStartInfo(program) { RedirectStandardOutput = true, RedirectStandardError = true };
+        var info = new ProcessStartInfo(program)
+        {
+            UseShellExecute = false, CreateNoWindow = true,
+            RedirectStandardOutput = true, RedirectStandardError = true
+        };
         info.Environment["LC_ALL"] = "C";
         foreach (var arg in arguments) info.ArgumentList.Add(arg);
         using var process = Process.Start(info);
         if (process is null) return null;
         try
         {
-            var output = process.StandardOutput.ReadToEndAsync(ct);
-            var errors = process.StandardError.ReadToEndAsync(ct);
+            var output = ReadAsync(process.StandardOutput);
+            var errors = ReadAsync(process.StandardError);
             await process.WaitForExitAsync(ct);
             return new(process.ExitCode, await output, await errors);
         }
@@ -33,6 +38,13 @@ static class LinuxCommands
             try { if (!process.HasExited) process.Kill(); }
             catch (Exception ex) when (ex is InvalidOperationException or Win32Exception) { }
             throw;
+        }
+
+        async Task<string> ReadAsync(StreamReader stream)
+        {
+            if (writeLine is null) return await stream.ReadToEndAsync(ct);
+            while (await stream.ReadLineAsync(ct) is { } line) writeLine(line);
+            return "";
         }
     }
 

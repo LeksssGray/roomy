@@ -1,0 +1,53 @@
+name: macOS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/Roomy.Linux/**'
+      - 'src/Roomy/Core/SpaceScanner.cs'
+      - 'src/Roomy/Core/Format.cs'
+      - 'tools/build-macos.sh'
+      - '.github/workflows/macos.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  packages:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build and verify macOS bundle
+        env:
+          ROOMY_ARCH: ${{ matrix.arch }}
+        run: |
+          sh tools/build-macos.sh artifacts/macos "$ROOMY_ARCH"
+          ditto -x -k "artifacts/macos/Roomy-macOS-$ROOMY_ARCH.zip" "$RUNNER_TEMP/roomy"
+          app="$RUNNER_TEMP/roomy/Roomy.app/Contents/MacOS/Roomy.Linux"
+          "$app" --self-test
+          volume="RoomyFixture-$GITHUB_RUN_ID"
+          mount="$RUNNER_TEMP/$volume"
+          hdiutil create -quiet -size 64m -fs 'JHFS+' -volname "$volume" "$RUNNER_TEMP/roomy-fixture.dmg"
+          hdiutil attach -quiet -readonly -nobrowse -mountpoint "$mount" "$RUNNER_TEMP/roomy-fixture.dmg"
+          trap 'hdiutil detach -quiet "$mount"' EXIT
+          "$app" --probe "$volume"
+          "$app" --smoke-ui
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roomy-macos-${{ matrix.arch }}
+          path: artifacts/macos/*.zip
+          if-no-files-found: error

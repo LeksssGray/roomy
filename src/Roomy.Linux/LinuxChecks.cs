@@ -4,6 +4,24 @@ namespace Roomy.Linux;
 
 static class LinuxChecks
 {
+    public static async Task<int> ProbeMacAsync(string? volumeName)
+    {
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        var devices = await MacDiagnostics.DevicesAsync(timeout.Token);
+        var memory = await MacDiagnostics.MemoryAsync(timeout.Token);
+        if (devices.Count == 0 || !devices.Any(drive => drive.IsVolume) || memory.Total <= 0)
+            throw new InvalidOperationException("Missing macOS volumes or memory information.");
+        await MacDiagnostics.StatusAsync(devices[0], timeout.Token);
+        Console.WriteLine($"PASS: macOS disk inventory ({devices.Count}) and memory information.");
+        if (volumeName is not null)
+        {
+            var volume = devices.Single(drive => drive.IsVolume && drive.Name == volumeName);
+            var result = await MacDiagnostics.VerifyAsync(volume, timeout.Token, Console.WriteLine);
+            if (result.ExitCode != 0) throw new InvalidOperationException($"Volume verification returned {result.ExitCode}.");
+        }
+        return 0;
+    }
+
     public static int Probe(LinuxProfile profile)
     {
         var apps = LinuxInventory.ReadAsync(CancellationToken.None).GetAwaiter().GetResult();
@@ -64,6 +82,7 @@ static class LinuxChecks
         Equal(false, LinuxRemoval.AptArguments("roomy", simulate: false).Contains("-y"));
         Equal("roomy:amd64,related", string.Join(',', LinuxRemoval.AptRemovals("Remv roomy:amd64 [0.1.0]\nRemv related [1.0]\nRemv ")));
         CheckDiagnostics();
+        CheckMacDiagnostics();
 
         var fixture = Directory.CreateTempSubdirectory("roomy-linux-test-");
         try
@@ -115,6 +134,36 @@ static class LinuxChecks
 
         Console.WriteLine("PASS: disk scan, mount boundaries, package formats, workspace discovery, project links and XDG autostart.");
         return 0;
+    }
+
+    static void CheckMacDiagnostics()
+    {
+        var disks = MacDiagnostics.ParseDevices("""
+            <?xml version="1.0" encoding="UTF-8"?>
+            <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+            <plist version="1.0"><dict><key>AllDisksAndPartitions</key><array>
+              <dict><key>DeviceIdentifier</key><string>disk0</string>
+                <key>Partitions</key><array>
+                  <dict><key>DeviceIdentifier</key><string>disk0s1</string><key>Content</key><string>EFI</string></dict>
+                  <dict><key>DeviceIdentifier</key><string>disk0s2</string><key>Content</key><string>Apple_HFS</string>
+                    <key>VolumeName</key><string>Archive &amp; Work</string></dict>
+                </array>
+              </dict>
+              <dict><key>DeviceIdentifier</key><string>disk1</string>
+                <key>APFSVolumes</key><array>
+                  <dict><key>DeviceIdentifier</key><string>disk1s1</string><key>VolumeName</key><string>Data</string>
+                    <key>Size</key><integer>16777216</integer></dict>
+                </array>
+              </dict>
+              <dict><key>DeviceIdentifier</key><string>disk9; verify</string></dict>
+            </array></dict></plist>
+            """);
+        Equal("disk0,disk0s2,disk1,disk1s1", string.Join(',', disks.Select(drive => drive.Id)));
+        Equal("Archive & Work", disks[1].Name);
+        Equal("verifyVolume /dev/disk1s1", string.Join(' ', MacDiagnostics.VerifyArguments(disks[3])));
+        Equal<long?>(32768, MacDiagnostics.ParseFreeMemory("Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free: 2."));
+        Equal<long?>(null, MacDiagnostics.ParseFreeMemory("invalid"));
+        Console.WriteLine("PASS: macOS APFS/HFS+ inventory, read-only command and memory parser.");
     }
 
     static void CheckDiagnostics()

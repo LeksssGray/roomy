@@ -163,12 +163,12 @@ internal static class LinuxDiagnostics
     }
 
     public static async Task<(CommandResult Output, bool MountChanged)> FileSystemAsync(
-        LinuxDrive selected, bool elevate, CancellationToken ct)
+        LinuxDrive selected, bool elevate, CancellationToken ct, Action<string>? writeLine = null)
     {
         var current = await FindDeviceAsync(selected, ct);
         if (!current.CanCheckFileSystem) throw new InvalidOperationException("Размонтируйте ext2, ext3 или ext4 перед проверкой.");
         var command = FsTool ?? throw new InvalidOperationException("Для проверки ext нужен пакет e2fsprogs.");
-        var result = await RunAsync(command, FsArguments(current), elevate, ct);
+        var result = await RunAsync(command, FsArguments(current), elevate, ct, writeLine);
         var devices = await DevicesAsync(ct);
         var stable = devices.Any(device => device.Id == current.Id && device.Path == current.Path && device.CanCheckFileSystem);
         return (result, !stable);
@@ -196,12 +196,13 @@ internal static class LinuxDiagnostics
             ?? throw new InvalidOperationException("Устройство недоступно. Обновите список дисков.");
     }
 
-    static async Task<CommandResult> RunAsync(string command, string[] args, bool elevate, CancellationToken ct)
+    static async Task<CommandResult> RunAsync(string command, string[] args, bool elevate, CancellationToken ct,
+        Action<string>? writeLine = null)
     {
         if (elevate && !CanElevate) throw new InvalidOperationException("Для запроса прав нужен pkexec и агент polkit.");
         var result = elevate
-            ? await LinuxCommands.RunAsync("/usr/bin/pkexec", ["--disable-internal-agent", command, ..args], ct)
-            : await LinuxCommands.RunAsync(command, args, ct);
+            ? await LinuxCommands.RunAsync("/usr/bin/pkexec", ["--disable-internal-agent", command, ..args], ct, writeLine)
+            : await LinuxCommands.RunAsync(command, args, ct, writeLine);
         return result ?? throw new IOException("Диагностическая утилита недоступна.");
     }
 
