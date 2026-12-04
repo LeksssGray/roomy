@@ -1,7 +1,7 @@
 <Window x:Class="Roomy.Views.DiskToolsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Диагностика дисков · Roomy" Width="690" SizeToContent="Height" ResizeMode="NoResize"
+        Title="Диагностика дисков · Roomy" Width="690" Height="560" MinWidth="590" MinHeight="460"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
         Background="{StaticResource BgBrush}" Foreground="{StaticResource TextBrush}"
         FontFamily="{StaticResource UiFont}" FontSize="14">
@@ -13,30 +13,43 @@
                 <Setter Property="Margin" Value="0,6,0,16" />
             </Style>
         </Grid.Resources>
-        <StackPanel>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel x:Name="Actions">
             <TextBlock Text="Диагностика дисков" FontFamily="{StaticResource DisplayFont}" FontSize="27"
                        FontWeight="Bold" Margin="0,0,0,16" />
-            <StackPanel Orientation="Horizontal">
+            <WrapPanel>
                 <ComboBox x:Name="Volume" Width="95" Margin="0,0,8,0" Style="{StaticResource DarkComboBox}"
                           AutomationProperties.Name="Том для проверки" />
                 <Button x:Name="CheckButton" Content="Проверить том" Style="{StaticResource SecondaryButton}" Click="Check_Click" />
-            </StackPanel>
+                <Button x:Name="AnalyzeButton" Content="Анализ оптимизации" Style="{StaticResource SecondaryButton}"
+                        Margin="8,0,0,0" Click="Analyze_Click" />
+                <Button x:Name="OptimizeButton" Content="Оптимизировать том" Style="{StaticResource SecondaryButton}"
+                        Margin="8,0,0,0" Click="Optimize_Click" />
+            </WrapPanel>
             <TextBlock Style="{StaticResource DiskDescription}"
-                       Text="CHKDSK проверяет файловую систему в режиме чтения. Windows запросит права администратора." />
+                       Text="CHKDSK проверяет файловую систему в режиме чтения. Для оптимизации Windows выбирает операцию по типу носителя. Эти действия требуют прав администратора." />
             <Button x:Name="HealthButton" Content="Состояние накопителей" Style="{StaticResource SecondaryButton}"
                     HorizontalAlignment="Left" Click="Health_Click" />
             <TextBlock Style="{StaticResource DiskDescription}"
                        Text="Показывает тип носителя и состояние, которое сообщает подсистема хранения Windows." />
-            <Button x:Name="OptimizeButton" Content="Оптимизация дисков Windows" Style="{StaticResource SecondaryButton}"
-                    HorizontalAlignment="Left" Click="Optimize_Click" />
-            <TextBlock Style="{StaticResource DiskDescription}"
-                       Text="Открывает штатное средство Windows. Оно выбирает тип оптимизации для носителя. Для диагностики ошибок используйте проверку тома." />
-            <Button x:Name="MemoryButton" Content="Диагностика оперативной памяти" Style="{StaticResource SecondaryButton}"
-                    HorizontalAlignment="Left" Click="Memory_Click" />
+            <WrapPanel>
+                <Button x:Name="MemoryButton" Content="Запланировать проверку ОЗУ" Style="{StaticResource SecondaryButton}"
+                        Click="Memory_Click" />
+                <Button x:Name="MemoryResultButton" Content="Последний результат ОЗУ" Style="{StaticResource SecondaryButton}"
+                        Margin="8,0,0,0" Click="MemoryResult_Click" />
+            </WrapPanel>
             <TextBlock Style="{StaticResource DiskDescription}"
                        Text="Открывает средство проверки ОЗУ. Время перезагрузки выбирается в окне Windows." />
-            <TextBlock x:Name="StatusText" TextWrapping="Wrap" Foreground="{StaticResource WarnBrush}"
-                       AutomationProperties.LiveSetting="Polite" />
         </StackPanel>
+        <TextBlock Grid.Row="1" x:Name="StatusText" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"
+                   Margin="0,0,0,8" AutomationProperties.LiveSetting="Polite" />
+        <TextBox Grid.Row="2" x:Name="Report" IsReadOnly="True" TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto" Padding="12" Background="{StaticResource BgBrush}"
+                 Foreground="{StaticResource TextBrush}" BorderBrush="{StaticResource MutedBrush}"
+                 AutomationProperties.Name="Отчёт диагностики" />
     </Grid>
 </Window>

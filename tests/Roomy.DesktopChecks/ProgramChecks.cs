@@ -88,7 +88,7 @@ static class ProgramChecks
         tools.Show();
         try
         {
-            Require(new[] { "CheckButton", "HealthButton", "OptimizeButton", "MemoryButton" }
+            Require(new[] { "CheckButton", "HealthButton", "AnalyzeButton", "OptimizeButton", "MemoryButton", "MemoryResultButton" }
                 .All(name => tools.FindName(name) is Button { IsEnabled: false }),
                 "The disk tools must stay inactive in demo mode.");
         }
@@ -200,10 +200,18 @@ static class ProgramChecks
             Require(ProgramEvidence.ExecutablePath("\"" + Path.Combine(data.FullName, "app.exe") + "\" /background") ==
                 Path.Combine(data.FullName, "app.exe") && ProgramEvidence.ExecutablePath("cmd.exe /c sample") is null,
                 "Registry matching must use absolute executable paths.");
-            var volume = DiskTools.VolumeCheck(@"d:\");
-            Require(volume is not null && volume.Verb == "runas" && volume.ArgumentList.Last().EndsWith("'D:'") &&
-                DiskTools.VolumeCheck(@"C:\folder") is null && DiskTools.VolumeCheck("C: & other.exe") is null,
+            var volume = DiskTools.VolumeTool(DiskOperation.Check, @"d:\");
+            Require(volume is { UseShellExecute: false, CreateNoWindow: true, RedirectStandardOutput: true, RedirectStandardError: true } &&
+                volume.FileName == Path.Combine(Environment.SystemDirectory, "chkdsk.exe") && volume.ArgumentList.SequenceEqual(["D:"]) &&
+                DiskTools.VolumeTool(DiskOperation.Check, @"C:\folder") is null &&
+                DiskTools.VolumeTool(DiskOperation.Check, "C: & other.exe") is null,
                 "The volume check must construct a read-only Windows command for one validated drive letter.");
+            var analysis = DiskTools.VolumeTool(DiskOperation.Analyze, @"d:\");
+            var optimization = DiskTools.VolumeTool(DiskOperation.Optimize, @"d:\");
+            Require(analysis?.FileName == Path.Combine(Environment.SystemDirectory, "defrag.exe") &&
+                analysis.ArgumentList.SequenceEqual(["D:", "/A", "/V"]) &&
+                optimization?.ArgumentList.SequenceEqual(["D:", "/O", "/V"]) == true,
+                "Analysis and media-specific optimization must use separate commands for the selected volume.");
         }
         finally { root.Delete(recursive: true); }
         Console.WriteLine("PASS: workspace metadata, persisted residues, registry executable matching and read-only disk command.");

@@ -39,6 +39,29 @@ public partial class App : Application
             return i >= 0 && i + 1 < args.Length ? args[i + 1] : null;
         }
 
+        if (args is ["--disk-diagnostics", ..])
+        {
+            if (!Admin.IsElevated || !Enum.TryParse<DiskOperation>(Arg("--disk-diagnostics"), out var operation) ||
+                !Enum.IsDefined(operation))
+            {
+                Shutdown(2);
+                return;
+            }
+
+            var roots = DriveInfo.GetDrives().Where(drive => drive is { DriveType: DriveType.Fixed, IsReady: true })
+                .Select(drive => drive.Name).ToArray();
+            var tools = new Views.DiskToolsWindow(roots, demo: false)
+            {
+                WindowStartupLocation = WindowStartupLocation.CenterScreen,
+                ShowInTaskbar = true
+            };
+            tools.SelectVolume(args.ElementAtOrDefault(2));
+            MainWindow = tools;
+            tools.Show();
+            await tools.RunAsync(operation);
+            return;
+        }
+
         DispatcherUnhandledException += (_, ex) =>
         {
             MessageBox.Show(ex.Exception.Message, "Ошибка Roomy", MessageBoxButton.OK, MessageBoxImage.Warning);
