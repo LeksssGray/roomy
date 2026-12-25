@@ -1,0 +1,2316 @@
+{
+  "strings": [
+    {
+      "key": "AppName",
+      "en": "Roomy",
+      "ru": "Roomy",
+      "zh-Hans": "Roomy",
+      "vi": "Roomy",
+      "pt-BR": "Roomy"
+    },
+    {
+      "key": "TitleMain",
+      "en": "Roomy",
+      "ru": "Roomy",
+      "zh-Hans": "Roomy",
+      "vi": "Roomy",
+      "pt-BR": "Roomy"
+    },
+    {
+      "key": "SettingsTitle",
+      "en": "Roomy settings",
+      "ru": "Настройки Roomy",
+      "zh-Hans": "Roomy 设置",
+      "vi": "Cài đặt Roomy",
+      "pt-BR": "Configurações do Roomy"
+    },
+    {
+      "key": "BadgeAdmin",
+      "en": "ADMIN",
+      "ru": "АДМИН",
+      "zh-Hans": "管理员",
+      "vi": "ADMIN",
+      "pt-BR": "ADMIN"
+    },
+    {
+      "key": "BadgeSafe",
+      "en": "SAFE",
+      "ru": "БЕЗОПАСНО",
+      "zh-Hans": "安全",
+      "vi": "AN TOÀN",
+      "pt-BR": "SEGURO"
+    },
+    {
+      "key": "BadgeYourCall",
+      "en": "YOUR CALL",
+      "ru": "НА ВАШЕ УСМОТРЕНИЕ",
+      "zh-Hans": "自行决定",
+      "vi": "TÙY BẠN CHỌN",
+      "pt-BR": "VOCÊ DECIDE"
+    },
+    {
+      "key": "NeedsAdmin",
+      "en": "NEEDS ADMIN",
+      "ru": "НУЖЕН АДМИН",
+      "zh-Hans": "需要管理员",
+      "vi": "CẦN ADMIN",
+      "pt-BR": "PRECISA DE ADMIN"
+    },
+    {
+      "key": "Nothing",
+      "en": "nothing",
+      "ru": "ничего",
+      "zh-Hans": "无",
+      "vi": "không có",
+      "pt-BR": "nada"
+    },
+    {
+      "key": "NeedsAdminLower",
+      "en": "needs admin",
+      "ru": "нужен админ",
+      "zh-Hans": "需要管理员",
+      "vi": "cần admin",
+      "pt-BR": "precisa de admin"
+    },
+    {
+      "key": "UninstallInSteam",
+      "en": "Uninstall in Steam",
+      "ru": "Удалить через Steam",
+      "zh-Hans": "在 Steam 中卸载",
+      "vi": "Gỡ cài đặt trong Steam",
+      "pt-BR": "Desinstalar pela Steam"
+    },
+    {
+      "key": "ShowInExplorer",
+      "en": "Show in File Explorer",
+      "ru": "Показать в Проводнике",
+      "zh-Hans": "在文件资源管理器中显示",
+      "vi": "Hiện trong File Explorer",
+      "pt-BR": "Mostrar no Explorador de Arquivos"
+    },
+    {
+      "key": "OpenInExplorer",
+      "en": "Open in File Explorer",
+      "ru": "Открыть в Проводнике",
+      "zh-Hans": "在文件资源管理器中打开",
+      "vi": "Mở trong File Explorer",
+      "pt-BR": "Abrir no Explorador de Arquivos"
+    },
+    {
+      "key": "RestartAsAdmin",
+      "en": "Restart as admin",
+      "ru": "Перезапустить от имени администратора",
+      "zh-Hans": "以管理员身份重启",
+      "vi": "Khởi động lại với quyền admin",
+      "pt-BR": "Reiniciar como admin"
+    },
+    {
+      "key": "RemoveWithWindows",
+      "en": "Remove it with Windows",
+      "ru": "Удалить средствами Windows",
+      "zh-Hans": "用 Windows 自带功能删除",
+      "vi": "Xóa bằng Windows",
+      "pt-BR": "Remover pelo Windows"
+    },
+    {
+      "key": "StoragePath",
+      "en": "Settings → Storage → Temporary files → Previous Windows installation(s)",
+      "ru": "Параметры → Система → Память → Временные файлы → Предыдущие установки Windows",
+      "zh-Hans": "设置 → 系统 → 存储 → 临时文件 → 以前的 Windows 安装文件",
+      "vi": "Cài đặt → Lưu trữ → Tệp tạm thời → Các bản cài đặt Windows trước đó",
+      "pt-BR": "Configurações → Armazenamento → Arquivos temporários → Instalações anteriores do Windows"
+    },
+    {
+      "key": "TooltipSettings",
+      "en": "Settings",
+      "ru": "Настройки",
+      "zh-Hans": "设置",
+      "vi": "Cài đặt",
+      "pt-BR": "Configurações"
+    },
+    {
+      "key": "Minimize",
+      "en": "Minimize",
+      "ru": "Свернуть",
+      "zh-Hans": "最小化",
+      "vi": "Thu nhỏ",
+      "pt-BR": "Minimizar"
+    },
+    {
+      "key": "Maximize",
+      "en": "Maximize",
+      "ru": "Развернуть",
+      "zh-Hans": "最大化",
+      "vi": "Phóng to",
+      "pt-BR": "Maximizar"
+    },
+    {
+      "key": "RestoreWindow",
+      "en": "Restore",
+      "ru": "Свернуть в окно",
+      "zh-Hans": "向下还原",
+      "vi": "Khôi phục",
+      "pt-BR": "Restaurar"
+    },
+    {
+      "key": "CloseWindow",
+      "en": "Close",
+      "ru": "Закрыть",
+      "zh-Hans": "关闭",
+      "vi": "Đóng",
+      "pt-BR": "Fechar"
+    },
+    {
+      "key": "ShowDetails",
+      "en": "Show details",
+      "ru": "Показать подробности",
+      "zh-Hans": "显示详细信息",
+      "vi": "Hiện chi tiết",
+      "pt-BR": "Mostrar detalhes"
+    },
+    {
+      "key": "TooltipUpFolder",
+      "en": "Up one folder",
+      "ru": "На уровень выше",
+      "zh-Hans": "上一级文件夹",
+      "vi": "Lên một thư mục",
+      "pt-BR": "Subir uma pasta"
+    },
+    {
+      "key": "HeroTitle",
+      "en": "Let's make some room.",
+      "ru": "Освободим немного места.",
+      "zh-Hans": "来给电脑腾点空间吧。",
+      "vi": "Giải phóng thêm dung lượng nhé.",
+      "pt-BR": "Vamos abrir espaço."
+    },
+    {
+      "key": "HeroSubtitle",
+      "en": "Roomy finds what's filling up your PC and tells you, in plain English, what's safe to delete.",
+      "ru": "Roomy находит, что занимает место на ПК, и объясняет простыми словами, что можно удалить безопасно.",
+      "zh-Hans": "Roomy 帮你找出占满电脑空间的内容，并用大白话告诉你哪些可以放心删除。",
+      "vi": "Roomy giúp bạn xem gì đang chiếm chỗ trên máy và chỉ rõ mục nào an toàn để xóa.",
+      "pt-BR": "O Roomy descobre o que está enchendo o seu PC e explica, em português claro, o que é seguro apagar."
+    },
+    {
+      "key": "ScanMyPc",
+      "en": "Scan my PC",
+      "ru": "Сканировать ПК",
+      "zh-Hans": "扫描我的电脑",
+      "vi": "Quét máy tính",
+      "pt-BR": "Analisar meu PC"
+    },
+    {
+      "key": "ScanHint",
+      "en": "Takes a few seconds. Nothing gets deleted until you say so.",
+      "ru": "Займёт несколько секунд. Ничего не удалится без вашего согласия.",
+      "zh-Hans": "只需几秒钟。未经你同意，不会删除任何内容。",
+      "vi": "Chỉ mất vài giây. Không có gì bị xóa cho đến khi bạn đồng ý.",
+      "pt-BR": "Leva alguns segundos. Nada é apagado até você mandar."
+    },
+    {
+      "key": "Scanning",
+      "en": "Looking around your PC…",
+      "ru": "Осматриваем ПК…",
+      "zh-Hans": "正在查看你的电脑…",
+      "vi": "Đang quét máy tính của bạn…",
+      "pt-BR": "Dando uma olhada no seu PC…"
+    },
+    {
+      "key": "FoundPrefix",
+      "en": "Found ",
+      "ru": "Нашли ",
+      "zh-Hans": "已找到 ",
+      "vi": "Đã tìm thấy ",
+      "pt-BR": "Encontramos "
+    },
+    {
+      "key": "FoundSuffix",
+      "en": " you can safely clean so far",
+      "ru": " — столько можно безопасно очистить",
+      "zh-Hans": " 可安全清理",
+      "vi": " có thể dọn an toàn",
+      "pt-BR": " que dá para limpar com segurança até agora"
+    },
+    {
+      "key": "WeFound",
+      "en": "We found",
+      "ru": "Нашли",
+      "zh-Hans": "共发现",
+      "vi": "Tìm thấy",
+      "pt-BR": "Encontramos"
+    },
+    {
+      "key": "SafeToClean",
+      "en": "safe to clean",
+      "ru": "можно безопасно очистить",
+      "zh-Hans": "可安全清理",
+      "vi": "có thể dọn an toàn",
+      "pt-BR": "para limpar com segurança"
+    },
+    {
+      "key": "TabCleanup",
+      "en": "Cleanup",
+      "ru": "Очистка",
+      "zh-Hans": "清理",
+      "vi": "Dọn dẹp",
+      "pt-BR": "Limpeza"
+    },
+    {
+      "key": "TabSpaceMap",
+      "en": "Space map",
+      "ru": "Карта диска",
+      "zh-Hans": "空间地图",
+      "vi": "Bản đồ dung lượng",
+      "pt-BR": "Mapa do espaço"
+    },
+    {
+      "key": "AdminLockTitle",
+      "en": "Windows keeps some of the biggest leftovers locked.",
+      "ru": "Windows не даёт очистить самые крупные остатки.",
+      "zh-Hans": "一些最大的残留文件被 Windows 锁定了。",
+      "vi": "Windows đang khóa một số tệp thừa nặng nhất.",
+      "pt-BR": "O Windows bloqueia algumas das maiores sobras."
+    },
+    {
+      "key": "AdminLockHint",
+      "en": "Restart Roomy as admin to check Windows Update files too.",
+      "ru": "Перезапустите Roomy от имени администратора, чтобы проверить и файлы Windows Update.",
+      "zh-Hans": "以管理员身份重启 Roomy，即可一并检查 Windows 更新文件。",
+      "vi": "Khởi động lại Roomy với quyền admin để kiểm tra thêm các tệp Windows Update.",
+      "pt-BR": "Reinicie o Roomy como admin para verificar também os arquivos do Windows Update."
+    },
+    {
+      "key": "CleanAlreadyTitle",
+      "en": "Your PC is already squeaky clean ✨",
+      "ru": "На ПК уже идеально чисто ✨",
+      "zh-Hans": "你的电脑已经干净得发亮 ✨",
+      "vi": "Máy tính của bạn đã sạch bong rồi ✨",
+      "pt-BR": "Seu PC já está um brinco ✨"
+    },
+    {
+      "key": "CleanAlreadyHint",
+      "en": "Check the Space map tab to see what's actually using your space.",
+      "ru": "Откройте «Карту места», чтобы увидеть, что занимает место на самом деле.",
+      "zh-Hans": "切换到「空间地图」标签页，看看空间到底被什么占用了。",
+      "vi": "Xem tab Bản đồ dung lượng để biết gì đang chiếm chỗ trên máy.",
+      "pt-BR": "Veja a aba Mapa do espaço para descobrir o que realmente está ocupando seu disco."
+    },
+    {
+      "key": "SpaceMapTitle",
+      "en": "See exactly what's using your space",
+      "ru": "Посмотрите, что именно занимает место",
+      "zh-Hans": "看清你的空间都被什么占用",
+      "vi": "Xem rõ những gì đang chiếm dung lượng",
+      "pt-BR": "Veja exatamente o que está ocupando seu espaço"
+    },
+    {
+      "key": "SpaceMapHint",
+      "en": "Pick a drive and hit Scan. Big drives can take a minute.",
+      "ru": "Выберите диск и нажмите «Скан». Большие диски могут занять минуту.",
+      "zh-Hans": "选择一个磁盘并点击「扫描」。大容量磁盘可能需要一点时间。",
+      "vi": "Chọn ổ đĩa rồi nhấn Quét. Ổ lớn có thể mất khoảng 1 phút.",
+      "pt-BR": "Escolha uma unidade e clique em Analisar. Discos grandes podem levar um minuto."
+    },
+    {
+      "key": "MappingDrive",
+      "en": "Mapping your drive…",
+      "ru": "Строим карту диска…",
+      "zh-Hans": "正在绘制磁盘空间地图…",
+      "vi": "Đang lập bản đồ ổ đĩa…",
+      "pt-BR": "Mapeando sua unidade…"
+    },
+    {
+      "key": "BiggestFiles",
+      "en": "Biggest files",
+      "ru": "Самые большие файлы",
+      "zh-Hans": "最大的文件",
+      "vi": "Tệp lớn nhất",
+      "pt-BR": "Maiores arquivos"
+    },
+    {
+      "key": "BiggestFilesHint",
+      "en": "The single files taking up the most room.",
+      "ru": "Отдельные файлы, которые занимают больше всего места.",
+      "zh-Hans": "占用空间最多的单个文件。",
+      "vi": "Những tệp đơn lẻ chiếm nhiều chỗ nhất.",
+      "pt-BR": "Os arquivos que, sozinhos, ocupam mais espaço."
+    },
+    {
+      "key": "SelectedToClean",
+      "en": "Selected to clean",
+      "ru": "Выбрано для очистки",
+      "zh-Hans": "已选择待清理",
+      "vi": "Đã chọn để dọn",
+      "pt-BR": "Selecionado para limpar"
+    },
+    {
+      "key": "ScanAgain",
+      "en": "Scan again",
+      "ru": "Сканировать снова",
+      "zh-Hans": "重新扫描",
+      "vi": "Quét lại",
+      "pt-BR": "Analisar de novo"
+    },
+    {
+      "key": "CleaningUp",
+      "en": "Cleaning up…",
+      "ru": "Очищаем…",
+      "zh-Hans": "正在清理…",
+      "vi": "Đang dọn dẹp…",
+      "pt-BR": "Limpando…"
+    },
+    {
+      "key": "InUseSkipped",
+      "en": "Files that are in use get skipped, never forced.",
+      "ru": "Занятые файлы пропускаются и не удаляются принудительно.",
+      "zh-Hans": "正在使用的文件会被跳过，绝不强行删除。",
+      "vi": "Tệp đang mở sẽ được bỏ qua, không ép xóa.",
+      "pt-BR": "Arquivos em uso são pulados, nunca forçados."
+    },
+    {
+      "key": "YouJustFreed",
+      "en": "You just freed",
+      "ru": "Вы освободили",
+      "zh-Hans": "你刚刚释放了",
+      "vi": "Bạn vừa giải phóng",
+      "pt-BR": "Você acabou de liberar"
+    },
+    {
+      "key": "Before",
+      "en": "Before",
+      "ru": "Было",
+      "zh-Hans": "清理前",
+      "vi": "Trước",
+      "pt-BR": "Antes"
+    },
+    {
+      "key": "After",
+      "en": "After",
+      "ru": "Стало",
+      "zh-Hans": "清理后",
+      "vi": "Sau",
+      "pt-BR": "Depois"
+    },
+    {
+      "key": "ShareResult",
+      "en": "Share my result",
+      "ru": "Поделиться результатом",
+      "zh-Hans": "分享我的成果",
+      "vi": "Chia sẻ kết quả",
+      "pt-BR": "Compartilhar resultado"
+    },
+    {
+      "key": "Done",
+      "en": "Done",
+      "ru": "Готово",
+      "zh-Hans": "完成",
+      "vi": "Xong",
+      "pt-BR": "Concluir"
+    },
+    {
+      "key": "Cancel",
+      "en": "Cancel",
+      "ru": "Отмена",
+      "zh-Hans": "取消",
+      "vi": "Hủy",
+      "pt-BR": "Cancelar"
+    },
+    {
+      "key": "SettingsSection",
+      "en": "Settings",
+      "ru": "Настройки",
+      "zh-Hans": "设置",
+      "vi": "Cài đặt",
+      "pt-BR": "Configurações"
+    },
+    {
+      "key": "SettingsSectionHint",
+      "en": "Choose how Roomy cleans and when it checks in. Everything stays on this PC.",
+      "ru": "Выберите, как Roomy очищает и когда проверяет ПК. Все данные остаются на этом компьютере.",
+      "zh-Hans": "设置 Roomy 的清理方式和后台检查频率。所有数据都只保存在这台电脑上。",
+      "vi": "Chọn cách Roomy dọn dẹp và lịch kiểm tra nền. Mọi thứ đều chỉ lưu trên máy này.",
+      "pt-BR": "Escolha como o Roomy limpa e quando ele verifica. Tudo fica neste PC."
+    },
+    {
+      "key": "KeepInTray",
+      "en": "Keep Roomy in the system tray",
+      "ru": "Оставлять Roomy в системном трее",
+      "zh-Hans": "将 Roomy 保留在系统托盘",
+      "vi": "Giữ Roomy ở khay hệ thống",
+      "pt-BR": "Manter o Roomy na bandeja do sistema"
+    },
+    {
+      "key": "KeepInTrayHint",
+      "en": "Closing the window keeps checks running. Use Quit Roomy in the tray to exit.",
+      "ru": "При закрытии окна проверки продолжаются. Чтобы выйти, используйте «Выйти» в трее.",
+      "zh-Hans": "关闭窗口后，后台检查仍会继续运行。要彻底退出，请使用托盘中的「退出 Roomy」。",
+      "vi": "Đóng cửa sổ vẫn giữ kiểm tra nền chạy. Chọn Thoát Roomy ở khay hệ thống để thoát hẳn.",
+      "pt-BR": "Fechar a janela mantém as verificações rodando. Use Sair do Roomy na bandeja para encerrar."
+    },
+    {
+      "key": "StartWithWindows",
+      "en": "Start with Windows",
+      "ru": "Запускать с Windows",
+      "zh-Hans": "随 Windows 启动",
+      "vi": "Khởi động cùng Windows",
+      "pt-BR": "Iniciar com o Windows"
+    },
+    {
+      "key": "StartWithWindowsHint",
+      "en": "Start quietly in the tray when you sign in.",
+      "ru": "Тихо запускаться в трее при входе в систему.",
+      "zh-Hans": "登录 Windows 时在托盘中静默启动。",
+      "vi": "Tự chạy âm thầm ở khay hệ thống khi bạn đăng nhập.",
+      "pt-BR": "Inicia discretamente na bandeja quando você entra no Windows."
+    },
+    {
+      "key": "WindowsStartupSettings",
+      "en": "Windows startup settings",
+      "ru": "Настройки автозапуска Windows",
+      "zh-Hans": "Windows 启动应用设置",
+      "vi": "Cài đặt khởi động Windows",
+      "pt-BR": "Configurações de inicialização do Windows"
+    },
+    {
+      "key": "LowSpaceAlerts",
+      "en": "Tell me when my system drive is low",
+      "ru": "Сообщать, когда на системном диске мало места",
+      "zh-Hans": "系统盘空间不足时提醒我",
+      "vi": "Báo khi ổ hệ thống sắp đầy",
+      "pt-BR": "Avisar quando o disco do sistema estiver com pouco espaço"
+    },
+    {
+      "key": "LowSpaceAlertsHint",
+      "en": "A quick free-space check. At most one reminder per day.",
+      "ru": "Быстрая проверка свободного места. Не больше одного напоминания в день.",
+      "zh-Hans": "快速检查可用空间，每天最多提醒一次。",
+      "vi": "Kiểm tra nhanh dung lượng trống. Tối đa một lần nhắc mỗi ngày.",
+      "pt-BR": "Uma verificação rápida do espaço livre. No máximo um lembrete por dia."
+    },
+    {
+      "key": "Below",
+      "en": "Below",
+      "ru": "Меньше",
+      "zh-Hans": "低于",
+      "vi": "Dưới",
+      "pt-BR": "Abaixo de"
+    },
+    {
+      "key": "GbCheckEvery",
+      "en": "GB, check every",
+      "ru": "ГБ, проверять каждые",
+      "zh-Hans": "GB，检查间隔为",
+      "vi": "GB, kiểm tra mỗi",
+      "pt-BR": "GB, verificar a cada"
+    },
+    {
+      "key": "LowSpaceThresholdName",
+      "en": "Low-space alert limit in GB",
+      "ru": "Порог предупреждения о нехватке места, ГБ",
+      "zh-Hans": "空间不足提醒阈值（GB）",
+      "vi": "Ngưỡng cảnh báo dung lượng thấp (GB)",
+      "pt-BR": "Limite do alerta de pouco espaço, em GB"
+    },
+    {
+      "key": "CheckIntervalName",
+      "en": "How often to check",
+      "ru": "Как часто проверять",
+      "zh-Hans": "检查间隔",
+      "vi": "Tần suất kiểm tra",
+      "pt-BR": "Frequência da verificação"
+    },
+    {
+      "key": "Minutes30",
+      "en": "30 minutes",
+      "ru": "30 минут",
+      "zh-Hans": "30 分钟",
+      "vi": "30 phút",
+      "pt-BR": "30 minutos"
+    },
+    {
+      "key": "Minutes60",
+      "en": "60 minutes",
+      "ru": "60 минут",
+      "zh-Hans": "60 分钟",
+      "vi": "60 phút",
+      "pt-BR": "60 minutos"
+    },
+    {
+      "key": "WeeklyCacheCheck",
+      "en": "Check for cache buildup weekly",
+      "ru": "Проверять накопление кэша раз в неделю",
+      "zh-Hans": "每周检查缓存堆积情况",
+      "vi": "Kiểm tra cache tích tụ hàng tuần",
+      "pt-BR": "Verificar acúmulo de cache toda semana"
+    },
+    {
+      "key": "WeeklyCacheHint",
+      "en": "Checks temp files and app caches while you're idle and plugged in. Reminds you when at least 1 GB could be cleared. You review and choose what to delete.",
+      "ru": "Проверяет временные файлы и кэши приложений, когда вы не работаете и ПК подключён к сети. Напомнит, если можно освободить хотя бы 1 ГБ. Решаете и удаляете вы.",
+      "zh-Hans": "在你空闲且接通电源时检查临时文件和应用缓存，当可清理内容达到 1 GB 以上时提醒你。删不删、删什么，都由你来定。",
+      "vi": "Kiểm tra tệp tạm và cache ứng dụng khi máy rảnh và cắm nguồn. Chỉ nhắc khi có từ 1 GB trở lên. Bạn luôn tự xem và chọn mục cần xóa.",
+      "pt-BR": "Verifica arquivos temporários e caches de apps enquanto o PC está parado e na tomada. Avisa quando pelo menos 1 GB puder ser liberado. Você revisa e escolhe o que apagar."
+    },
+    {
+      "key": "PauseForDay",
+      "en": "Pause for a day",
+      "ru": "Пауза на день",
+      "zh-Hans": "暂停一天",
+      "vi": "Tạm dừng 1 ngày",
+      "pt-BR": "Pausar por um dia"
+    },
+    {
+      "key": "Resume",
+      "en": "Resume",
+      "ru": "Продолжить",
+      "zh-Hans": "恢复",
+      "vi": "Tiếp tục",
+      "pt-BR": "Retomar"
+    },
+    {
+      "key": "WindowsNotificationSettings",
+      "en": "Windows notification settings",
+      "ru": "Настройки уведомлений Windows",
+      "zh-Hans": "Windows 通知设置",
+      "vi": "Cài đặt thông báo Windows",
+      "pt-BR": "Configurações de notificação do Windows"
+    },
+    {
+      "key": "SaveSettings",
+      "en": "Save settings",
+      "ru": "Сохранить",
+      "zh-Hans": "保存设置",
+      "vi": "Lưu cài đặt",
+      "pt-BR": "Salvar configurações"
+    },
+    {
+      "key": "IJustFreed",
+      "en": "I just freed",
+      "ru": "Я только что освободил(а)",
+      "zh-Hans": "我刚刚释放了",
+      "vi": "Tôi vừa giải phóng",
+      "pt-BR": "Acabei de liberar"
+    },
+    {
+      "key": "ShareTagline",
+      "en": "Free · No ads · No account",
+      "ru": "Бесплатно · Без рекламы · Без аккаунта",
+      "zh-Hans": "免费 · 无广告 · 无需账号",
+      "vi": "Miễn phí · Không quảng cáo · Không cần tài khoản",
+      "pt-BR": "Grátis · Sem anúncios · Sem conta"
+    },
+    {
+      "key": "CatRecycle",
+      "en": "Recycle Bin",
+      "ru": "Корзина",
+      "zh-Hans": "回收站",
+      "vi": "Thùng rác",
+      "pt-BR": "Lixeira"
+    },
+    {
+      "key": "CatRecycleDesc",
+      "en": "Stuff you already deleted. It still takes up space until the bin is emptied.",
+      "ru": "То, что вы уже удалили. Оно занимает место, пока корзина не очищена.",
+      "zh-Hans": "你已经删除的内容。清空回收站之前，它们仍占用着空间。",
+      "vi": "Tệp bạn đã xóa nhưng vẫn chiếm chỗ cho đến khi dọn Thùng rác.",
+      "pt-BR": "Coisas que você já apagou. Elas continuam ocupando espaço até a lixeira ser esvaziada."
+    },
+    {
+      "key": "CatTemp",
+      "en": "Temporary files",
+      "ru": "Временные файлы",
+      "zh-Hans": "临时文件",
+      "vi": "Tệp tạm",
+      "pt-BR": "Arquivos temporários"
+    },
+    {
+      "key": "CatTempDesc",
+      "en": "Leftovers apps create while they work and forget to clean up. Only files older than a day.",
+      "ru": "Мусор, который приложения создают во время работы и забывают убрать. Только файлы старше суток.",
+      "zh-Hans": "应用工作时产生却忘记清理的残留。仅清理超过一天的文件。",
+      "vi": "Tệp thừa do ứng dụng tạo ra khi chạy rồi quên dọn. Chỉ tính tệp cũ hơn 1 ngày.",
+      "pt-BR": "Sobras que os apps criam enquanto trabalham e esquecem de limpar. Só arquivos com mais de um dia."
+    },
+    {
+      "key": "CatBrowser",
+      "en": "Browser cache",
+      "ru": "Кэш браузеров",
+      "zh-Hans": "浏览器缓存",
+      "vi": "Cache trình duyệt",
+      "pt-BR": "Cache do navegador"
+    },
+    {
+      "key": "CatBrowserDesc",
+      "en": "Saved copies of websites. You stay logged in. Sites may just load a little slower the first time.",
+      "ru": "Сохранённые копии сайтов. Вы остаётесь в аккаунтах. Сайты могут в первый раз загружаться чуть медленнее.",
+      "zh-Hans": "网站的本地副本。登录状态不受影响，只是部分网站首次打开可能略慢。",
+      "vi": "Bản lưu tạm của trang web. Không bị đăng xuất, web chỉ tải chậm hơn chút ở lần mở đầu.",
+      "pt-BR": "Cópias salvas de sites. Você continua logado. Os sites só podem carregar um pouco mais devagar na primeira vez."
+    },
+    {
+      "key": "CatApps",
+      "en": "App caches",
+      "ru": "Кэши приложений",
+      "zh-Hans": "应用缓存",
+      "vi": "Cache ứng dụng",
+      "pt-BR": "Cache de apps"
+    },
+    {
+      "key": "CatAppsDesc",
+      "en": "Cached data from Discord, VS Code, Slack and friends. They rebuild it on their own when needed.",
+      "ru": "Кэш Discord, VS Code, Slack и других. Приложения сами восстановят его при необходимости.",
+      "zh-Hans": "Discord、VS Code、Slack 等应用的缓存数据。需要时它们会自动重建。",
+      "vi": "Dữ liệu cache của Discord, VS Code, Slack và các ứng dụng khác. Chúng sẽ tự tạo lại khi cần.",
+      "pt-BR": "Dados em cache do Discord, VS Code, Slack e companhia. Eles recriam sozinhos quando precisam."
+    },
+    {
+      "key": "CatShaders",
+      "en": "Graphics shader cache",
+      "ru": "Кэш графических шейдеров",
+      "zh-Hans": "图形着色器缓存",
+      "vi": "Cache shader đồ họa",
+      "pt-BR": "Cache de shaders gráficos"
+    },
+    {
+      "key": "CatShadersDesc",
+      "en": "Game graphics your GPU pre-built. Safe to clear. Games rebuild it, but the next launch may stutter a bit.",
+      "ru": "Графика игр, заранее собранная видеокартой. Очищать безопасно. Игры восстановят её, но первый запуск может подтормаживать.",
+      "zh-Hans": "显卡预先编译好的游戏画面数据，可以放心清理。游戏会自动重建，只是下次启动初期可能稍有卡顿。",
+      "vi": "Dữ liệu đồ họa game do GPU dựng sẵn. Dọn an toàn — game sẽ tự tạo lại, nhưng lần mở tiếp theo có thể hơi khựng nhẹ.",
+      "pt-BR": "Gráficos de jogos que sua placa de vídeo deixou prontos. Pode limpar. Os jogos recriam, mas a próxima abertura pode engasgar um pouco."
+    },
+    {
+      "key": "CatCrash",
+      "en": "Crash reports",
+      "ru": "Отчёты о сбоях",
+      "zh-Hans": "崩溃报告",
+      "vi": "Báo cáo lỗi ứng dụng",
+      "pt-BR": "Relatórios de falha"
+    },
+    {
+      "key": "CatCrashDesc",
+      "en": "Reports Windows saves whenever an app crashes. Only useful to developers.",
+      "ru": "Отчёты, которые Windows сохраняет при падении приложений. Нужны только разработчикам.",
+      "zh-Hans": "应用崩溃时 Windows 保存的报告，只有开发者用得上。",
+      "vi": "Báo cáo Windows lưu lại khi ứng dụng bị treo. Chỉ hữu ích cho lập trình viên.",
+      "pt-BR": "Relatórios que o Windows salva sempre que um app trava. Só servem para desenvolvedores."
+    },
+    {
+      "key": "CatWindows",
+      "en": "Windows Update leftovers",
+      "ru": "Остатки Windows Update",
+      "zh-Hans": "Windows 更新残留",
+      "vi": "Tệp thừa Windows Update",
+      "pt-BR": "Sobras do Windows Update"
+    },
+    {
+      "key": "CatWindowsDesc",
+      "en": "Update files Windows already installed but keeps around just in case, plus Windows' own temp files.",
+      "ru": "Файлы обновлений, которые Windows уже установила, но хранит на всякий случай, плюс собственные временные файлы Windows.",
+      "zh-Hans": "Windows 已安装却仍备用保留的更新文件，以及 Windows 自身的临时文件。",
+      "vi": "Tệp cập nhật Windows đã cài nhưng vẫn giữ dự phòng, cùng tệp tạm của Windows.",
+      "pt-BR": "Arquivos de atualizações que o Windows já instalou mas guarda por precaução, além dos próprios arquivos temporários do Windows."
+    },
+    {
+      "key": "CatInstallers",
+      "en": "Old installers",
+      "ru": "Старые установщики",
+      "zh-Hans": "旧安装包",
+      "vi": "Bộ cài cũ",
+      "pt-BR": "Instaladores antigos"
+    },
+    {
+      "key": "CatInstallersDesc",
+      "en": "Setup files in your Downloads you've most likely already run. Only ones older than a week.",
+      "ru": "Установочные файлы в «Загрузках», которые вы, скорее всего, уже запустили. Только старше недели.",
+      "zh-Hans": "「下载」文件夹里很可能早已运行过的安装程序。仅清理超过一周的文件。",
+      "vi": "Bộ cài trong Downloads có lẽ bạn đã cài xong. Chỉ hiện tệp cũ hơn 1 tuần.",
+      "pt-BR": "Arquivos de instalação na sua pasta Downloads que você provavelmente já usou. Só os com mais de uma semana."
+    },
+    {
+      "key": "CatDownloads",
+      "en": "Big old downloads",
+      "ru": "Крупные старые загрузки",
+      "zh-Hans": "大体积旧下载",
+      "vi": "Tệp tải về lớn và cũ",
+      "pt-BR": "Downloads grandes e antigos"
+    },
+    {
+      "key": "CatDownloadsDesc",
+      "en": "Large files in your Downloads you haven't touched in over a month: old videos, ISOs, zips.",
+      "ru": "Большие файлы в «Загрузках», которых вы не касались больше месяца: старые видео, ISO, архивы.",
+      "zh-Hans": "「下载」文件夹里超过一个月未动过的大文件：旧视频、ISO 镜像、压缩包等。",
+      "vi": "Tệp nặng trong Downloads hơn 1 tháng chưa mở: video cũ, ISO, zip.",
+      "pt-BR": "Arquivos grandes na sua pasta Downloads que você não mexe há mais de um mês: vídeos antigos, ISOs, zips."
+    },
+    {
+      "key": "CatGames",
+      "en": "Games you haven't played",
+      "ru": "Игры, в которые вы не играли",
+      "zh-Hans": "久未游玩的游戏",
+      "vi": "Game lâu chưa chơi",
+      "pt-BR": "Jogos que você não joga"
+    },
+    {
+      "key": "CatGamesDesc",
+      "en": "Steam games you haven't opened in 2+ months. Uninstall through Steam. You can always reinstall.",
+      "ru": "Игры Steam, которые вы не открывали 2+ месяца. Удаление — через Steam. Установить можно снова.",
+      "zh-Hans": "超过两个月未启动的 Steam 游戏。请通过 Steam 卸载，随时可以重新安装。",
+      "vi": "Game Steam hơn 2 tháng chưa mở. Gỡ qua Steam, lúc nào cũng cài lại được.",
+      "pt-BR": "Jogos da Steam que você não abre há mais de 2 meses. A desinstalação é feita pela Steam. Dá para reinstalar quando quiser."
+    },
+    {
+      "key": "CatWinOld",
+      "en": "Previous Windows version",
+      "ru": "Предыдущая версия Windows",
+      "zh-Hans": "旧版 Windows",
+      "vi": "Phiên bản Windows cũ",
+      "pt-BR": "Versão anterior do Windows"
+    },
+    {
+      "key": "CatWinOldDesc",
+      "en": "A backup of your old Windows from the last big update. You only need it if you want to roll back.",
+      "ru": "Резервная копия старой Windows после крупного обновления. Нужна, только если хотите откатиться.",
+      "zh-Hans": "上次大版本更新留下的旧 Windows 备份。只有想回退系统时才需要它。",
+      "vi": "Bản sao lưu Windows từ lần cập nhật lớn trước. Chỉ cần nếu bạn muốn quay lại bản cũ.",
+      "pt-BR": "Um backup do seu Windows antigo, da última grande atualização. Só é útil se você quiser voltar à versão anterior."
+    },
+    {
+      "key": "UnknownCategory",
+      "en": "Unknown category",
+      "ru": "Неизвестная категория",
+      "zh-Hans": "未知类别",
+      "vi": "Danh mục không xác định",
+      "pt-BR": "Categoria desconhecida"
+    },
+    {
+      "key": "ItemTempFolder",
+      "en": "Your temp folder",
+      "ru": "Временная папка",
+      "zh-Hans": "临时文件夹",
+      "vi": "Thư mục tạm của bạn",
+      "pt-BR": "Sua pasta temporária"
+    },
+    {
+      "key": "ItemFirefox",
+      "en": "Firefox",
+      "ru": "Firefox",
+      "zh-Hans": "Firefox",
+      "vi": "Firefox",
+      "pt-BR": "Firefox"
+    },
+    {
+      "key": "ItemOpera",
+      "en": "Opera",
+      "ru": "Opera",
+      "zh-Hans": "Opera",
+      "vi": "Opera",
+      "pt-BR": "Opera"
+    },
+    {
+      "key": "ItemDiscord",
+      "en": "Discord",
+      "ru": "Discord",
+      "zh-Hans": "Discord",
+      "vi": "Discord",
+      "pt-BR": "Discord"
+    },
+    {
+      "key": "ItemSlack",
+      "en": "Slack",
+      "ru": "Slack",
+      "zh-Hans": "Slack",
+      "vi": "Slack",
+      "pt-BR": "Slack"
+    },
+    {
+      "key": "ItemTeamsClassic",
+      "en": "Microsoft Teams (classic)",
+      "ru": "Microsoft Teams (классический)",
+      "zh-Hans": "Microsoft Teams（经典版）",
+      "vi": "Microsoft Teams (classic)",
+      "pt-BR": "Microsoft Teams (clássico)"
+    },
+    {
+      "key": "ItemVsCode",
+      "en": "VS Code",
+      "ru": "VS Code",
+      "zh-Hans": "VS Code",
+      "vi": "VS Code",
+      "pt-BR": "VS Code"
+    },
+    {
+      "key": "ItemSteamBrowser",
+      "en": "Steam's web browser",
+      "ru": "Браузер Steam",
+      "zh-Hans": "Steam 内置浏览器",
+      "vi": "Trình duyệt web của Steam",
+      "pt-BR": "Navegador interno da Steam"
+    },
+    {
+      "key": "ItemNpm",
+      "en": "npm cache",
+      "ru": "Кэш npm",
+      "zh-Hans": "npm 缓存",
+      "vi": "npm cache",
+      "pt-BR": "Cache do npm"
+    },
+    {
+      "key": "ItemPip",
+      "en": "pip cache",
+      "ru": "Кэш pip",
+      "zh-Hans": "pip 缓存",
+      "vi": "pip cache",
+      "pt-BR": "Cache do pip"
+    },
+    {
+      "key": "ItemYarn",
+      "en": "Yarn cache",
+      "ru": "Кэш Yarn",
+      "zh-Hans": "Yarn 缓存",
+      "vi": "Yarn cache",
+      "pt-BR": "Cache do Yarn"
+    },
+    {
+      "key": "ItemNuget",
+      "en": "NuGet web cache",
+      "ru": "Веб-кэш NuGet",
+      "zh-Hans": "NuGet 网络缓存",
+      "vi": "NuGet web cache",
+      "pt-BR": "Cache web do NuGet"
+    },
+    {
+      "key": "ItemDirectX",
+      "en": "DirectX",
+      "ru": "DirectX",
+      "zh-Hans": "DirectX",
+      "vi": "DirectX",
+      "pt-BR": "DirectX"
+    },
+    {
+      "key": "ItemNvidia",
+      "en": "NVIDIA",
+      "ru": "NVIDIA",
+      "zh-Hans": "NVIDIA",
+      "vi": "NVIDIA",
+      "pt-BR": "NVIDIA"
+    },
+    {
+      "key": "ItemSteamGames",
+      "en": "Steam games",
+      "ru": "Игры Steam",
+      "zh-Hans": "Steam 游戏",
+      "vi": "Game Steam",
+      "pt-BR": "Jogos da Steam"
+    },
+    {
+      "key": "ItemAppCrashDumps",
+      "en": "App crash dumps",
+      "ru": "Дампы падений приложений",
+      "zh-Hans": "应用崩溃转储",
+      "vi": "Tệp dump lỗi ứng dụng",
+      "pt-BR": "Despejos de falha de apps"
+    },
+    {
+      "key": "ItemWindowsErrorReports",
+      "en": "Windows error reports",
+      "ru": "Отчёты об ошибках Windows",
+      "zh-Hans": "Windows 错误报告",
+      "vi": "Báo cáo lỗi Windows",
+      "pt-BR": "Relatórios de erro do Windows"
+    },
+    {
+      "key": "ItemDownloadedUpdates",
+      "en": "Downloaded updates",
+      "ru": "Скачанные обновления",
+      "zh-Hans": "已下载的更新",
+      "vi": "Bản cập nhật đã tải về",
+      "pt-BR": "Atualizações baixadas"
+    },
+    {
+      "key": "ItemDeliveryOptimization",
+      "en": "Delivery Optimization",
+      "ru": "Оптимизация доставки",
+      "zh-Hans": "传递优化",
+      "vi": "Delivery Optimization",
+      "pt-BR": "Otimização de Entrega"
+    },
+    {
+      "key": "ItemWindowsTemp",
+      "en": "Windows temp folder",
+      "ru": "Временная папка Windows",
+      "zh-Hans": "Windows 临时文件夹",
+      "vi": "Thư mục tạm của Windows",
+      "pt-BR": "Pasta temporária do Windows"
+    },
+    {
+      "key": "ItemSystemCrashDumps",
+      "en": "System crash dumps",
+      "ru": "Системные дампы падений",
+      "zh-Hans": "系统崩溃转储",
+      "vi": "Tệp dump lỗi hệ thống",
+      "pt-BR": "Despejos de falha do sistema"
+    },
+    {
+      "key": "WindowsLocksNote",
+      "en": "Windows locks these. Restart Roomy as admin to check them.",
+      "ru": "Windows блокирует эти файлы. Перезапустите Roomy от имени администратора, чтобы их проверить.",
+      "zh-Hans": "这些文件被 Windows 锁定。以管理员身份重启 Roomy 即可检查。",
+      "vi": "Windows đang khóa các mục này. Khởi động lại Roomy với quyền admin để kiểm tra.",
+      "pt-BR": "O Windows bloqueia estes. Reinicie o Roomy como admin para verificá-los."
+    },
+    {
+      "key": "RunningNote",
+      "en": "{0} is running now. Some files are locked — close it to clean everything.",
+      "ru": "Сейчас запущено: {0}. Часть файлов заблокирована — закройте, чтобы очистить всё.",
+      "zh-Hans": "{0} 正在运行，部分文件被锁定——关闭它才能清理干净。",
+      "vi": "{0} đang chạy nên vài tệp bị khóa — hãy đóng lại để dọn sạch.",
+      "pt-BR": "{0} está aberto agora. Alguns arquivos estão bloqueados — feche para limpar tudo."
+    },
+    {
+      "key": "CheckingStep",
+      "en": "Checking {0}…",
+      "ru": "Проверяем: {0}…",
+      "zh-Hans": "正在检查 {0}…",
+      "vi": "Đang kiểm tra {0}…",
+      "pt-BR": "Verificando {0}…"
+    },
+    {
+      "key": "ScanProblem",
+      "en": "The scan hit a problem: ",
+      "ru": "При сканировании возникла проблема: ",
+      "zh-Hans": "扫描时出现问题：",
+      "vi": "Quá trình quét gặp sự cố: ",
+      "pt-BR": "A análise encontrou um problema: "
+    },
+    {
+      "key": "PlusMore",
+      "en": "Plus {0} more that's worth a look. That part is your call.",
+      "ru": "Плюс ещё {0} — стоит посмотреть. Это на ваше усмотрение.",
+      "zh-Hans": "另有 {0} 也值得关注，是否清理由你决定。",
+      "vi": "Thêm {0} đáng xem qua — phần này tùy bạn chọn.",
+      "pt-BR": "E mais {0} que vale a pena olhar. Essa parte você decide."
+    },
+    {
+      "key": "EverythingFound",
+      "en": "That's everything we found.",
+      "ru": "Это всё, что мы нашли.",
+      "zh-Hans": "能找到的都在这里了。",
+      "vi": "Đó là tất cả mục tìm thấy.",
+      "pt-BR": "Isso é tudo o que encontramos."
+    },
+    {
+      "key": "CleanUpAmount",
+      "en": "Clean up {0}",
+      "ru": "Очистить {0}",
+      "zh-Hans": "清理 {0}",
+      "vi": "Dọn {0}",
+      "pt-BR": "Limpar {0}"
+    },
+    {
+      "key": "PickSomething",
+      "en": "Pick something to clean",
+      "ru": "Выберите, что очистить",
+      "zh-Hans": "请选择要清理的内容",
+      "vi": "Chọn mục cần dọn",
+      "pt-BR": "Escolha algo para limpar"
+    },
+    {
+      "key": "DeleteTheseForGood",
+      "en": "Delete these for good?",
+      "ru": "Удалить это навсегда?",
+      "zh-Hans": "确定要永久删除这些内容吗？",
+      "vi": "Xóa vĩnh viễn các mục này?",
+      "pt-BR": "Apagar de vez?"
+    },
+    {
+      "key": "PickedFiles",
+      "en": "You picked {0} {1}",
+      "ru": "Вы выбрали {0} {1}",
+      "zh-Hans": "你选择了 {0} {1}",
+      "vi": "Bạn đã chọn {0} {1}",
+      "pt-BR": "Você escolheu {0} {1}"
+    },
+    {
+      "key": "DeleteWarning",
+      "en": "They'll be deleted permanently, not moved to the Recycle Bin, so make sure you don't need them.",
+      "ru": "Они будут удалены безвозвратно, минуя корзину — убедитесь, что они больше не нужны.",
+      "zh-Hans": "这些内容将被永久删除，不会移入回收站——请确认你不再需要它们。",
+      "vi": "Các tệp này sẽ bị xóa vĩnh viễn, không vào Thùng rác. Hãy chắc chắn bạn không còn cần nữa.",
+      "pt-BR": "Eles serão apagados permanentemente, sem passar pela Lixeira, então confira se não precisa deles."
+    },
+    {
+      "key": "DeletePermanently",
+      "en": "Delete permanently",
+      "ru": "Удалить безвозвратно",
+      "zh-Hans": "永久删除",
+      "vi": "Xóa vĩnh viễn",
+      "pt-BR": "Apagar permanentemente"
+    },
+    {
+      "key": "GettingStarted",
+      "en": "Getting started…",
+      "ru": "Начинаем…",
+      "zh-Hans": "准备开始…",
+      "vi": "Đang bắt đầu…",
+      "pt-BR": "Começando…"
+    },
+    {
+      "key": "CleaningStopped",
+      "en": "Cleaning stopped: ",
+      "ru": "Очистка остановлена: ",
+      "zh-Hans": "清理已停止：",
+      "vi": "Quá trình dọn đã dừng: ",
+      "pt-BR": "A limpeza parou: "
+    },
+    {
+      "key": "CleaningCategory",
+      "en": "Cleaning {0}…",
+      "ru": "Очищаем: {0}…",
+      "zh-Hans": "正在清理 {0}…",
+      "vi": "Đang dọn {0}…",
+      "pt-BR": "Limpando {0}…"
+    },
+    {
+      "key": "AdminButtonHint",
+      "en": "That button restarts Roomy with admin rights.",
+      "ru": "Эта кнопка перезапускает Roomy с правами администратора.",
+      "zh-Hans": "该按钮会以管理员权限重启 Roomy。",
+      "vi": "Nút này sẽ khởi động lại Roomy với quyền admin.",
+      "pt-BR": "Esse botão reinicia o Roomy com permissão de administrador."
+    },
+    {
+      "key": "NoAdminWorries",
+      "en": "No worries, Roomy keeps working without admin.",
+      "ru": "Не страшно — Roomy работает и без прав администратора.",
+      "zh-Hans": "别担心，没有管理员权限 Roomy 也能正常工作。",
+      "vi": "Không sao đâu, Roomy vẫn hoạt động bình thường không cần quyền admin.",
+      "pt-BR": "Sem problema, o Roomy continua funcionando sem admin."
+    },
+    {
+      "key": "LocalDisk",
+      "en": "Local Disk",
+      "ru": "Локальный диск",
+      "zh-Hans": "本地磁盘",
+      "vi": "Ổ đĩa cục bộ",
+      "pt-BR": "Disco Local"
+    },
+    {
+      "key": "FreeOf",
+      "en": "free of {0}",
+      "ru": "свободно из {0}",
+      "zh-Hans": "可用 / 共 {0}",
+      "vi": "trống / {0}",
+      "pt-BR": "livres de {0}"
+    },
+    {
+      "key": "AlmostFull",
+      "en": "Almost full",
+      "ru": "Почти заполнен",
+      "zh-Hans": "即将装满",
+      "vi": "Gần đầy",
+      "pt-BR": "Quase cheio"
+    },
+    {
+      "key": "GettingFull",
+      "en": "Getting full",
+      "ru": "Заполняется",
+      "zh-Hans": "空间渐满",
+      "vi": "Sắp đầy",
+      "pt-BR": "Enchendo"
+    },
+    {
+      "key": "LookingGood",
+      "en": "Looking good",
+      "ru": "Всё хорошо",
+      "zh-Hans": "状态良好",
+      "vi": "Còn thoáng",
+      "pt-BR": "Tudo certo"
+    },
+    {
+      "key": "Rescan",
+      "en": "Rescan",
+      "ru": "Пересканировать",
+      "zh-Hans": "重新扫描",
+      "vi": "Quét lại",
+      "pt-BR": "Analisar de novo"
+    },
+    {
+      "key": "Scan",
+      "en": "Scan",
+      "ru": "Скан",
+      "zh-Hans": "扫描",
+      "vi": "Quét",
+      "pt-BR": "Analisar"
+    },
+    {
+      "key": "Starting",
+      "en": "Starting…",
+      "ru": "Запуск…",
+      "zh-Hans": "正在启动…",
+      "vi": "Đang bắt đầu…",
+      "pt-BR": "Iniciando…"
+    },
+    {
+      "key": "CantMapDrive",
+      "en": "Couldn't map that drive: ",
+      "ru": "Не удалось построить карту диска: ",
+      "zh-Hans": "无法绘制该磁盘的空间地图：",
+      "vi": "Không thể lập bản đồ ổ đĩa: ",
+      "pt-BR": "Não foi possível mapear essa unidade: "
+    },
+    {
+      "key": "SystemFiles",
+      "en": "System files (pagefile, hibernation & co.)",
+      "ru": "Системные файлы (файл подкачки, гибернация и др.)",
+      "zh-Hans": "系统文件（页面文件、休眠文件等）",
+      "vi": "Tệp hệ thống (pagefile, ngủ đông…)",
+      "pt-BR": "Arquivos do sistema (arquivo de paginação, hibernação etc.)"
+    },
+    {
+      "key": "FilesInFolder",
+      "en": "Files in this folder ({0})",
+      "ru": "Файлы в этой папке ({0})",
+      "zh-Hans": "此文件夹中的文件（{0}）",
+      "vi": "Tệp trong thư mục này ({0})",
+      "pt-BR": "Arquivos nesta pasta ({0})"
+    },
+    {
+      "key": "DockerDisk",
+      "en": "Docker's disk. Manage it in Docker.",
+      "ru": "Диск Docker. Управляйте им в Docker.",
+      "zh-Hans": "Docker 的磁盘。请在 Docker 中管理。",
+      "vi": "Đĩa của Docker. Quản lý trong Docker.",
+      "pt-BR": "Disco do Docker. Gerencie no Docker."
+    },
+    {
+      "key": "WslDisk",
+      "en": "{0} (WSL) disk",
+      "ru": "Диск {0} (WSL)",
+      "zh-Hans": "{0}（WSL）磁盘",
+      "vi": "Đĩa {0} (WSL)",
+      "pt-BR": "Disco {0} (WSL)"
+    },
+    {
+      "key": "HyperVCheckpoint",
+      "en": "Hyper-V checkpoint. Remove it in Hyper-V Manager.",
+      "ru": "Контрольная точка Hyper-V. Удаляется в диспетчере Hyper-V.",
+      "zh-Hans": "Hyper-V 检查点。请在 Hyper-V 管理器中删除。",
+      "vi": "Điểm kiểm tra Hyper-V. Xóa trong Trình quản lý Hyper-V.",
+      "pt-BR": "Ponto de verificação do Hyper-V. Remova no Gerenciador do Hyper-V."
+    },
+    {
+      "key": "LockedSystemFiles",
+      "en": "Locked system files Roomy can't look inside",
+      "ru": "Заблокированные системные файлы — Roomy не может заглянуть внутрь",
+      "zh-Hans": "被锁定的系统文件，Roomy 无法查看其中的内容",
+      "vi": "Tệp hệ thống bị khóa (không thể xem)",
+      "pt-BR": "Arquivos do sistema bloqueados que o Roomy não consegue abrir"
+    },
+    {
+      "key": "Today",
+      "en": "today",
+      "ru": "сегодня",
+      "zh-Hans": "今天",
+      "vi": "hôm nay",
+      "pt-BR": "hoje"
+    },
+    {
+      "key": "Yesterday",
+      "en": "yesterday",
+      "ru": "вчера",
+      "zh-Hans": "昨天",
+      "vi": "hôm qua",
+      "pt-BR": "ontem"
+    },
+    {
+      "key": "YearAgo",
+      "en": "a year ago",
+      "ru": "1 год назад",
+      "zh-Hans": "一年前",
+      "vi": "1 năm trước",
+      "pt-BR": "há um ano"
+    },
+    {
+      "key": "DownloadedAgo",
+      "en": "Downloaded {0}",
+      "ru": "Скачано {0}",
+      "zh-Hans": "下载于 {0}",
+      "vi": "Tải về {0}",
+      "pt-BR": "Baixado {0}"
+    },
+    {
+      "key": "UntouchedFor",
+      "en": "Last used {0}",
+      "ru": "Последнее использование: {0}",
+      "zh-Hans": "自 {0} 起未变过",
+      "vi": "Chưa đụng tới từ {0}",
+      "pt-BR": "Último uso: {0}"
+    },
+    {
+      "key": "LastPlayed",
+      "en": "Last played {0}",
+      "ru": "Последний запуск: {0}",
+      "zh-Hans": "上次游玩 {0}",
+      "vi": "Chơi lần cuối {0}",
+      "pt-BR": "Jogado pela última vez {0}"
+    },
+    {
+      "key": "NeverPlayed",
+      "en": "Never played",
+      "ru": "Никогда не запускалась",
+      "zh-Hans": "从未游玩",
+      "vi": "Chưa từng chơi",
+      "pt-BR": "Nunca jogado"
+    },
+    {
+      "key": "ItemsCountOne",
+      "en": "item",
+      "ru": "элемент",
+      "zh-Hans": "个",
+      "vi": "mục",
+      "pt-BR": "item"
+    },
+    {
+      "key": "ItemsCountFew",
+      "en": "items",
+      "ru": "элемента",
+      "zh-Hans": "个",
+      "vi": "mục",
+      "pt-BR": "itens"
+    },
+    {
+      "key": "ItemsCountMany",
+      "en": "items",
+      "ru": "элементов",
+      "zh-Hans": "个",
+      "vi": "mục",
+      "pt-BR": "itens"
+    },
+    {
+      "key": "FilesCountOne",
+      "en": "file",
+      "ru": "файл",
+      "zh-Hans": "个文件",
+      "vi": "tệp",
+      "pt-BR": "arquivo"
+    },
+    {
+      "key": "FilesCountFew",
+      "en": "files",
+      "ru": "файла",
+      "zh-Hans": "个文件",
+      "vi": "tệp",
+      "pt-BR": "arquivos"
+    },
+    {
+      "key": "FilesCountMany",
+      "en": "files",
+      "ru": "файлов",
+      "zh-Hans": "个文件",
+      "vi": "tệp",
+      "pt-BR": "arquivos"
+    },
+    {
+      "key": "AllDone",
+      "en": "All done",
+      "ru": "Готово",
+      "zh-Hans": "全部完成",
+      "vi": "Hoàn tất",
+      "pt-BR": "Pronto"
+    },
+    {
+      "key": "CantReadSettings",
+      "en": "Couldn't read your saved settings. Background checks are off until you save them again.",
+      "ru": "Не удалось прочитать сохранённые настройки. Фоновые проверки выключены, пока вы не сохраните настройки снова.",
+      "zh-Hans": "无法读取已保存的设置。在你重新保存设置之前，后台检查将保持关闭。",
+      "vi": "Không đọc được cài đặt đã lưu. Kiểm tra nền sẽ tắt cho đến khi bạn lưu lại.",
+      "pt-BR": "Não foi possível ler suas configurações salvas. As verificações em segundo plano ficam desligadas até você salvar de novo."
+    },
+    {
+      "key": "CantReadStartup",
+      "en": "Couldn't read the startup setting: ",
+      "ru": "Не удалось прочитать настройку автозапуска: ",
+      "zh-Hans": "无法读取开机启动设置：",
+      "vi": "Không đọc được cài đặt khởi động: ",
+      "pt-BR": "Não foi possível ler a configuração de inicialização: "
+    },
+    {
+      "key": "WindowsManagesStartup",
+      "en": "Windows manages startup for this app. Change that setting in Windows first.",
+      "ru": "Автозапуском этого приложения управляет Windows. Сначала измените настройку в Windows.",
+      "zh-Hans": "此应用的开机启动由 Windows 管理。请先在 Windows 中修改该设置。",
+      "vi": "Windows đang quản lý tự khởi động của ứng dụng này. Hãy đổi trong cài đặt Windows trước.",
+      "pt-BR": "O Windows controla a inicialização deste app. Mude essa opção no Windows primeiro."
+    },
+    {
+      "key": "RemindersPausedUntil",
+      "en": "Reminders paused until {0}.",
+      "ru": "Напоминания приостановлены до {0}.",
+      "zh-Hans": "提醒已暂停至 {0}。",
+      "vi": "Đã tạm dừng nhắc nhở đến {0}.",
+      "pt-BR": "Lembretes pausados até {0}."
+    },
+    {
+      "key": "RemindersFollowWindows",
+      "en": "Reminders follow your Windows notification settings.",
+      "ru": "Напоминания подчиняются настройкам уведомлений Windows.",
+      "zh-Hans": "提醒遵循你的 Windows 通知设置。",
+      "vi": "Lời nhắc tuân theo cài đặt thông báo của Windows.",
+      "pt-BR": "Os lembretes seguem suas configurações de notificação do Windows."
+    },
+    {
+      "key": "ThresholdRange",
+      "en": "Choose a free-space threshold from 1 to 500 GB.",
+      "ru": "Выберите порог свободного места от 1 до 500 ГБ.",
+      "zh-Hans": "请选择 1 到 500 GB 之间的可用空间阈值。",
+      "vi": "Hãy chọn ngưỡng dung lượng trống từ 1 đến 500 GB.",
+      "pt-BR": "Escolha um limite de espaço livre entre 1 e 500 GB."
+    },
+    {
+      "key": "WindowsDeniedStartup",
+      "en": "Windows didn't allow the startup change.",
+      "ru": "Windows не разрешила изменить автозапуск.",
+      "zh-Hans": "Windows 未允许更改开机启动设置。",
+      "vi": "Windows không cho phép thay đổi cài đặt khởi động.",
+      "pt-BR": "O Windows não permitiu a mudança na inicialização."
+    },
+    {
+      "key": "CantSaveSettings",
+      "en": "Couldn't save settings: ",
+      "ru": "Не удалось сохранить настройки: ",
+      "zh-Hans": "无法保存设置：",
+      "vi": "Không lưu được cài đặt: ",
+      "pt-BR": "Não foi possível salvar as configurações: "
+    },
+    {
+      "key": "NotificationsUnavailable",
+      "en": "Windows notifications aren't available: ",
+      "ru": "Уведомления Windows недоступны: ",
+      "zh-Hans": "Windows 通知不可用：",
+      "vi": "Thông báo Windows hiện không khả dụng: ",
+      "pt-BR": "As notificações do Windows não estão disponíveis: "
+    },
+    {
+      "key": "CantSendNotification",
+      "en": "Couldn't send a Windows notification: ",
+      "ru": "Не удалось отправить уведомление Windows: ",
+      "zh-Hans": "无法发送 Windows 通知：",
+      "vi": "Không gửi được thông báo Windows: ",
+      "pt-BR": "Não foi possível enviar uma notificação do Windows: "
+    },
+    {
+      "key": "NotificationReview",
+      "en": "Review",
+      "ru": "Проверить",
+      "zh-Hans": "查看",
+      "vi": "Xem ngay",
+      "pt-BR": "Revisar"
+    },
+    {
+      "key": "NotificationTomorrow",
+      "en": "Tomorrow",
+      "ru": "Завтра",
+      "zh-Hans": "明天再说",
+      "vi": "Để ngày mai",
+      "pt-BR": "Amanhã"
+    },
+    {
+      "key": "NotificationTurnOff",
+      "en": "Turn off",
+      "ru": "Выключить",
+      "zh-Hans": "关闭",
+      "vi": "Tắt",
+      "pt-BR": "Desligar"
+    },
+    {
+      "key": "WeeklyTitle",
+      "en": "Roomy found {0} of cleanup candidates",
+      "ru": "Roomy нашёл {0} кандидатов на очистку",
+      "zh-Hans": "Roomy 发现了 {0} 可清理内容",
+      "vi": "Roomy tìm thấy {0} có thể dọn",
+      "pt-BR": "O Roomy encontrou {0} que podem ser limpos"
+    },
+    {
+      "key": "WeeklyBody",
+      "en": "Temporary files and app caches have built up. Review them when you're ready.",
+      "ru": "Накопились временные файлы и кэши приложений. Проверьте их, когда удобно.",
+      "zh-Hans": "临时文件和应用缓存已有堆积。方便的时候来查看处理一下吧。",
+      "vi": "Tệp tạm và cache ứng dụng đã tích tụ khá nhiều. Hãy xem qua khi bạn rảnh.",
+      "pt-BR": "Arquivos temporários e caches de apps se acumularam. Revise quando quiser."
+    },
+    {
+      "key": "BackgroundCheckFailed",
+      "en": "Roomy background check: ",
+      "ru": "Фоновая проверка Roomy: ",
+      "zh-Hans": "Roomy 后台检查：",
+      "vi": "Kiểm tra nền Roomy: ",
+      "pt-BR": "Verificação em segundo plano do Roomy: "
+    },
+    {
+      "key": "StartupDisabledByWindows",
+      "en": "Windows has disabled Roomy at startup. You can enable it in Windows Startup apps.",
+      "ru": "Windows отключила автозапуск Roomy. Включить можно в «Автозагрузке» Windows.",
+      "zh-Hans": "Windows 已在启动项中禁用了 Roomy。你可以在 Windows 的「启动应用」中重新启用。",
+      "vi": "Windows đã tắt tự khởi động cho Roomy. Bạn có thể bật lại trong Startup apps của Windows.",
+      "pt-BR": "O Windows desativou o Roomy na inicialização. Você pode ativar em Aplicativos de inicialização do Windows."
+    },
+    {
+      "key": "CantFindExecutable",
+      "en": "Can't find Roomy's executable.",
+      "ru": "Не удалось найти исполняемый файл Roomy.",
+      "zh-Hans": "找不到 Roomy 的可执行文件。",
+      "vi": "Không tìm thấy tệp thực thi của Roomy.",
+      "pt-BR": "Não foi possível encontrar o executável do Roomy."
+    },
+    {
+      "key": "RunExecutable",
+      "en": "Run the Roomy executable to enable startup.",
+      "ru": "Запустите файл Roomy, чтобы включить автозапуск.",
+      "zh-Hans": "请运行 Roomy 的可执行文件以启用开机启动。",
+      "vi": "Hãy chạy tệp thực thi Roomy để bật tự khởi động.",
+      "pt-BR": "Execute o Roomy pelo executável para ativar a inicialização."
+    },
+    {
+      "key": "MoveToShorterPath",
+      "en": "Move Roomy to a shorter folder path before enabling startup.",
+      "ru": "Переместите Roomy в папку с более коротким путём, чтобы включить автозапуск.",
+      "zh-Hans": "请先将 Roomy 移动到路径更短的文件夹，再启用开机启动。",
+      "vi": "Hãy di chuyển Roomy sang thư mục có đường dẫn ngắn hơn trước khi bật tự khởi động.",
+      "pt-BR": "Mova o Roomy para uma pasta com caminho mais curto antes de ativar a inicialização."
+    },
+    {
+      "key": "OrganizationControls",
+      "en": "Your organization controls this startup setting.",
+      "ru": "Этой настройкой автозапуска управляет ваша организация.",
+      "zh-Hans": "此启动设置由你所在的组织控制。",
+      "vi": "Tổ chức của bạn đang quản lý cài đặt khởi động này.",
+      "pt-BR": "Sua organização controla esta configuração de inicialização."
+    },
+    {
+      "key": "SnagTitle",
+      "en": "Roomy hit a snag",
+      "ru": "В Roomy что-то пошло не так",
+      "zh-Hans": "Roomy 遇到了一点问题",
+      "vi": "Roomy gặp trục trặc",
+      "pt-BR": "O Roomy encontrou um problema"
+    },
+    {
+      "key": "AlreadyOpening",
+      "en": "Roomy is already opening. Try again in a moment.",
+      "ru": "Roomy уже открывается. Попробуйте через мгновение.",
+      "zh-Hans": "Roomy 正在打开，请稍候片刻再试。",
+      "vi": "Roomy đang được mở. Hãy thử lại sau giây lát.",
+      "pt-BR": "O Roomy já está abrindo. Tente de novo em instantes."
+    },
+    {
+      "key": "OnMyPc",
+      "en": "on my PC",
+      "ru": "на ПК",
+      "zh-Hans": "的电脑空间",
+      "vi": "trên máy tính",
+      "pt-BR": "no meu PC"
+    },
+    {
+      "key": "OnMyDrive",
+      "en": "on my {0} drive",
+      "ru": "на диске {0}",
+      "zh-Hans": "的 {0}盘空间",
+      "vi": "trên ổ {0}",
+      "pt-BR": "na minha unidade {0}"
+    },
+    {
+      "key": "CantMakeImage",
+      "en": "Couldn't make the image: ",
+      "ru": "Не удалось создать изображение: ",
+      "zh-Hans": "无法生成图片：",
+      "vi": "Không tạo được ảnh: ",
+      "pt-BR": "Não foi possível criar a imagem: "
+    },
+    {
+      "key": "ScanReportTitle",
+      "en": "Roomy scan report",
+      "ru": "Отчёт сканирования Roomy",
+      "zh-Hans": "Roomy 扫描报告",
+      "vi": "Báo cáo quét Roomy",
+      "pt-BR": "Relatório de análise do Roomy"
+    },
+    {
+      "key": "AndWord",
+      "en": "and",
+      "ru": "и",
+      "zh-Hans": "和",
+      "vi": "và",
+      "pt-BR": "e"
+    },
+    {
+      "key": "InUseSkippedMessage",
+      "en": "{0} was in use by open apps, so we left it alone. Close them and scan again to grab it.",
+      "ru": "{0} было занято открытыми приложениями, поэтому мы его не трогали. Закройте их и запустите сканирование снова, чтобы освободить.",
+      "zh-Hans": "{0} 正被打开的应用占用，因此未作处理。关闭相关应用后重新扫描，即可将其清理。",
+      "vi": "{0} đang được ứng dụng khác sử dụng nên đã bỏ qua. Hãy đóng chúng rồi quét lại để dọn nốt.",
+      "pt-BR": "{0} estavam em uso por apps abertos, então deixamos de lado. Feche-os e analise de novo para liberar."
+    },
+    {
+      "key": "FreeBytes",
+      "en": "{0} free",
+      "ru": "{0} свободно",
+      "zh-Hans": "可用 {0}",
+      "vi": "{0} trống",
+      "pt-BR": "{0} livres"
+    },
+    {
+      "key": "UsedAmount",
+      "en": "{0} used",
+      "ru": "{0} занято",
+      "zh-Hans": "已用 {0}",
+      "vi": "Đã dùng {0}",
+      "pt-BR": "{0} usados"
+    },
+    {
+      "key": "DriveNowFree",
+      "en": "Your {0} drive now has {1} free.",
+      "ru": "На диске {0} теперь {1} свободно.",
+      "zh-Hans": "你的 {0} 盘现在有 {1} 可用空间。",
+      "vi": "Ổ {0} của bạn hiện còn {1} trống.",
+      "pt-BR": "Sua unidade {0} agora tem {1} livres."
+    },
+    {
+      "key": "MoreItems",
+      "en": "+ Show {0} more (included when the box is ticked)",
+      "ru": "+ Показать ещё {0} (войдут, если поставить галочку)",
+      "zh-Hans": "+ 显示其余 {0} 项（勾选后一并计入）",
+      "vi": "+ Hiện thêm {0} mục (đã gồm khi đánh dấu)",
+      "pt-BR": "+ Mostrar mais {0} (incluídos quando a caixa está marcada)"
+    },
+    {
+      "key": "ShowFewerItems",
+      "en": "Show less",
+      "ru": "Свернуть список",
+      "zh-Hans": "收起列表",
+      "vi": "Thu gọn",
+      "pt-BR": "Mostrar menos"
+    },
+    {
+      "key": "AppVersion",
+      "en": "Roomy {0}",
+      "ru": "Roomy {0}",
+      "zh-Hans": "Roomy {0}",
+      "vi": "Roomy {0}",
+      "pt-BR": "Roomy {0}"
+    },
+    {
+      "key": "StartupCheckHint",
+      "en": " Check Windows Startup apps to confirm its current setting.",
+      "ru": " Проверьте «Автозагрузку» Windows, чтобы увидеть текущую настройку.",
+      "zh-Hans": " 请在 Windows 的「启动应用」中确认其当前状态。",
+      "vi": " Hãy kiểm tra mục Startup apps trong Windows để xác nhận trạng thái hiện tại.",
+      "pt-BR": " Confira em Aplicativos de inicialização do Windows qual é a configuração atual."
+    },
+    {
+      "key": "LowSpaceTitle",
+      "en": "Your {0} drive is getting full",
+      "ru": "Диск {0} заполняется",
+      "zh-Hans": "你的 {0} 盘快满了",
+      "vi": "Ổ {0} của bạn sắp đầy",
+      "pt-BR": "Sua unidade {0} está ficando cheia"
+    },
+    {
+      "key": "LowSpaceBody",
+      "en": "{0} remaining. Open Roomy to see what you can clear.",
+      "ru": "Осталось {0}. Откройте Roomy, чтобы посмотреть, что можно очистить.",
+      "zh-Hans": "仅剩 {0}。打开 Roomy 看看能清理掉什么。",
+      "vi": "Chỉ còn {0}. Mở Roomy để xem bạn có thể dọn gì nhé.",
+      "pt-BR": "Restam {0}. Abra o Roomy para ver o que dá para liberar."
+    },
+    {
+      "key": "CopiedToast",
+      "en": "Copied! Paste it anywhere. Also saved to Pictures\\Roomy.",
+      "ru": "Скопировано! Вставьте в любом месте. Также сохранено в «Изображения\\Roomy».",
+      "zh-Hans": "已复制！可粘贴到任何地方。图片同时已保存到「图片\\Roomy」。",
+      "vi": "Đã sao chép! Dán ở đâu cũng được, ảnh cũng đã lưu vào Pictures\\Roomy.",
+      "pt-BR": "Copiado! Cole onde quiser. Também foi salvo em Imagens\\Roomy."
+    },
+    {
+      "key": "AgoDays",
+      "en": "{0} days ago",
+      "ru": "{0} дней назад",
+      "zh-Hans": "{0} 天前",
+      "vi": "{0} ngày trước",
+      "pt-BR": "há {0} dias"
+    },
+    {
+      "key": "AgoWeeks",
+      "en": "{0} weeks ago",
+      "ru": "{0} недель назад",
+      "zh-Hans": "{0} 周前",
+      "vi": "{0} tuần trước",
+      "pt-BR": "há {0} semanas"
+    },
+    {
+      "key": "AgoMonths",
+      "en": "{0} months ago",
+      "ru": "{0} месяцев назад",
+      "zh-Hans": "{0} 个月前",
+      "vi": "{0} tháng trước",
+      "pt-BR": "há {0} meses"
+    },
+    {
+      "key": "AgoYears",
+      "en": "{0} years ago",
+      "ru": "{0} лет назад",
+      "zh-Hans": "{0} 年前",
+      "vi": "{0} năm trước",
+      "pt-BR": "há {0} anos"
+    },
+    {
+      "key": "DriveLabel",
+      "en": "{0} drive",
+      "ru": "диск {0}",
+      "zh-Hans": "容量 {0}",
+      "vi": "Ổ đĩa {0}",
+      "pt-BR": "Unidade de {0}"
+    },
+    {
+      "key": "PercentFull",
+      "en": "{0}% full",
+      "ru": "заполнен на {0}%",
+      "zh-Hans": "已用 {0}%",
+      "vi": "Đã dùng {0}%",
+      "pt-BR": "{0}% cheio"
+    },
+    {
+      "key": "TrayOpen",
+      "en": "Open Roomy",
+      "ru": "Открыть Roomy",
+      "zh-Hans": "打开 Roomy",
+      "vi": "Mở Roomy",
+      "pt-BR": "Abrir o Roomy"
+    },
+    {
+      "key": "TrayScanNow",
+      "en": "Scan now",
+      "ru": "Сканировать сейчас",
+      "zh-Hans": "立即扫描",
+      "vi": "Quét ngay",
+      "pt-BR": "Analisar agora"
+    },
+    {
+      "key": "TrayPauseReminders",
+      "en": "Pause reminders until tomorrow",
+      "ru": "Приостановить напоминания до завтра",
+      "zh-Hans": "暂停提醒至明天",
+      "vi": "Tạm dừng nhắc đến ngày mai",
+      "pt-BR": "Pausar lembretes até amanhã"
+    },
+    {
+      "key": "TrayResumeReminders",
+      "en": "Resume reminders",
+      "ru": "Возобновить напоминания",
+      "zh-Hans": "恢复提醒",
+      "vi": "Bật lại lời nhắc",
+      "pt-BR": "Retomar lembretes"
+    },
+    {
+      "key": "TraySettings",
+      "en": "Settings",
+      "ru": "Настройки",
+      "zh-Hans": "设置",
+      "vi": "Cài đặt",
+      "pt-BR": "Configurações"
+    },
+    {
+      "key": "TrayQuit",
+      "en": "Quit Roomy",
+      "ru": "Выйти",
+      "zh-Hans": "退出 Roomy",
+      "vi": "Thoát Roomy",
+      "pt-BR": "Sair do Roomy"
+    },
+    {
+      "key": "DemoSettingsNote",
+      "en": "Demo settings are temporary. Startup and Windows notifications are disabled.",
+      "ru": "В демо-режиме настройки временные. Автозапуск и уведомления Windows отключены.",
+      "zh-Hans": "演示模式下的设置仅为临时生效，开机启动和 Windows 通知已被禁用。",
+      "vi": "Cài đặt chế độ demo chỉ là tạm thời. Tự khởi động và thông báo Windows đang tắt.",
+      "pt-BR": "As configurações da demonstração são temporárias. Inicialização e notificações do Windows estão desativadas."
+    },
+    {
+      "key": "OpenNormallyToChange",
+      "en": "Open Roomy normally to change background and startup settings.",
+      "ru": "Откройте Roomy в обычном режиме, чтобы изменить фоновые проверки и автозапуск.",
+      "zh-Hans": "如需修改后台检查和开机启动设置，请以正常模式打开 Roomy。",
+      "vi": "Hãy mở Roomy ở chế độ thường để đổi cài đặt nền và tự khởi động.",
+      "pt-BR": "Abra o Roomy normalmente para mudar as configurações de segundo plano e de inicialização."
+    },
+    {
+      "key": "CantSaveReminders",
+      "en": "Couldn't save your reminder settings: ",
+      "ru": "Не удалось сохранить настройки напоминаний: ",
+      "zh-Hans": "无法保存提醒设置：",
+      "vi": "Không lưu được cài đặt nhắc nhở: ",
+      "pt-BR": "Não foi possível salvar as configurações de lembrete: "
+    },
+    {
+      "key": "FinishBeforeClosing",
+      "en": "Let the cleanup finish before closing Roomy.",
+      "ru": "Дождитесь окончания очистки, прежде чем закрывать Roomy.",
+      "zh-Hans": "关闭 Roomy 前，请先等待清理完成。",
+      "vi": "Hãy đợi dọn xong trước khi đóng Roomy.",
+      "pt-BR": "Espere a limpeza terminar antes de fechar o Roomy."
+    },
+    {
+      "key": "FinishBeforeQuitting",
+      "en": "Let the cleanup finish before quitting Roomy.",
+      "ru": "Дождитесь окончания очистки, прежде чем выходить из Roomy.",
+      "zh-Hans": "退出 Roomy 前，请先等待清理完成。",
+      "vi": "Hãy đợi dọn xong trước khi thoát Roomy.",
+      "pt-BR": "Espere a limpeza terminar antes de sair do Roomy."
+    },
+    {
+      "key": "StartupNeedsExe",
+      "en": "Run the Roomy executable to enable startup.",
+      "ru": "Запустите исполняемый файл Roomy, чтобы включить автозапуск.",
+      "zh-Hans": "请运行 Roomy 的可执行文件以启用开机启动。",
+      "vi": "Hãy chạy tệp thực thi Roomy để bật tự khởi động.",
+      "pt-BR": "Execute o Roomy pelo executável para ativar a inicialização."
+    },
+    {
+      "key": "AgoYearsOne",
+      "en": "{0} years ago",
+      "ru": "{0} год назад",
+      "zh-Hans": "{0} 年前",
+      "vi": "{0} năm trước",
+      "pt-BR": "há {0} ano"
+    },
+    {
+      "key": "AgoYearsFew",
+      "en": "{0} years ago",
+      "ru": "{0} года назад",
+      "zh-Hans": "{0} 年前",
+      "vi": "{0} năm trước",
+      "pt-BR": "há {0} anos"
+    },
+    {
+      "key": "StepShaders",
+      "en": "Shader cache",
+      "ru": "Кэш шейдеров",
+      "zh-Hans": "着色器缓存",
+      "vi": "Cache shader",
+      "pt-BR": "Cache de shaders"
+    },
+    {
+      "key": "StepWindows",
+      "en": "Windows Update",
+      "ru": "Windows Update",
+      "zh-Hans": "Windows 更新",
+      "vi": "Windows Update",
+      "pt-BR": "Windows Update"
+    },
+    {
+      "key": "StepDownloads",
+      "en": "Big downloads",
+      "ru": "Крупные загрузки",
+      "zh-Hans": "大文件下载",
+      "vi": "Tệp tải về lớn",
+      "pt-BR": "Downloads grandes"
+    },
+    {
+      "key": "StepGames",
+      "en": "Unplayed games",
+      "ru": "Неиспользуемые игры",
+      "zh-Hans": "久未游玩的游戏",
+      "vi": "Game lâu chưa chơi",
+      "pt-BR": "Jogos parados"
+    },
+    {
+      "key": "StepWinOld",
+      "en": "Old Windows",
+      "ru": "Старая Windows",
+      "zh-Hans": "旧版 Windows",
+      "vi": "Windows cũ",
+      "pt-BR": "Windows antigo"
+    },
+    {
+      "key": "AgoDaysOne",
+      "en": "{0} days ago",
+      "ru": "{0} день назад",
+      "zh-Hans": "{0} 天前",
+      "vi": "{0} ngày trước",
+      "pt-BR": "há {0} dia"
+    },
+    {
+      "key": "AgoDaysFew",
+      "en": "{0} days ago",
+      "ru": "{0} дня назад",
+      "zh-Hans": "{0} 天前",
+      "vi": "{0} ngày trước",
+      "pt-BR": "há {0} dias"
+    },
+    {
+      "key": "RecycleDownloads",
+      "en": "Send manually reviewed files and folders to the Recycle Bin",
+      "ru": "Отправлять выбранные загрузки и остатки программ в корзину",
+      "zh-Hans": "将手动确认的文件和文件夹移入回收站",
+      "vi": "Chuyển tệp và thư mục đã chọn thủ công vào Thùng rác",
+      "pt-BR": "Enviar arquivos e pastas selecionados manualmente para a Lixeira"
+    },
+    {
+      "key": "RecycleDownloadsHint",
+      "en": "You can restore old installers, big downloads and leftover folders from the Recycle Bin. Space is freed when you empty it. Caches are deleted immediately.",
+      "ru": "Из корзины можно восстановить старые установщики, крупные загрузки и папки с остатками программ. Место освободится после очистки корзины. Кэш удаляется сразу.",
+      "zh-Hans": "可以从回收站恢复旧安装包、大文件和残留文件夹。清空回收站后才释放空间。缓存会立即删除。",
+      "vi": "Bạn có thể khôi phục bộ cài cũ, tệp tải về lớn và thư mục còn sót từ Thùng rác. Dung lượng được giải phóng khi dọn Thùng rác. Bộ nhớ đệm được xóa ngay.",
+      "pt-BR": "Você pode restaurar instaladores antigos, downloads grandes e pastas restantes da Lixeira. O espaço só é liberado ao esvaziá-la. Os caches são excluídos imediatamente."
+    },
+    {
+      "key": "PickedFromDownloads",
+      "en": "You picked {0} {1} from your Downloads ({2}). ",
+      "ru": "Вы выбрали в «Загрузках» {0} {1} ({2}). ",
+      "zh-Hans": "你从「下载」中选择了 {0} {1}（{2}）。 ",
+      "vi": "Bạn đã chọn {0} {1} từ Downloads ({2}). ",
+      "pt-BR": "Você escolheu {0} {1} da sua pasta Downloads ({2}). "
+    },
+    {
+      "key": "PickedToDelete",
+      "en": "You picked {0} {1} to delete ({2}). ",
+      "ru": "Вы выбрали {0} {1} для удаления ({2}). ",
+      "zh-Hans": "你选择了要删除的 {0} {1}（{2}）。 ",
+      "vi": "Bạn đã chọn {0} {1} để xóa ({2}). ",
+      "pt-BR": "Você escolheu {0} {1} para apagar ({2}). "
+    },
+    {
+      "key": "MoveToBinTitle",
+      "en": "Move these to the Recycle Bin?",
+      "ru": "Переместить это в корзину?",
+      "zh-Hans": "将这些文件移入回收站？",
+      "vi": "Chuyển các mục này vào Thùng rác?",
+      "pt-BR": "Mover para a Lixeira?"
+    },
+    {
+      "key": "MoveToBinWarning",
+      "en": "You can restore them from the Recycle Bin if you change your mind. The space is freed once you empty it.",
+      "ru": "Если передумаете, их можно восстановить из корзины. Место освободится, когда вы её очистите.",
+      "zh-Hans": "如果改变主意，可以随时从回收站还原这些文件。清空回收站后，空间才会真正释放。",
+      "vi": "Bạn có thể khôi phục từ Thùng rác nếu đổi ý. Dung lượng chỉ trống khi bạn dọn Thùng rác.",
+      "pt-BR": "Você pode restaurá-los pela Lixeira se mudar de ideia. O espaço é liberado quando você esvaziá-la."
+    },
+    {
+      "key": "MoveToBin",
+      "en": "Move to Recycle Bin",
+      "ru": "Переместить в корзину",
+      "zh-Hans": "移入回收站",
+      "vi": "Chuyển vào Thùng rác",
+      "pt-BR": "Mover para a Lixeira"
+    },
+    {
+      "key": "RecycledMessage",
+      "en": "{0} went to the Recycle Bin. Empty it when you're sure, to free that space too.",
+      "ru": "{0} перемещено в корзину. Очистите её, когда будете уверены, чтобы освободить и это место.",
+      "zh-Hans": "{0} 已移入回收站。确定无需保留后请清空回收站，以释放这部分空间。",
+      "vi": "Đã chuyển {0} vào Thùng rác. Khi chắc không cần nữa, hãy dọn Thùng rác để lấy lại chỗ trống.",
+      "pt-BR": "{0} foram para a Lixeira. Esvazie quando tiver certeza, para liberar esse espaço também."
+    },
+    {
+      "key": "StepHibernation",
+      "en": "Hibernation file",
+      "ru": "Файл гибернации",
+      "zh-Hans": "休眠文件",
+      "vi": "Tệp ngủ đông",
+      "pt-BR": "Arquivo de hibernação"
+    },
+    {
+      "key": "CatHibernation",
+      "en": "Hibernation file",
+      "ru": "Файл гибернации",
+      "zh-Hans": "休眠文件",
+      "vi": "Tệp ngủ đông",
+      "pt-BR": "Arquivo de hibernação"
+    },
+    {
+      "key": "CatHibernationDesc",
+      "en": "A hidden file as big as your memory that Windows keeps for hibernation and Fast Startup. If you never hibernate, turning it off gives the space back.",
+      "ru": "Скрытый файл размером с оперативную память, который Windows хранит для гибернации и быстрого запуска. Если вы не пользуетесь гибернацией, её можно отключить и вернуть это место.",
+      "zh-Hans": "Windows 为休眠和快速启动保留的隐藏文件，大小与内存相当。如果你从不使用休眠，关闭它即可收回这部分空间。",
+      "vi": "Tệp ẩn nặng tương đương RAM mà Windows dùng cho ngủ đông và Fast Startup. Nếu không dùng ngủ đông, tắt đi sẽ lấy lại được chỗ này.",
+      "pt-BR": "Um arquivo oculto do tamanho da sua memória RAM, que o Windows guarda para a hibernação e a Inicialização Rápida. Se você nunca hiberna o PC, desligar devolve esse espaço."
+    },
+    {
+      "key": "TurnOffHibernation",
+      "en": "Turn off hibernation",
+      "ru": "Отключить гибернацию",
+      "zh-Hans": "关闭休眠",
+      "vi": "Tắt chế độ ngủ đông",
+      "pt-BR": "Desligar a hibernação"
+    },
+    {
+      "key": "HibernationHint",
+      "en": "Asks for admin once. Fast Startup turns off too. You can turn it back on in Settings.",
+      "ru": "Один раз запросит права администратора. Быстрый запуск тоже отключится. Включить обратно можно в настройках.",
+      "zh-Hans": "需要一次管理员权限。快速启动也会随之关闭。可随时在设置中重新开启。",
+      "vi": "Cần quyền admin một lần. Fast Startup cũng sẽ tắt. Bạn có thể bật lại trong Cài đặt.",
+      "pt-BR": "Pede permissão de admin uma vez. A Inicialização Rápida também desliga. Dá para religar nas Configurações."
+    },
+    {
+      "key": "HibernationConfirmTitle",
+      "en": "Turn off hibernation?",
+      "ru": "Отключить гибернацию?",
+      "zh-Hans": "要关闭休眠吗？",
+      "vi": "Tắt chế độ ngủ đông?",
+      "pt-BR": "Desligar a hibernação?"
+    },
+    {
+      "key": "HibernationConfirmBody",
+      "en": "Windows will remove the hibernation file and free {0}. Hibernate and Fast Startup won't be available until you turn it back on in Roomy's Settings. Nothing else changes.",
+      "ru": "Windows удалит файл гибернации и освободит {0}. Гибернация и быстрый запуск будут недоступны, пока вы не включите их снова в настройках Roomy. Больше ничего не изменится.",
+      "zh-Hans": "Windows 将删除休眠文件并释放 {0}。在 Roomy 设置中重新开启之前，休眠和快速启动将不可用。其他设置不受影响。",
+      "vi": "Windows sẽ xóa tệp ngủ đông để giải phóng {0}. Ngủ đông và Fast Startup sẽ tạm tắt đến khi bạn bật lại trong Cài đặt Roomy. Mọi thứ khác giữ nguyên.",
+      "pt-BR": "O Windows vai remover o arquivo de hibernação e liberar {0}. Hibernar e Inicialização Rápida ficam indisponíveis até você religar nas Configurações do Roomy. Nada mais muda."
+    },
+    {
+      "key": "HibernationOff",
+      "en": "Hibernation is off. Freed {0}. You can turn it back on in Settings.",
+      "ru": "Гибернация отключена. Освобождено {0}. Включить снова можно в настройках.",
+      "zh-Hans": "已关闭休眠，释放了 {0}。可在设置中重新开启。",
+      "vi": "Đã tắt chế độ ngủ đông và giải phóng {0}. Bạn có thể bật lại trong Cài đặt.",
+      "pt-BR": "Hibernação desligada. {0} liberados. Dá para religar nas Configurações."
+    },
+    {
+      "key": "HibernationUnchanged",
+      "en": "Hibernation wasn't changed.",
+      "ru": "Гибернация не изменена.",
+      "zh-Hans": "休眠设置未更改。",
+      "vi": "Chế độ ngủ đông không thay đổi.",
+      "pt-BR": "A hibernação não foi alterada."
+    },
+    {
+      "key": "SettingsHibernation",
+      "en": "Hibernation is off",
+      "ru": "Гибернация отключена",
+      "zh-Hans": "休眠已关闭",
+      "vi": "Chế độ ngủ đông đang tắt",
+      "pt-BR": "A hibernação está desligada"
+    },
+    {
+      "key": "HibernationIsOffHint",
+      "en": "Hibernate and Fast Startup aren't available. Turning hibernation back on uses about as much space as your memory.",
+      "ru": "Гибернация и быстрый запуск недоступны. Если включить гибернацию снова, файл займёт примерно столько же места, сколько оперативная память.",
+      "zh-Hans": "休眠和快速启动目前不可用。重新开启休眠后，将占用与内存大小相当的空间。",
+      "vi": "Ngủ đông và Fast Startup hiện không khả dụng. Bật lại sẽ chiếm khoảng dung lượng tương đương RAM của máy.",
+      "pt-BR": "Hibernar e Inicialização Rápida não estão disponíveis. Religar a hibernação ocupa mais ou menos o tamanho da sua memória RAM."
+    },
+    {
+      "key": "TurnOnHibernation",
+      "en": "Turn hibernation back on",
+      "ru": "Включить гибернацию",
+      "zh-Hans": "重新开启休眠",
+      "vi": "Bật lại chế độ ngủ đông",
+      "pt-BR": "Religar a hibernação"
+    },
+    {
+      "key": "HibernationOnAgain",
+      "en": "Hibernation is back on.",
+      "ru": "Гибернация снова включена.",
+      "zh-Hans": "休眠已重新开启。",
+      "vi": "Đã bật lại chế độ ngủ đông.",
+      "pt-BR": "A hibernação foi religada."
+    },
+    {
+      "key": "StepLeftovers",
+      "en": "Uninstalled app leftovers",
+      "ru": "Остатки удалённых программ",
+      "zh-Hans": "已卸载应用的残留",
+      "vi": "Thư mục thừa ứng dụng đã gỡ",
+      "pt-BR": "Sobras de apps desinstalados"
+    },
+    {
+      "key": "CatLeftovers",
+      "en": "Leftovers from uninstalled apps",
+      "ru": "Остатки удалённых программ",
+      "zh-Hans": "已卸载应用的残留文件夹",
+      "vi": "Thư mục thừa từ ứng dụng đã gỡ",
+      "pt-BR": "Sobras de apps desinstalados"
+    },
+    {
+      "key": "CatLeftoversDesc",
+      "en": "Folders in AppData that don't match anything installed and haven't changed in 3+ months. Check each one: some apps leave saves or settings behind on purpose.",
+      "ru": "Папки в AppData, которые не относятся ни к одной установленной программе и не менялись больше 3 месяцев. Проверьте каждую: некоторые программы намеренно оставляют сохранения или настройки.",
+      "zh-Hans": "AppData 中与任何已安装程序都不匹配、且 3 个月以上未变动的文件夹。请逐一确认：有些应用会特意留下存档或设置。",
+      "vi": "Thư mục trong AppData không thuộc ứng dụng nào đang cài và hơn 3 tháng không đổi. Hãy xem kỹ vì vài ứng dụng cố tình giữ lại tệp lưu hoặc cài đặt.",
+      "pt-BR": "Pastas no AppData que não correspondem a nada instalado e não mudam há mais de 3 meses. Confira uma por uma: alguns apps deixam saves ou configurações para trás de propósito."
+    },
+    {
+      "key": "LeftoverDetail",
+      "en": "In {0} · last changed {1}",
+      "ru": "В {0} · последнее изменение: {1}",
+      "zh-Hans": "位于 {0} · {1}未改动",
+      "vi": "Trong {0} · không đổi từ {1}",
+      "pt-BR": "Em {0} · último uso: {1}"
+    },
+    {
+      "key": "CopyPath",
+      "en": "Copy path",
+      "ru": "Копировать путь",
+      "zh-Hans": "复制路径",
+      "vi": "Sao chép đường dẫn",
+      "pt-BR": "Copiar caminho"
+    },
+    {
+      "key": "PathCopied",
+      "en": "Path copied",
+      "ru": "Путь скопирован",
+      "zh-Hans": "已复制路径",
+      "vi": "Đã sao chép đường dẫn",
+      "pt-BR": "Caminho copiado"
+    },
+    {
+      "key": "OpenThisFolder",
+      "en": "Open this folder in File Explorer",
+      "ru": "Открыть эту папку в Проводнике",
+      "zh-Hans": "在文件资源管理器中打开此文件夹",
+      "vi": "Mở thư mục này trong File Explorer",
+      "pt-BR": "Abrir esta pasta no Explorador de Arquivos"
+    },
+    {
+      "key": "CopyThisPath",
+      "en": "Copy this folder's path",
+      "ru": "Копировать путь к этой папке",
+      "zh-Hans": "复制此文件夹的路径",
+      "vi": "Sao chép đường dẫn thư mục này",
+      "pt-BR": "Copiar o caminho desta pasta"
+    },
+    {
+      "key": "ExportReport",
+      "en": "Export report",
+      "ru": "Экспорт отчёта",
+      "zh-Hans": "导出报告",
+      "vi": "Xuất báo cáo",
+      "pt-BR": "Exportar relatório"
+    },
+    {
+      "key": "ExportReportHint",
+      "en": "Save a text list of the biggest folders and files, with full paths",
+      "ru": "Сохранить текстовый список самых крупных папок и файлов с полными путями",
+      "zh-Hans": "将最大的文件夹和文件（含完整路径）保存为文本列表",
+      "vi": "Lưu tệp văn bản liệt kê thư mục và tệp lớn nhất kèm đường dẫn đầy đủ",
+      "pt-BR": "Salva uma lista em texto das maiores pastas e arquivos, com os caminhos completos"
+    },
+    {
+      "key": "ReportSaved",
+      "en": "Report saved",
+      "ru": "Отчёт сохранён",
+      "zh-Hans": "报告已保存",
+      "vi": "Đã lưu báo cáo",
+      "pt-BR": "Relatório salvo"
+    },
+    {
+      "key": "CantSaveReport",
+      "en": "Couldn't save the report: ",
+      "ru": "Не удалось сохранить отчёт: ",
+      "zh-Hans": "无法保存报告：",
+      "vi": "Không lưu được báo cáo: ",
+      "pt-BR": "Não foi possível salvar o relatório: "
+    },
+    {
+      "key": "ReportTitle",
+      "en": "Roomy space report",
+      "ru": "Отчёт Roomy о месте на диске",
+      "zh-Hans": "Roomy 空间报告",
+      "vi": "Báo cáo dung lượng Roomy",
+      "pt-BR": "Relatório de espaço do Roomy"
+    },
+    {
+      "key": "ReportFolders",
+      "en": "Largest folders",
+      "ru": "Самые крупные папки",
+      "zh-Hans": "最大的文件夹",
+      "vi": "Thư mục lớn nhất",
+      "pt-BR": "Maiores pastas"
+    },
+    {
+      "key": "ReportFiles",
+      "en": "Largest files",
+      "ru": "Самые крупные файлы",
+      "zh-Hans": "最大的文件",
+      "vi": "Tệp lớn nhất",
+      "pt-BR": "Maiores arquivos"
+    },
+    {
+      "key": "ReportDriveUsage",
+      "en": "{0} used of {1}, {2} free",
+      "ru": "Занято {0} из {1}, свободно {2}",
+      "zh-Hans": "总容量 {1}，已用 {0}，可用 {2}",
+      "vi": "Đã dùng {0} trên {1}, còn trống {2}",
+      "pt-BR": "{0} usados de {1}, {2} livres"
+    },
+    {
+      "key": "ReportFolderLimits",
+      "en": "Folders shown down to {0} levels and {1} or more.",
+      "ru": "В отчёт входят папки размером от {1} на глубине до {0} уровней.",
+      "zh-Hans": "最多显示 {0} 层、大小至少为 {1} 的文件夹。",
+      "vi": "Hiển thị thư mục tối đa {0} cấp, có dung lượng từ {1} trở lên.",
+      "pt-BR": "Pastas exibidas até {0} níveis e com tamanho de pelo menos {1}."
+    },
+    {
+      "key": "LifetimeFreed",
+      "en": "Roomy has freed {0} on this PC so far.",
+      "ru": "Roomy уже освободил на этом ПК {0}.",
+      "zh-Hans": "Roomy 已在这台电脑上累计释放 {0}。",
+      "vi": "Roomy đã giải phóng {0} trên máy này.",
+      "pt-BR": "O Roomy já liberou {0} neste PC."
+    },
+    {
+      "key": "UpdateAvailable",
+      "en": "Roomy {0} is out. Get the new version",
+      "ru": "Вышел Roomy {0}. Скачать новую версию",
+      "zh-Hans": "Roomy {0} 已发布。获取新版本",
+      "vi": "Đã có Roomy {0}. Tải phiên bản mới",
+      "pt-BR": "O Roomy {0} saiu. Baixar a nova versão"
+    },
+    {
+      "key": "CheckForUpdates",
+      "en": "Tell me when there's a new version",
+      "ru": "Сообщать о новой версии",
+      "zh-Hans": "有新版本时提醒我",
+      "vi": "Báo cho tôi khi có phiên bản mới",
+      "pt-BR": "Avisar quando houver uma nova versão"
+    },
+    {
+      "key": "CheckForUpdatesHint",
+      "en": "When Roomy opens, it asks GitHub for the latest version number. Nothing is downloaded or installed, and nothing about your PC is sent.",
+      "ru": "При запуске Roomy узнаёт у GitHub номер последней версии. Ничего не скачивается и не устанавливается, данные о вашем ПК не отправляются.",
+      "zh-Hans": "Roomy 打开时会向 GitHub 查询最新版本号。不会下载或安装任何内容，也不会发送你电脑的任何信息。",
+      "vi": "Khi mở, Roomy hỏi GitHub số phiên bản mới nhất. Không tải hay cài đặt gì, và không gửi thông tin nào về máy của bạn.",
+      "pt-BR": "Quando abre, o Roomy pergunta ao GitHub qual é a versão mais recente. Nada é baixado ou instalado, e nada sobre o seu PC é enviado."
+    },
+    {
+      "key": "AgoWeeksOne",
+      "en": "{0} week ago",
+      "ru": "{0} неделю назад",
+      "zh-Hans": "{0} 周前",
+      "vi": "{0} tuần trước",
+      "pt-BR": "há {0} semana"
+    },
+    {
+      "key": "AgoWeeksFew",
+      "en": "{0} weeks ago",
+      "ru": "{0} недели назад",
+      "zh-Hans": "{0} 周前",
+      "vi": "{0} tuần trước",
+      "pt-BR": "há {0} semanas"
+    },
+    {
+      "key": "AgoMonthsOne",
+      "en": "{0} month ago",
+      "ru": "{0} месяц назад",
+      "zh-Hans": "{0} 个月前",
+      "vi": "{0} tháng trước",
+      "pt-BR": "há {0} mês"
+    },
+    {
+      "key": "AgoMonthsFew",
+      "en": "{0} months ago",
+      "ru": "{0} месяца назад",
+      "zh-Hans": "{0} 个月前",
+      "vi": "{0} tháng trước",
+      "pt-BR": "há {0} meses"
+    },
+    {
+      "key": "Programs",
+      "en": "Programs",
+      "ru": "Программы",
+      "zh-Hans": "程序",
+      "vi": "Chương trình",
+      "pt-BR": "Programas"
+    },
+    {
+      "key": "DiskDiagnostics",
+      "en": "Disk diagnostics",
+      "ru": "Диагностика дисков",
+      "zh-Hans": "磁盘诊断",
+      "vi": "Chẩn đoán ổ đĩa",
+      "pt-BR": "Diagnóstico de disco"
+    },
+    {
+      "key": "Home",
+      "en": "Home",
+      "ru": "Главная",
+      "zh-Hans": "首页",
+      "vi": "Trang chủ",
+      "pt-BR": "Início"
+    },
+    {
+      "key": "ProgramFolderUnavailable",
+      "en": "The folder is unavailable or is a link.",
+      "ru": "Папка недоступна или является ссылкой.",
+      "zh-Hans": "文件夹不可访问或是一个链接。",
+      "vi": "Thư mục không truy cập được hoặc là liên kết.",
+      "pt-BR": "A pasta está indisponível ou é um link."
+    },
+    {
+      "key": "WaitForOperation",
+      "en": "Wait for the current operation to finish.",
+      "ru": "Дождитесь окончания текущей операции.",
+      "zh-Hans": "请等待当前操作完成。",
+      "vi": "Hãy chờ thao tác hiện tại hoàn tất.",
+      "pt-BR": "Aguarde a conclusão da operação atual."
+    },
+    {
+      "key": "PortableSettingsNote",
+      "en": "Roomy Portable saves these options in Roomy-data. Startup and background checks are available in the installed edition.",
+      "ru": "Roomy Portable сохраняет эти настройки в Roomy-data. Автозапуск и фоновые проверки доступны в версии с установщиком.",
+      "zh-Hans": "Roomy Portable 将这些设置保存在 Roomy-data 中。随 Windows 启动和后台检查功能在安装版中提供。",
+      "vi": "Roomy Portable lưu các tùy chọn này trong Roomy-data. Tự khởi động và kiểm tra nền có trong bản cài đặt.",
+      "pt-BR": "O Roomy Portable salva estas opções em Roomy-data. A inicialização com o Windows e as verificações em segundo plano estão disponíveis na edição instalada."
+    },
+    {
+      "key": "ForkAuthor",
+      "en": "Fork development and localization · A. O. Serov",
+      "ru": "Доработка и локализация · А. О. Серов",
+      "zh-Hans": "分支开发与本地化 · A. O. Serov",
+      "vi": "Phát triển và bản địa hóa bản fork · A. O. Serov",
+      "pt-BR": "Desenvolvimento e localização do fork · A. O. Serov"
+    },
+    {
+      "key": "OriginalAuthor",
+      "en": "Original application: krezio · MIT",
+      "ru": "Оригинальное приложение: krezio · MIT",
+      "zh-Hans": "原应用：krezio · MIT",
+      "vi": "Ứng dụng gốc: krezio · MIT",
+      "pt-BR": "Aplicativo original: krezio · MIT"
+    },
+    {
+      "key": "StartupFailed",
+      "en": "Roomy couldn't start.",
+      "ru": "Не удалось запустить Roomy.",
+      "zh-Hans": "Roomy 无法启动。",
+      "vi": "Không thể khởi động Roomy.",
+      "pt-BR": "Não foi possível iniciar o Roomy."
+    },
+    {
+      "key": "FatalError",
+      "en": "Roomy ran into a problem and has to close.",
+      "ru": "Произошла ошибка. Roomy будет закрыт.",
+      "zh-Hans": "Roomy 遇到错误，需要关闭。",
+      "vi": "Roomy gặp lỗi và phải đóng.",
+      "pt-BR": "O Roomy encontrou um erro e precisa ser fechado."
+    },
+    {
+      "key": "CrashLogPath",
+      "en": "Log file: {0}",
+      "ru": "Файл журнала: {0}",
+      "zh-Hans": "日志文件：{0}",
+      "vi": "Tệp nhật ký: {0}",
+      "pt-BR": "Arquivo de log: {0}"
+    },
+    {
+      "key": "CrashLogIssue",
+      "en": "To report the problem, open github.com/LeksssGray/roomy/issues and attach the log.",
+      "ru": "Сообщить об ошибке и приложить журнал можно на github.com/LeksssGray/roomy/issues.",
+      "zh-Hans": "如需报告问题，请在 github.com/LeksssGray/roomy/issues 提交并附上日志。",
+      "vi": "Để báo lỗi, hãy mở github.com/LeksssGray/roomy/issues và đính kèm nhật ký.",
+      "pt-BR": "Para relatar o problema, abra github.com/LeksssGray/roomy/issues e anexe o log."
+    }
+  ]
+}

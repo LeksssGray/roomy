@@ -1,3 +1,4 @@
+using Roomy.Localization;
 namespace Roomy.Core;
 
 public enum Safety { Safe, Review }
@@ -11,6 +12,8 @@ public enum CleanAction
     SteamUninstall,
     /// <summary>Only Windows can remove it safely, so we open Settings.</summary>
     OpenSettings,
+    /// <summary>Windows' powercfg turns hibernation off, which removes hiberfil.sys.</summary>
+    TurnOffHibernation,
 }
 
 public sealed class CleanupItem
@@ -21,6 +24,8 @@ public sealed class CleanupItem
     public long Size { get; set; }
     public int FileCount { get; set; }
     public bool IsFile { get; init; }
+    /// <summary>The folder itself is removed (or recycled), not just its contents.</summary>
+    public bool WholeFolder { get; init; }
     public string? Detail { get; init; }
     /// <summary>Only files older than this are measured and deleted.</summary>
     public TimeSpan? MinAge { get; init; }
@@ -57,6 +62,7 @@ public static class G
     public const string Download = "";
     public const string Game = "";
     public const string History = "";
+    public const string Power = "";
     public const string Folder = "";
     public const string Document = "";
     public const string Shield = "";
@@ -73,68 +79,79 @@ public static class Catalog
     {
         "recycle" => new CleanupCategory
         {
-            Id = id, Title = "Корзина", Glyph = G.Delete,
-            Description = "Удалённые файлы продолжают занимать место, пока вы не очистите корзину.",
+            Id = id, Title = S.CatRecycle, Glyph = G.Delete,
+            Description = S.CatRecycleDesc,
             Action = CleanAction.EmptyRecycleBin, SelectedByDefault = true, ShowItems = false,
         },
         "temp" => new CleanupCategory
         {
-            Id = id, Title = "Временные файлы", Glyph = G.Clock,
-            Description = "Файлы, которые программы оставили после работы. Только файлы старше суток.",
+            Id = id, Title = S.CatTemp, Glyph = G.Clock,
+            Description = S.CatTempDesc,
             SelectedByDefault = true,
         },
         "browser" => new CleanupCategory
         {
-            Id = id, Title = "Кэш браузеров", Glyph = G.Globe,
-            Description = "Сохранённые копии страниц. Вход в аккаунты сохранится. При первом открытии сайты могут загружаться чуть дольше.",
+            Id = id, Title = S.CatBrowser, Glyph = G.Globe,
+            Description = S.CatBrowserDesc,
             SelectedByDefault = true,
         },
         "apps" => new CleanupCategory
         {
-            Id = id, Title = "Кэш приложений", Glyph = G.Apps,
-            Description = "Кэш Discord, VS Code, Slack и других приложений. При необходимости программы создадут его заново.",
+            Id = id, Title = S.CatApps, Glyph = G.Apps,
+            Description = S.CatAppsDesc,
             SelectedByDefault = true,
         },
         "shaders" => new CleanupCategory
         {
-            Id = id, Title = "Кэш шейдеров", Glyph = G.Color,
-            Description = "Данные графики, заранее подготовленные видеокартой. Удалять безопасно. Игры создадут их заново, но при следующем запуске возможны подтормаживания.",
+            Id = id, Title = S.CatShaders, Glyph = G.Color,
+            Description = S.CatShadersDesc,
             SelectedByDefault = false,
         },
         "crash" => new CleanupCategory
         {
-            Id = id, Title = "Отчёты о сбоях", Glyph = G.Bug,
-            Description = "Отчёты Windows о сбоях приложений. Обычно нужны только разработчикам.",
+            Id = id, Title = S.CatCrash, Glyph = G.Bug,
+            Description = S.CatCrashDesc,
             SelectedByDefault = true,
         },
         "windows" => new CleanupCategory
         {
-            Id = id, Title = "Остатки обновлений Windows", Glyph = G.Update,
-            Description = "Файлы уже установленных обновлений и временные файлы Windows.",
+            Id = id, Title = S.CatWindows, Glyph = G.Update,
+            Description = S.CatWindowsDesc,
             SelectedByDefault = true,
         },
         "installers" => new CleanupCategory
         {
-            Id = id, Title = "Старые установщики", Glyph = G.Package, Safety = Safety.Review,
-            Description = "Установщики в папке «Загрузки», которые вы, скорее всего, уже использовали. Только файлы старше недели.",
+            Id = id, Title = S.CatInstallers, Glyph = G.Package, Safety = Safety.Review,
+            Description = S.CatInstallersDesc,
         },
         "downloads" => new CleanupCategory
         {
-            Id = id, Title = "Большие старые загрузки", Glyph = G.Download, Safety = Safety.Review,
-            Description = "Большие файлы в папке «Загрузки», не использовавшиеся больше месяца: видео, образы дисков, архивы.",
+            Id = id, Title = S.CatDownloads, Glyph = G.Download, Safety = Safety.Review,
+            Description = S.CatDownloadsDesc,
         },
         "games" => new CleanupCategory
         {
-            Id = id, Title = "Давно не запускавшиеся игры", Glyph = G.Game, Safety = Safety.Review,
-            Description = "Игры Steam, которые не запускались больше двух месяцев. Удаляются через Steam. Их можно установить заново.",
+            Id = id, Title = S.CatGames, Glyph = G.Game, Safety = Safety.Review,
+            Description = S.CatGamesDesc,
             Action = CleanAction.SteamUninstall,
         },
         "winold" => new CleanupCategory
         {
-            Id = id, Title = "Предыдущая версия Windows", Glyph = G.History, Safety = Safety.Review,
-            Description = "Резервная копия Windows после крупного обновления. Нужна только для возврата к прежней версии.",
+            Id = id, Title = S.CatWinOld, Glyph = G.History, Safety = Safety.Review,
+            Description = S.CatWinOldDesc,
             Action = CleanAction.OpenSettings, ShowItems = false,
         },
-        _ => throw new ArgumentOutOfRangeException(nameof(id), id, "Неизвестная категория"),
+        "leftovers" => new CleanupCategory
+        {
+            Id = id, Title = S.CatLeftovers, Glyph = G.Folder, Safety = Safety.Review,
+            Description = S.CatLeftoversDesc,
+        },
+        "hibernation" => new CleanupCategory
+        {
+            Id = id, Title = S.CatHibernation, Glyph = G.Power, Safety = Safety.Review,
+            Description = S.CatHibernationDesc,
+            Action = CleanAction.TurnOffHibernation, ShowItems = false,
+        },
+        _ => throw new ArgumentOutOfRangeException(nameof(id), id, S.UnknownCategory),
     };
 }

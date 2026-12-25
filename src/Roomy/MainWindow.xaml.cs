@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
@@ -9,6 +10,7 @@ using System.Windows.Threading;
 using Roomy.Core;
 using Roomy.ViewModels;
 using Roomy.Views;
+using Roomy.Localization;
 
 namespace Roomy;
 
@@ -19,6 +21,7 @@ public partial class MainWindow : Window
     public MainWindow(MainVM vm)
     {
         InitializeComponent();
+        Controls.FitToScreen.Apply(this);
         if (AppProfile.IsPortable) Title = "Roomy Portable";
         _vm = vm;
         DataContext = vm;
@@ -32,9 +35,23 @@ public partial class MainWindow : Window
     void OnVmChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(MainVM.State)) ShowView(_vm.State, animate: true);
+        else if (e.PropertyName == nameof(MainVM.ConfirmVisible))
+        {
+            // While the dialog is open it's the only thing you can use. Focus starts on Cancel, never on the delete button.
+            MainContent.IsEnabled = !_vm.ConfirmVisible;
+            if (_vm.ConfirmVisible)
+                Dispatcher.InvokeAsync(() => { if (_vm.ConfirmVisible) ConfirmNoButton.Focus(); }, DispatcherPriority.Input);
+        }
         else if (e.PropertyName == nameof(MainVM.ToastVisible))
             ToastHost.BeginAnimation(OpacityProperty,
                 new DoubleAnimation(_vm.ToastVisible ? 1 : 0, TimeSpan.FromMilliseconds(220)));
+    }
+
+    void Window_PreviewKeyDown(object sender, KeyEventArgs e)
+    {
+        if (!_vm.ConfirmVisible || e.Key != Key.Escape) return;
+        e.Handled = true;
+        _vm.ConfirmNoCommand.Execute(null);
     }
 
     FrameworkElement ViewFor(AppState s) => s switch
@@ -93,6 +110,7 @@ public partial class MainWindow : Window
     {
         Root.Margin = WindowState == WindowState.Maximized ? new Thickness(7) : new Thickness(0);
         MaxButton.Content = WindowState == WindowState.Maximized ? "" : "";
+        MaxButton.ToolTip = WindowState == WindowState.Maximized ? S.RestoreWindow : S.Maximize;
     }
 
     void Min_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
@@ -122,7 +140,7 @@ public partial class MainWindow : Window
         {
             DataContext = new ShareData(
                 Format.Bytes(_vm.Freed),
-                drive is null ? "на моём компьютере" : $"на диске {drive.Letter}",
+                drive is null ? S.OnMyPc : Loc.Format("OnMyDrive", drive.Letter),
                 _vm.BeforeFraction, _vm.AfterFraction, _vm.BeforeText, _vm.AfterText,
                 _vm.BeforeBrush ?? Res.Brush("DangerGradient")),
         };
@@ -146,11 +164,11 @@ public partial class MainWindow : Window
             var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), "Roomy");
             Directory.CreateDirectory(dir);
             SavePng(img, Path.Combine(dir, $"roomy-freed-{DateTime.Now:yyyyMMdd-HHmmss}.png"));
-            _vm.ShowToast(@"Скопировано в буфер обмена и сохранено в папке «Изображения» → Roomy.");
+            _vm.ShowToast(S.CopiedToast);
         }
         catch (Exception ex)
         {
-            _vm.ShowToast("Не удалось создать изображение: " + ex.Message);
+            _vm.ShowToast(S.CantMakeImage + ex.Message);
         }
     }
 
@@ -193,9 +211,18 @@ public partial class MainWindow : Window
             await Task.Delay(900);
             Snap(dir, "04-review");
 
-            _vm.ExpandOnly("");
             if (installers != null)
                 foreach (var i in installers.Items) i.IsSelected = false;
+            if (_vm.Categories.FirstOrDefault(c => c.Model.Id == "hibernation") is { } hibernation)
+            {
+                _vm.ExpandOnly("hibernation");
+                await Task.Delay(300);
+                CleanupScroll.ScrollToVerticalOffset(Math.Max(0, _vm.Categories.IndexOf(hibernation) * 104 - 20));
+                await Task.Delay(900);
+                Snap(dir, "04b-hibernation");
+            }
+
+            _vm.ExpandOnly("");
             CleanupScroll.ScrollToTop();
 
             _vm.IsSpaceTab = true;

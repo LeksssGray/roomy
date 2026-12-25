@@ -1,0 +1,874 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppName" xml:space="preserve">
+    <value>Roomy</value>
+  </data>
+  <data name="TitleMain" xml:space="preserve">
+    <value>Roomy</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Configurações do Roomy</value>
+  </data>
+  <data name="BadgeAdmin" xml:space="preserve">
+    <value>ADMIN</value>
+  </data>
+  <data name="BadgeSafe" xml:space="preserve">
+    <value>SEGURO</value>
+  </data>
+  <data name="BadgeYourCall" xml:space="preserve">
+    <value>VOCÊ DECIDE</value>
+  </data>
+  <data name="NeedsAdmin" xml:space="preserve">
+    <value>PRECISA DE ADMIN</value>
+  </data>
+  <data name="Nothing" xml:space="preserve">
+    <value>nada</value>
+  </data>
+  <data name="NeedsAdminLower" xml:space="preserve">
+    <value>precisa de admin</value>
+  </data>
+  <data name="UninstallInSteam" xml:space="preserve">
+    <value>Desinstalar pela Steam</value>
+  </data>
+  <data name="ShowInExplorer" xml:space="preserve">
+    <value>Mostrar no Explorador de Arquivos</value>
+  </data>
+  <data name="OpenInExplorer" xml:space="preserve">
+    <value>Abrir no Explorador de Arquivos</value>
+  </data>
+  <data name="RestartAsAdmin" xml:space="preserve">
+    <value>Reiniciar como admin</value>
+  </data>
+  <data name="RemoveWithWindows" xml:space="preserve">
+    <value>Remover pelo Windows</value>
+  </data>
+  <data name="StoragePath" xml:space="preserve">
+    <value>Configurações → Armazenamento → Arquivos temporários → Instalações anteriores do Windows</value>
+  </data>
+  <data name="TooltipSettings" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="Minimize" xml:space="preserve">
+    <value>Minimizar</value>
+  </data>
+  <data name="Maximize" xml:space="preserve">
+    <value>Maximizar</value>
+  </data>
+  <data name="RestoreWindow" xml:space="preserve">
+    <value>Restaurar</value>
+  </data>
+  <data name="CloseWindow" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="ShowDetails" xml:space="preserve">
+    <value>Mostrar detalhes</value>
+  </data>
+  <data name="TooltipUpFolder" xml:space="preserve">
+    <value>Subir uma pasta</value>
+  </data>
+  <data name="HeroTitle" xml:space="preserve">
+    <value>Vamos abrir espaço.</value>
+  </data>
+  <data name="HeroSubtitle" xml:space="preserve">
+    <value>O Roomy descobre o que está enchendo o seu PC e explica, em português claro, o que é seguro apagar.</value>
+  </data>
+  <data name="ScanMyPc" xml:space="preserve">
+    <value>Analisar meu PC</value>
+  </data>
+  <data name="ScanHint" xml:space="preserve">
+    <value>Leva alguns segundos. Nada é apagado até você mandar.</value>
+  </data>
+  <data name="Scanning" xml:space="preserve">
+    <value>Dando uma olhada no seu PC…</value>
+  </data>
+  <data name="FoundPrefix" xml:space="preserve">
+    <value>Encontramos </value>
+  </data>
+  <data name="FoundSuffix" xml:space="preserve">
+    <value> que dá para limpar com segurança até agora</value>
+  </data>
+  <data name="WeFound" xml:space="preserve">
+    <value>Encontramos</value>
+  </data>
+  <data name="SafeToClean" xml:space="preserve">
+    <value>para limpar com segurança</value>
+  </data>
+  <data name="TabCleanup" xml:space="preserve">
+    <value>Limpeza</value>
+  </data>
+  <data name="TabSpaceMap" xml:space="preserve">
+    <value>Mapa do espaço</value>
+  </data>
+  <data name="AdminLockTitle" xml:space="preserve">
+    <value>O Windows bloqueia algumas das maiores sobras.</value>
+  </data>
+  <data name="AdminLockHint" xml:space="preserve">
+    <value>Reinicie o Roomy como admin para verificar também os arquivos do Windows Update.</value>
+  </data>
+  <data name="CleanAlreadyTitle" xml:space="preserve">
+    <value>Seu PC já está um brinco ✨</value>
+  </data>
+  <data name="CleanAlreadyHint" xml:space="preserve">
+    <value>Veja a aba Mapa do espaço para descobrir o que realmente está ocupando seu disco.</value>
+  </data>
+  <data name="SpaceMapTitle" xml:space="preserve">
+    <value>Veja exatamente o que está ocupando seu espaço</value>
+  </data>
+  <data name="SpaceMapHint" xml:space="preserve">
+    <value>Escolha uma unidade e clique em Analisar. Discos grandes podem levar um minuto.</value>
+  </data>
+  <data name="MappingDrive" xml:space="preserve">
+    <value>Mapeando sua unidade…</value>
+  </data>
+  <data name="BiggestFiles" xml:space="preserve">
+    <value>Maiores arquivos</value>
+  </data>
+  <data name="BiggestFilesHint" xml:space="preserve">
+    <value>Os arquivos que, sozinhos, ocupam mais espaço.</value>
+  </data>
+  <data name="SelectedToClean" xml:space="preserve">
+    <value>Selecionado para limpar</value>
+  </data>
+  <data name="ScanAgain" xml:space="preserve">
+    <value>Analisar de novo</value>
+  </data>
+  <data name="CleaningUp" xml:space="preserve">
+    <value>Limpando…</value>
+  </data>
+  <data name="InUseSkipped" xml:space="preserve">
+    <value>Arquivos em uso são pulados, nunca forçados.</value>
+  </data>
+  <data name="YouJustFreed" xml:space="preserve">
+    <value>Você acabou de liberar</value>
+  </data>
+  <data name="Before" xml:space="preserve">
+    <value>Antes</value>
+  </data>
+  <data name="After" xml:space="preserve">
+    <value>Depois</value>
+  </data>
+  <data name="ShareResult" xml:space="preserve">
+    <value>Compartilhar resultado</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Concluir</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="SettingsSection" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="SettingsSectionHint" xml:space="preserve">
+    <value>Escolha como o Roomy limpa e quando ele verifica. Tudo fica neste PC.</value>
+  </data>
+  <data name="KeepInTray" xml:space="preserve">
+    <value>Manter o Roomy na bandeja do sistema</value>
+  </data>
+  <data name="KeepInTrayHint" xml:space="preserve">
+    <value>Fechar a janela mantém as verificações rodando. Use Sair do Roomy na bandeja para encerrar.</value>
+  </data>
+  <data name="StartWithWindows" xml:space="preserve">
+    <value>Iniciar com o Windows</value>
+  </data>
+  <data name="StartWithWindowsHint" xml:space="preserve">
+    <value>Inicia discretamente na bandeja quando você entra no Windows.</value>
+  </data>
+  <data name="WindowsStartupSettings" xml:space="preserve">
+    <value>Configurações de inicialização do Windows</value>
+  </data>
+  <data name="LowSpaceAlerts" xml:space="preserve">
+    <value>Avisar quando o disco do sistema estiver com pouco espaço</value>
+  </data>
+  <data name="LowSpaceAlertsHint" xml:space="preserve">
+    <value>Uma verificação rápida do espaço livre. No máximo um lembrete por dia.</value>
+  </data>
+  <data name="Below" xml:space="preserve">
+    <value>Abaixo de</value>
+  </data>
+  <data name="GbCheckEvery" xml:space="preserve">
+    <value>GB, verificar a cada</value>
+  </data>
+  <data name="LowSpaceThresholdName" xml:space="preserve">
+    <value>Limite do alerta de pouco espaço, em GB</value>
+  </data>
+  <data name="CheckIntervalName" xml:space="preserve">
+    <value>Frequência da verificação</value>
+  </data>
+  <data name="Minutes30" xml:space="preserve">
+    <value>30 minutos</value>
+  </data>
+  <data name="Minutes60" xml:space="preserve">
+    <value>60 minutos</value>
+  </data>
+  <data name="WeeklyCacheCheck" xml:space="preserve">
+    <value>Verificar acúmulo de cache toda semana</value>
+  </data>
+  <data name="WeeklyCacheHint" xml:space="preserve">
+    <value>Verifica arquivos temporários e caches de apps enquanto o PC está parado e na tomada. Avisa quando pelo menos 1 GB puder ser liberado. Você revisa e escolhe o que apagar.</value>
+  </data>
+  <data name="PauseForDay" xml:space="preserve">
+    <value>Pausar por um dia</value>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>Retomar</value>
+  </data>
+  <data name="WindowsNotificationSettings" xml:space="preserve">
+    <value>Configurações de notificação do Windows</value>
+  </data>
+  <data name="SaveSettings" xml:space="preserve">
+    <value>Salvar configurações</value>
+  </data>
+  <data name="IJustFreed" xml:space="preserve">
+    <value>Acabei de liberar</value>
+  </data>
+  <data name="ShareTagline" xml:space="preserve">
+    <value>Grátis · Sem anúncios · Sem conta</value>
+  </data>
+  <data name="CatRecycle" xml:space="preserve">
+    <value>Lixeira</value>
+  </data>
+  <data name="CatRecycleDesc" xml:space="preserve">
+    <value>Coisas que você já apagou. Elas continuam ocupando espaço até a lixeira ser esvaziada.</value>
+  </data>
+  <data name="CatTemp" xml:space="preserve">
+    <value>Arquivos temporários</value>
+  </data>
+  <data name="CatTempDesc" xml:space="preserve">
+    <value>Sobras que os apps criam enquanto trabalham e esquecem de limpar. Só arquivos com mais de um dia.</value>
+  </data>
+  <data name="CatBrowser" xml:space="preserve">
+    <value>Cache do navegador</value>
+  </data>
+  <data name="CatBrowserDesc" xml:space="preserve">
+    <value>Cópias salvas de sites. Você continua logado. Os sites só podem carregar um pouco mais devagar na primeira vez.</value>
+  </data>
+  <data name="CatApps" xml:space="preserve">
+    <value>Cache de apps</value>
+  </data>
+  <data name="CatAppsDesc" xml:space="preserve">
+    <value>Dados em cache do Discord, VS Code, Slack e companhia. Eles recriam sozinhos quando precisam.</value>
+  </data>
+  <data name="CatShaders" xml:space="preserve">
+    <value>Cache de shaders gráficos</value>
+  </data>
+  <data name="CatShadersDesc" xml:space="preserve">
+    <value>Gráficos de jogos que sua placa de vídeo deixou prontos. Pode limpar. Os jogos recriam, mas a próxima abertura pode engasgar um pouco.</value>
+  </data>
+  <data name="CatCrash" xml:space="preserve">
+    <value>Relatórios de falha</value>
+  </data>
+  <data name="CatCrashDesc" xml:space="preserve">
+    <value>Relatórios que o Windows salva sempre que um app trava. Só servem para desenvolvedores.</value>
+  </data>
+  <data name="CatWindows" xml:space="preserve">
+    <value>Sobras do Windows Update</value>
+  </data>
+  <data name="CatWindowsDesc" xml:space="preserve">
+    <value>Arquivos de atualizações que o Windows já instalou mas guarda por precaução, além dos próprios arquivos temporários do Windows.</value>
+  </data>
+  <data name="CatInstallers" xml:space="preserve">
+    <value>Instaladores antigos</value>
+  </data>
+  <data name="CatInstallersDesc" xml:space="preserve">
+    <value>Arquivos de instalação na sua pasta Downloads que você provavelmente já usou. Só os com mais de uma semana.</value>
+  </data>
+  <data name="CatDownloads" xml:space="preserve">
+    <value>Downloads grandes e antigos</value>
+  </data>
+  <data name="CatDownloadsDesc" xml:space="preserve">
+    <value>Arquivos grandes na sua pasta Downloads que você não mexe há mais de um mês: vídeos antigos, ISOs, zips.</value>
+  </data>
+  <data name="CatGames" xml:space="preserve">
+    <value>Jogos que você não joga</value>
+  </data>
+  <data name="CatGamesDesc" xml:space="preserve">
+    <value>Jogos da Steam que você não abre há mais de 2 meses. A desinstalação é feita pela Steam. Dá para reinstalar quando quiser.</value>
+  </data>
+  <data name="CatWinOld" xml:space="preserve">
+    <value>Versão anterior do Windows</value>
+  </data>
+  <data name="CatWinOldDesc" xml:space="preserve">
+    <value>Um backup do seu Windows antigo, da última grande atualização. Só é útil se você quiser voltar à versão anterior.</value>
+  </data>
+  <data name="UnknownCategory" xml:space="preserve">
+    <value>Categoria desconhecida</value>
+  </data>
+  <data name="ItemTempFolder" xml:space="preserve">
+    <value>Sua pasta temporária</value>
+  </data>
+  <data name="ItemFirefox" xml:space="preserve">
+    <value>Firefox</value>
+  </data>
+  <data name="ItemOpera" xml:space="preserve">
+    <value>Opera</value>
+  </data>
+  <data name="ItemDiscord" xml:space="preserve">
+    <value>Discord</value>
+  </data>
+  <data name="ItemSlack" xml:space="preserve">
+    <value>Slack</value>
+  </data>
+  <data name="ItemTeamsClassic" xml:space="preserve">
+    <value>Microsoft Teams (clássico)</value>
+  </data>
+  <data name="ItemVsCode" xml:space="preserve">
+    <value>VS Code</value>
+  </data>
+  <data name="ItemSteamBrowser" xml:space="preserve">
+    <value>Navegador interno da Steam</value>
+  </data>
+  <data name="ItemNpm" xml:space="preserve">
+    <value>Cache do npm</value>
+  </data>
+  <data name="ItemPip" xml:space="preserve">
+    <value>Cache do pip</value>
+  </data>
+  <data name="ItemYarn" xml:space="preserve">
+    <value>Cache do Yarn</value>
+  </data>
+  <data name="ItemNuget" xml:space="preserve">
+    <value>Cache web do NuGet</value>
+  </data>
+  <data name="ItemDirectX" xml:space="preserve">
+    <value>DirectX</value>
+  </data>
+  <data name="ItemNvidia" xml:space="preserve">
+    <value>NVIDIA</value>
+  </data>
+  <data name="ItemSteamGames" xml:space="preserve">
+    <value>Jogos da Steam</value>
+  </data>
+  <data name="ItemAppCrashDumps" xml:space="preserve">
+    <value>Despejos de falha de apps</value>
+  </data>
+  <data name="ItemWindowsErrorReports" xml:space="preserve">
+    <value>Relatórios de erro do Windows</value>
+  </data>
+  <data name="ItemDownloadedUpdates" xml:space="preserve">
+    <value>Atualizações baixadas</value>
+  </data>
+  <data name="ItemDeliveryOptimization" xml:space="preserve">
+    <value>Otimização de Entrega</value>
+  </data>
+  <data name="ItemWindowsTemp" xml:space="preserve">
+    <value>Pasta temporária do Windows</value>
+  </data>
+  <data name="ItemSystemCrashDumps" xml:space="preserve">
+    <value>Despejos de falha do sistema</value>
+  </data>
+  <data name="WindowsLocksNote" xml:space="preserve">
+    <value>O Windows bloqueia estes. Reinicie o Roomy como admin para verificá-los.</value>
+  </data>
+  <data name="RunningNote" xml:space="preserve">
+    <value>{0} está aberto agora. Alguns arquivos estão bloqueados — feche para limpar tudo.</value>
+  </data>
+  <data name="CheckingStep" xml:space="preserve">
+    <value>Verificando {0}…</value>
+  </data>
+  <data name="ScanProblem" xml:space="preserve">
+    <value>A análise encontrou um problema: </value>
+  </data>
+  <data name="PlusMore" xml:space="preserve">
+    <value>E mais {0} que vale a pena olhar. Essa parte você decide.</value>
+  </data>
+  <data name="EverythingFound" xml:space="preserve">
+    <value>Isso é tudo o que encontramos.</value>
+  </data>
+  <data name="CleanUpAmount" xml:space="preserve">
+    <value>Limpar {0}</value>
+  </data>
+  <data name="PickSomething" xml:space="preserve">
+    <value>Escolha algo para limpar</value>
+  </data>
+  <data name="DeleteTheseForGood" xml:space="preserve">
+    <value>Apagar de vez?</value>
+  </data>
+  <data name="PickedFiles" xml:space="preserve">
+    <value>Você escolheu {0} {1}</value>
+  </data>
+  <data name="DeleteWarning" xml:space="preserve">
+    <value>Eles serão apagados permanentemente, sem passar pela Lixeira, então confira se não precisa deles.</value>
+  </data>
+  <data name="DeletePermanently" xml:space="preserve">
+    <value>Apagar permanentemente</value>
+  </data>
+  <data name="GettingStarted" xml:space="preserve">
+    <value>Começando…</value>
+  </data>
+  <data name="CleaningStopped" xml:space="preserve">
+    <value>A limpeza parou: </value>
+  </data>
+  <data name="CleaningCategory" xml:space="preserve">
+    <value>Limpando {0}…</value>
+  </data>
+  <data name="AdminButtonHint" xml:space="preserve">
+    <value>Esse botão reinicia o Roomy com permissão de administrador.</value>
+  </data>
+  <data name="NoAdminWorries" xml:space="preserve">
+    <value>Sem problema, o Roomy continua funcionando sem admin.</value>
+  </data>
+  <data name="LocalDisk" xml:space="preserve">
+    <value>Disco Local</value>
+  </data>
+  <data name="FreeOf" xml:space="preserve">
+    <value>livres de {0}</value>
+  </data>
+  <data name="AlmostFull" xml:space="preserve">
+    <value>Quase cheio</value>
+  </data>
+  <data name="GettingFull" xml:space="preserve">
+    <value>Enchendo</value>
+  </data>
+  <data name="LookingGood" xml:space="preserve">
+    <value>Tudo certo</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>Analisar de novo</value>
+  </data>
+  <data name="Scan" xml:space="preserve">
+    <value>Analisar</value>
+  </data>
+  <data name="Starting" xml:space="preserve">
+    <value>Iniciando…</value>
+  </data>
+  <data name="CantMapDrive" xml:space="preserve">
+    <value>Não foi possível mapear essa unidade: </value>
+  </data>
+  <data name="SystemFiles" xml:space="preserve">
+    <value>Arquivos do sistema (arquivo de paginação, hibernação etc.)</value>
+  </data>
+  <data name="FilesInFolder" xml:space="preserve">
+    <value>Arquivos nesta pasta ({0})</value>
+  </data>
+  <data name="DockerDisk" xml:space="preserve">
+    <value>Disco do Docker. Gerencie no Docker.</value>
+  </data>
+  <data name="WslDisk" xml:space="preserve">
+    <value>Disco {0} (WSL)</value>
+  </data>
+  <data name="HyperVCheckpoint" xml:space="preserve">
+    <value>Ponto de verificação do Hyper-V. Remova no Gerenciador do Hyper-V.</value>
+  </data>
+  <data name="LockedSystemFiles" xml:space="preserve">
+    <value>Arquivos do sistema bloqueados que o Roomy não consegue abrir</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>hoje</value>
+  </data>
+  <data name="Yesterday" xml:space="preserve">
+    <value>ontem</value>
+  </data>
+  <data name="YearAgo" xml:space="preserve">
+    <value>há um ano</value>
+  </data>
+  <data name="DownloadedAgo" xml:space="preserve">
+    <value>Baixado {0}</value>
+  </data>
+  <data name="UntouchedFor" xml:space="preserve">
+    <value>Último uso: {0}</value>
+  </data>
+  <data name="LastPlayed" xml:space="preserve">
+    <value>Jogado pela última vez {0}</value>
+  </data>
+  <data name="NeverPlayed" xml:space="preserve">
+    <value>Nunca jogado</value>
+  </data>
+  <data name="ItemsCountOne" xml:space="preserve">
+    <value>item</value>
+  </data>
+  <data name="ItemsCountFew" xml:space="preserve">
+    <value>itens</value>
+  </data>
+  <data name="ItemsCountMany" xml:space="preserve">
+    <value>itens</value>
+  </data>
+  <data name="FilesCountOne" xml:space="preserve">
+    <value>arquivo</value>
+  </data>
+  <data name="FilesCountFew" xml:space="preserve">
+    <value>arquivos</value>
+  </data>
+  <data name="FilesCountMany" xml:space="preserve">
+    <value>arquivos</value>
+  </data>
+  <data name="AllDone" xml:space="preserve">
+    <value>Pronto</value>
+  </data>
+  <data name="CantReadSettings" xml:space="preserve">
+    <value>Não foi possível ler suas configurações salvas. As verificações em segundo plano ficam desligadas até você salvar de novo.</value>
+  </data>
+  <data name="CantReadStartup" xml:space="preserve">
+    <value>Não foi possível ler a configuração de inicialização: </value>
+  </data>
+  <data name="WindowsManagesStartup" xml:space="preserve">
+    <value>O Windows controla a inicialização deste app. Mude essa opção no Windows primeiro.</value>
+  </data>
+  <data name="RemindersPausedUntil" xml:space="preserve">
+    <value>Lembretes pausados até {0}.</value>
+  </data>
+  <data name="RemindersFollowWindows" xml:space="preserve">
+    <value>Os lembretes seguem suas configurações de notificação do Windows.</value>
+  </data>
+  <data name="ThresholdRange" xml:space="preserve">
+    <value>Escolha um limite de espaço livre entre 1 e 500 GB.</value>
+  </data>
+  <data name="WindowsDeniedStartup" xml:space="preserve">
+    <value>O Windows não permitiu a mudança na inicialização.</value>
+  </data>
+  <data name="CantSaveSettings" xml:space="preserve">
+    <value>Não foi possível salvar as configurações: </value>
+  </data>
+  <data name="NotificationsUnavailable" xml:space="preserve">
+    <value>As notificações do Windows não estão disponíveis: </value>
+  </data>
+  <data name="CantSendNotification" xml:space="preserve">
+    <value>Não foi possível enviar uma notificação do Windows: </value>
+  </data>
+  <data name="NotificationReview" xml:space="preserve">
+    <value>Revisar</value>
+  </data>
+  <data name="NotificationTomorrow" xml:space="preserve">
+    <value>Amanhã</value>
+  </data>
+  <data name="NotificationTurnOff" xml:space="preserve">
+    <value>Desligar</value>
+  </data>
+  <data name="WeeklyTitle" xml:space="preserve">
+    <value>O Roomy encontrou {0} que podem ser limpos</value>
+  </data>
+  <data name="WeeklyBody" xml:space="preserve">
+    <value>Arquivos temporários e caches de apps se acumularam. Revise quando quiser.</value>
+  </data>
+  <data name="BackgroundCheckFailed" xml:space="preserve">
+    <value>Verificação em segundo plano do Roomy: </value>
+  </data>
+  <data name="StartupDisabledByWindows" xml:space="preserve">
+    <value>O Windows desativou o Roomy na inicialização. Você pode ativar em Aplicativos de inicialização do Windows.</value>
+  </data>
+  <data name="CantFindExecutable" xml:space="preserve">
+    <value>Não foi possível encontrar o executável do Roomy.</value>
+  </data>
+  <data name="RunExecutable" xml:space="preserve">
+    <value>Execute o Roomy pelo executável para ativar a inicialização.</value>
+  </data>
+  <data name="MoveToShorterPath" xml:space="preserve">
+    <value>Mova o Roomy para uma pasta com caminho mais curto antes de ativar a inicialização.</value>
+  </data>
+  <data name="OrganizationControls" xml:space="preserve">
+    <value>Sua organização controla esta configuração de inicialização.</value>
+  </data>
+  <data name="SnagTitle" xml:space="preserve">
+    <value>O Roomy encontrou um problema</value>
+  </data>
+  <data name="AlreadyOpening" xml:space="preserve">
+    <value>O Roomy já está abrindo. Tente de novo em instantes.</value>
+  </data>
+  <data name="OnMyPc" xml:space="preserve">
+    <value>no meu PC</value>
+  </data>
+  <data name="OnMyDrive" xml:space="preserve">
+    <value>na minha unidade {0}</value>
+  </data>
+  <data name="CantMakeImage" xml:space="preserve">
+    <value>Não foi possível criar a imagem: </value>
+  </data>
+  <data name="ScanReportTitle" xml:space="preserve">
+    <value>Relatório de análise do Roomy</value>
+  </data>
+  <data name="AndWord" xml:space="preserve">
+    <value>e</value>
+  </data>
+  <data name="InUseSkippedMessage" xml:space="preserve">
+    <value>{0} estavam em uso por apps abertos, então deixamos de lado. Feche-os e analise de novo para liberar.</value>
+  </data>
+  <data name="FreeBytes" xml:space="preserve">
+    <value>{0} livres</value>
+  </data>
+  <data name="UsedAmount" xml:space="preserve">
+    <value>{0} usados</value>
+  </data>
+  <data name="DriveNowFree" xml:space="preserve">
+    <value>Sua unidade {0} agora tem {1} livres.</value>
+  </data>
+  <data name="MoreItems" xml:space="preserve">
+    <value>+ Mostrar mais {0} (incluídos quando a caixa está marcada)</value>
+  </data>
+  <data name="ShowFewerItems" xml:space="preserve">
+    <value>Mostrar menos</value>
+  </data>
+  <data name="AppVersion" xml:space="preserve">
+    <value>Roomy {0}</value>
+  </data>
+  <data name="StartupCheckHint" xml:space="preserve">
+    <value> Confira em Aplicativos de inicialização do Windows qual é a configuração atual.</value>
+  </data>
+  <data name="LowSpaceTitle" xml:space="preserve">
+    <value>Sua unidade {0} está ficando cheia</value>
+  </data>
+  <data name="LowSpaceBody" xml:space="preserve">
+    <value>Restam {0}. Abra o Roomy para ver o que dá para liberar.</value>
+  </data>
+  <data name="CopiedToast" xml:space="preserve">
+    <value>Copiado! Cole onde quiser. Também foi salvo em Imagens\Roomy.</value>
+  </data>
+  <data name="AgoDays" xml:space="preserve">
+    <value>há {0} dias</value>
+  </data>
+  <data name="AgoWeeks" xml:space="preserve">
+    <value>há {0} semanas</value>
+  </data>
+  <data name="AgoMonths" xml:space="preserve">
+    <value>há {0} meses</value>
+  </data>
+  <data name="AgoYears" xml:space="preserve">
+    <value>há {0} anos</value>
+  </data>
+  <data name="DriveLabel" xml:space="preserve">
+    <value>Unidade de {0}</value>
+  </data>
+  <data name="PercentFull" xml:space="preserve">
+    <value>{0}% cheio</value>
+  </data>
+  <data name="TrayOpen" xml:space="preserve">
+    <value>Abrir o Roomy</value>
+  </data>
+  <data name="TrayScanNow" xml:space="preserve">
+    <value>Analisar agora</value>
+  </data>
+  <data name="TrayPauseReminders" xml:space="preserve">
+    <value>Pausar lembretes até amanhã</value>
+  </data>
+  <data name="TrayResumeReminders" xml:space="preserve">
+    <value>Retomar lembretes</value>
+  </data>
+  <data name="TraySettings" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="TrayQuit" xml:space="preserve">
+    <value>Sair do Roomy</value>
+  </data>
+  <data name="DemoSettingsNote" xml:space="preserve">
+    <value>As configurações da demonstração são temporárias. Inicialização e notificações do Windows estão desativadas.</value>
+  </data>
+  <data name="OpenNormallyToChange" xml:space="preserve">
+    <value>Abra o Roomy normalmente para mudar as configurações de segundo plano e de inicialização.</value>
+  </data>
+  <data name="CantSaveReminders" xml:space="preserve">
+    <value>Não foi possível salvar as configurações de lembrete: </value>
+  </data>
+  <data name="FinishBeforeClosing" xml:space="preserve">
+    <value>Espere a limpeza terminar antes de fechar o Roomy.</value>
+  </data>
+  <data name="FinishBeforeQuitting" xml:space="preserve">
+    <value>Espere a limpeza terminar antes de sair do Roomy.</value>
+  </data>
+  <data name="StartupNeedsExe" xml:space="preserve">
+    <value>Execute o Roomy pelo executável para ativar a inicialização.</value>
+  </data>
+  <data name="AgoYearsOne" xml:space="preserve">
+    <value>há {0} ano</value>
+  </data>
+  <data name="AgoYearsFew" xml:space="preserve">
+    <value>há {0} anos</value>
+  </data>
+  <data name="StepShaders" xml:space="preserve">
+    <value>Cache de shaders</value>
+  </data>
+  <data name="StepWindows" xml:space="preserve">
+    <value>Windows Update</value>
+  </data>
+  <data name="StepDownloads" xml:space="preserve">
+    <value>Downloads grandes</value>
+  </data>
+  <data name="StepGames" xml:space="preserve">
+    <value>Jogos parados</value>
+  </data>
+  <data name="StepWinOld" xml:space="preserve">
+    <value>Windows antigo</value>
+  </data>
+  <data name="AgoDaysOne" xml:space="preserve">
+    <value>há {0} dia</value>
+  </data>
+  <data name="AgoDaysFew" xml:space="preserve">
+    <value>há {0} dias</value>
+  </data>
+  <data name="RecycleDownloads" xml:space="preserve">
+    <value>Enviar arquivos e pastas selecionados manualmente para a Lixeira</value>
+  </data>
+  <data name="RecycleDownloadsHint" xml:space="preserve">
+    <value>Você pode restaurar instaladores antigos, downloads grandes e pastas restantes da Lixeira. O espaço só é liberado ao esvaziá-la. Os caches são excluídos imediatamente.</value>
+  </data>
+  <data name="PickedFromDownloads" xml:space="preserve">
+    <value>Você escolheu {0} {1} da sua pasta Downloads ({2}). </value>
+  </data>
+  <data name="PickedToDelete" xml:space="preserve">
+    <value>Você escolheu {0} {1} para apagar ({2}). </value>
+  </data>
+  <data name="MoveToBinTitle" xml:space="preserve">
+    <value>Mover para a Lixeira?</value>
+  </data>
+  <data name="MoveToBinWarning" xml:space="preserve">
+    <value>Você pode restaurá-los pela Lixeira se mudar de ideia. O espaço é liberado quando você esvaziá-la.</value>
+  </data>
+  <data name="MoveToBin" xml:space="preserve">
+    <value>Mover para a Lixeira</value>
+  </data>
+  <data name="RecycledMessage" xml:space="preserve">
+    <value>{0} foram para a Lixeira. Esvazie quando tiver certeza, para liberar esse espaço também.</value>
+  </data>
+  <data name="StepHibernation" xml:space="preserve">
+    <value>Arquivo de hibernação</value>
+  </data>
+  <data name="CatHibernation" xml:space="preserve">
+    <value>Arquivo de hibernação</value>
+  </data>
+  <data name="CatHibernationDesc" xml:space="preserve">
+    <value>Um arquivo oculto do tamanho da sua memória RAM, que o Windows guarda para a hibernação e a Inicialização Rápida. Se você nunca hiberna o PC, desligar devolve esse espaço.</value>
+  </data>
+  <data name="TurnOffHibernation" xml:space="preserve">
+    <value>Desligar a hibernação</value>
+  </data>
+  <data name="HibernationHint" xml:space="preserve">
+    <value>Pede permissão de admin uma vez. A Inicialização Rápida também desliga. Dá para religar nas Configurações.</value>
+  </data>
+  <data name="HibernationConfirmTitle" xml:space="preserve">
+    <value>Desligar a hibernação?</value>
+  </data>
+  <data name="HibernationConfirmBody" xml:space="preserve">
+    <value>O Windows vai remover o arquivo de hibernação e liberar {0}. Hibernar e Inicialização Rápida ficam indisponíveis até você religar nas Configurações do Roomy. Nada mais muda.</value>
+  </data>
+  <data name="HibernationOff" xml:space="preserve">
+    <value>Hibernação desligada. {0} liberados. Dá para religar nas Configurações.</value>
+  </data>
+  <data name="HibernationUnchanged" xml:space="preserve">
+    <value>A hibernação não foi alterada.</value>
+  </data>
+  <data name="SettingsHibernation" xml:space="preserve">
+    <value>A hibernação está desligada</value>
+  </data>
+  <data name="HibernationIsOffHint" xml:space="preserve">
+    <value>Hibernar e Inicialização Rápida não estão disponíveis. Religar a hibernação ocupa mais ou menos o tamanho da sua memória RAM.</value>
+  </data>
+  <data name="TurnOnHibernation" xml:space="preserve">
+    <value>Religar a hibernação</value>
+  </data>
+  <data name="HibernationOnAgain" xml:space="preserve">
+    <value>A hibernação foi religada.</value>
+  </data>
+  <data name="StepLeftovers" xml:space="preserve">
+    <value>Sobras de apps desinstalados</value>
+  </data>
+  <data name="CatLeftovers" xml:space="preserve">
+    <value>Sobras de apps desinstalados</value>
+  </data>
+  <data name="CatLeftoversDesc" xml:space="preserve">
+    <value>Pastas no AppData que não correspondem a nada instalado e não mudam há mais de 3 meses. Confira uma por uma: alguns apps deixam saves ou configurações para trás de propósito.</value>
+  </data>
+  <data name="LeftoverDetail" xml:space="preserve">
+    <value>Em {0} · último uso: {1}</value>
+  </data>
+  <data name="CopyPath" xml:space="preserve">
+    <value>Copiar caminho</value>
+  </data>
+  <data name="PathCopied" xml:space="preserve">
+    <value>Caminho copiado</value>
+  </data>
+  <data name="OpenThisFolder" xml:space="preserve">
+    <value>Abrir esta pasta no Explorador de Arquivos</value>
+  </data>
+  <data name="CopyThisPath" xml:space="preserve">
+    <value>Copiar o caminho desta pasta</value>
+  </data>
+  <data name="ExportReport" xml:space="preserve">
+    <value>Exportar relatório</value>
+  </data>
+  <data name="ExportReportHint" xml:space="preserve">
+    <value>Salva uma lista em texto das maiores pastas e arquivos, com os caminhos completos</value>
+  </data>
+  <data name="ReportSaved" xml:space="preserve">
+    <value>Relatório salvo</value>
+  </data>
+  <data name="CantSaveReport" xml:space="preserve">
+    <value>Não foi possível salvar o relatório: </value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>Relatório de espaço do Roomy</value>
+  </data>
+  <data name="ReportFolders" xml:space="preserve">
+    <value>Maiores pastas</value>
+  </data>
+  <data name="ReportFiles" xml:space="preserve">
+    <value>Maiores arquivos</value>
+  </data>
+  <data name="ReportDriveUsage" xml:space="preserve">
+    <value>{0} usados de {1}, {2} livres</value>
+  </data>
+  <data name="ReportFolderLimits" xml:space="preserve">
+    <value>Pastas exibidas até {0} níveis e com tamanho de pelo menos {1}.</value>
+  </data>
+  <data name="LifetimeFreed" xml:space="preserve">
+    <value>O Roomy já liberou {0} neste PC.</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>O Roomy {0} saiu. Baixar a nova versão</value>
+  </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Avisar quando houver uma nova versão</value>
+  </data>
+  <data name="CheckForUpdatesHint" xml:space="preserve">
+    <value>Quando abre, o Roomy pergunta ao GitHub qual é a versão mais recente. Nada é baixado ou instalado, e nada sobre o seu PC é enviado.</value>
+  </data>
+  <data name="AgoWeeksOne" xml:space="preserve">
+    <value>há {0} semana</value>
+  </data>
+  <data name="AgoWeeksFew" xml:space="preserve">
+    <value>há {0} semanas</value>
+  </data>
+  <data name="AgoMonthsOne" xml:space="preserve">
+    <value>há {0} mês</value>
+  </data>
+  <data name="AgoMonthsFew" xml:space="preserve">
+    <value>há {0} meses</value>
+  </data>
+  <data name="Programs" xml:space="preserve">
+    <value>Programas</value>
+  </data>
+  <data name="DiskDiagnostics" xml:space="preserve">
+    <value>Diagnóstico de disco</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Início</value>
+  </data>
+  <data name="ProgramFolderUnavailable" xml:space="preserve">
+    <value>A pasta está indisponível ou é um link.</value>
+  </data>
+  <data name="WaitForOperation" xml:space="preserve">
+    <value>Aguarde a conclusão da operação atual.</value>
+  </data>
+  <data name="PortableSettingsNote" xml:space="preserve">
+    <value>O Roomy Portable salva estas opções em Roomy-data. A inicialização com o Windows e as verificações em segundo plano estão disponíveis na edição instalada.</value>
+  </data>
+  <data name="ForkAuthor" xml:space="preserve">
+    <value>Desenvolvimento e localização do fork · A. O. Serov</value>
+  </data>
+  <data name="OriginalAuthor" xml:space="preserve">
+    <value>Aplicativo original: krezio · MIT</value>
+  </data>
+  <data name="StartupFailed" xml:space="preserve">
+    <value>Não foi possível iniciar o Roomy.</value>
+  </data>
+  <data name="FatalError" xml:space="preserve">
+    <value>O Roomy encontrou um erro e precisa ser fechado.</value>
+  </data>
+  <data name="CrashLogPath" xml:space="preserve">
+    <value>Arquivo de log: {0}</value>
+  </data>
+  <data name="CrashLogIssue" xml:space="preserve">
+    <value>Para relatar o problema, abra github.com/LeksssGray/roomy/issues e anexe o log.</value>
+  </data>
+</root>

@@ -16,8 +16,30 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.1" PrivateAssets="all" />
     <Using Include="Xunit" />
     <Compile Include="../../src/Roomy/Core/Preferences.cs" Link="Core/Preferences.cs" />
+    <Compile Include="../../src/Roomy/Core/FileOps.cs" Link="Core/FileOps.cs" />
+    <Compile Include="../../src/Roomy/Core/SafeFs.cs" Link="Core/SafeFs.cs" />
+    <Compile Include="../../src/Roomy/Core/CacheFinder.cs" Link="Core/CacheFinder.cs" />
+    <Compile Include="../../src/Roomy/Core/LeftoverFinder.cs" Link="Core/LeftoverFinder.cs" />
+    <Compile Include="../../src/Roomy/Core/SpaceReport.cs" Link="Core/SpaceReport.cs" />
+    <Compile Include="../../src/Roomy/Core/SpaceScanner.cs" Link="Core/SpaceScanner.cs" />
+    <Compile Include="../../src/Roomy/Core/DiskLabel.cs" Link="Core/DiskLabel.cs" />
+    <Compile Include="../../src/Roomy/Core/Steam.cs" Link="Core/Steam.cs" />
     <Compile Include="../../src/Roomy/Core/AppProfile.cs" Link="Core/AppProfile.cs" />
     <Compile Include="../../src/Roomy/Core/Format.cs" Link="Core/Format.cs" />
+    <Compile Include="../../src/Roomy/Core/Format.RelativeDate.cs" Link="Core/Format.RelativeDate.cs" />
+    <Compile Include="../../src/Roomy/Core/CrashLog.cs" Link="Core/CrashLog.cs" />
+    <Compile Include="../../src/Roomy/Core/Platform.cs" Link="Core/Platform.cs" />
+    <Compile Include="../../src/Roomy/Core/Env.cs" Link="Core/Env.cs" />
+    <Compile Include="../../src/Roomy/Core/Native.cs" Link="Core/Native.cs" />
+    <Compile Include="../../src/Roomy/Core/Models.cs" Link="Core/Models.cs" />
+    <Compile Include="../../src/Roomy/Core/Cleaner.cs" Link="Core/Cleaner.cs" />
+    <Compile Include="../../src/Roomy/Core/LifetimeStats.cs" Link="Core/LifetimeStats.cs" />
+    <Compile Include="../../src/Roomy/Core/UpdateCheck.cs" Link="Core/UpdateCheck.cs" />
+    <Compile Include="../../src/Roomy/Localization/Loc.cs" Link="Localization/Loc.cs" />
+    <Compile Include="../../src/Roomy/Localization/S.g.cs" Link="Localization/S.g.cs" />
+    <EmbeddedResource Include="../../src/Roomy/Localization/Strings*.resx" Link="Localization/%(Filename)%(Extension)">
+      <LogicalName>Roomy.Localization.%(Filename).resources</LogicalName>
+    </EmbeddedResource>
     <Compile Include="../../src/Roomy/Core/PageFile.cs" Link="Core/PageFile.cs" />
     <Compile Include="../../src/Roomy/Services/SingleInstance.cs" Link="Services/SingleInstance.cs" />
     <Compile Include="../../src/Roomy/Services/NotificationService.cs" Link="Services/NotificationService.cs" />

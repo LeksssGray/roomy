@@ -1,47 +1,21 @@
+using System.Globalization;
+
 namespace Roomy.Core;
 
-public static class Format
+public static partial class Format
 {
-    static readonly string[] Units = ["Б", "КБ", "МБ", "ГБ", "ТБ"];
+    static readonly string[] Units = ["B", "KB", "MB", "GB", "TB"];
+    static readonly string[] RussianUnits = ["Б", "КБ", "МБ", "ГБ", "ТБ"];
 
     public static string Bytes(long bytes)
     {
-        if (bytes <= 0) return "0 Б";
+        var units = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ru" ? RussianUnits : Units;
+        if (bytes <= 0) return $"0 {units[0]}";
         double v = bytes;
         int i = 0;
-        while (v >= 1024 && i < Units.Length - 1) { v /= 1024; i++; }
+        // Step up at 1023.5, not 1024: anything that would round to "1024" reads as the next unit (1 GB, not 1024 MB).
+        while (v >= 1023.5 && i < Units.Length - 1) { v /= 1024; i++; }
         string n = i == 0 || v >= 100 ? v.ToString("0") : v >= 10 ? v.ToString("0.#") : v.ToString("0.##");
-        return $"{n} {Units[i]}";
-    }
-
-    public static string Plural(int count, string one, string few, string many)
-    {
-        int n = Math.Abs(count) % 100;
-        if (n is >= 11 and <= 14) return many;
-        return (n % 10) switch { 1 => one, >= 2 and <= 4 => few, _ => many };
-    }
-
-    public static string Ago(DateTime when)
-    {
-        var d = DateTime.Now - when;
-        if (d.TotalDays < 1) return "сегодня";
-        if (d.TotalDays < 2) return "вчера";
-        if (d.TotalDays < 14)
-        {
-            int days = (int)d.TotalDays;
-            return $"{days} {Plural(days, "день", "дня", "дней")} назад";
-        }
-        if (d.TotalDays < 60)
-        {
-            int weeks = (int)(d.TotalDays / 7);
-            return $"{weeks} {Plural(weeks, "неделю", "недели", "недель")} назад";
-        }
-        if (d.TotalDays < 365)
-        {
-            int months = (int)(d.TotalDays / 30);
-            return $"{months} {Plural(months, "месяц", "месяца", "месяцев")} назад";
-        }
-        int years = (int)(d.TotalDays / 365);
-        return $"{years} {Plural(years, "год", "года", "лет")} назад";
+        return $"{n} {units[i]}";
     }
 }

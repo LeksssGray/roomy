@@ -1,3 +1,5 @@
+using Roomy.Localization;
+
 namespace Roomy.Core;
 
 /// <summary>
@@ -9,6 +11,7 @@ public static class DemoData
     const long MB = 1024L * 1024, GB = MB * 1024;
     static long Gb(double v) => (long)(v * GB);
     static long Mb(double v) => (long)(v * MB);
+    static string Files(int count) => $"{count:N0} {Loc.Files(count)}";
 
     public static readonly (string Root, string Label, long Total, long Free)[] Drives =
     [
@@ -24,66 +27,80 @@ public static class DemoData
     public static CleanupCategory? Category(string id)
     {
         var c = Catalog.Create(id);
+        var now = DateTime.Now;
+        string Age(int days) => Format.Ago(now.AddDays(-days));
+        string Downloaded(int days) => Loc.Format("DownloadedAgo", Age(days));
+        string Used(int days) => Loc.Format("UntouchedFor", Age(days));
+        string Played(int days) => Loc.Format("LastPlayed", Age(days));
+        string Leftover(string area, int days) => Loc.Format("LeftoverDetail", area, Age(days));
         void A(string name, long size, string detail, bool file = false) => c.Items.Add(I(name, size, detail, file));
         switch (id)
         {
             case "recycle":
-                A("Корзина", Gb(3.21), "Объектов: 214");
+                A(S.CatRecycle, Gb(3.21), $"214 {Loc.Items(214)}");
                 break;
             case "temp":
-                A("Ваша папка временных файлов", Gb(4.62), "Файлов: 18 402");
+                A(S.ItemTempFolder, Gb(4.62), Files(18_402));
                 break;
             case "browser":
-                A("Google Chrome", Gb(2.08), "Файлов: 9 311");
-                A("Microsoft Edge", Mb(712), "Файлов: 3 904");
-                A("Firefox", Mb(388), "Файлов: 2 117");
+                A("Google Chrome", Gb(2.08), Files(9_311));
+                A("Microsoft Edge", Mb(712), Files(3_904));
+                A("Firefox", Mb(388), Files(2_117));
                 break;
             case "apps":
-                A("Кэш npm", Gb(2.26), "Файлов: 41 870");
-                A("Discord", Gb(1.38), "Файлов: 6 220");
-                A("VS Code", Mb(864), "Файлов: 2 951");
-                A("Браузер Steam", Mb(412), "Файлов: 1 480");
-                A("Slack", Mb(296), "Файлов: 1 022");
+                A(S.ItemNpm, Gb(2.26), Files(41_870));
+                A("Discord", Gb(1.38), Files(6_220));
+                A("VS Code", Mb(864), Files(2_951));
+                A(S.ItemSteamBrowser, Mb(412), Files(1_480));
+                A("Slack", Mb(296), Files(1_022));
                 break;
             case "shaders":
-                A("Игры Steam", Gb(3.62), "Файлов: 12 094");
-                A("NVIDIA", Gb(1.91), "Файлов: 4 388");
-                A("DirectX", Mb(742), "Файлов: 1 203");
+                A(S.ItemSteamGames, Gb(3.62), Files(12_094));
+                A("NVIDIA", Gb(1.91), Files(4_388));
+                A("DirectX", Mb(742), Files(1_203));
                 break;
             case "crash":
-                A("Дампы сбоев приложений", Gb(1.12), "Файлов: 37");
-                A("Отчёты об ошибках Windows", Mb(286), "Файлов: 412");
+                A(S.ItemAppCrashDumps, Gb(1.12), Files(37));
+                A(S.ItemWindowsErrorReports, Mb(286), Files(412));
                 break;
             case "windows":
-                A("Скачанные обновления", Gb(6.31), "Файлов: 1 904");
-                A("Оптимизация доставки", Gb(1.82), "Файлов: 96");
-                A("Временные файлы Windows", Mb(524), "Файлов: 3 311");
+                A(S.ItemDownloadedUpdates, Gb(6.31), Files(1_904));
+                A(S.ItemDeliveryOptimization, Gb(1.82), Files(96));
+                A(S.ItemWindowsTemp, Mb(524), Files(3_311));
                 break;
             case "installers":
-                A("Blender-4.3-windows-x64.msi", Mb(341), "Загружен: 4 месяца назад", true);
-                A("OBS-Studio-31.0-Windows-Installer.exe", Mb(152), "Загружен: 3 месяца назад", true);
-                A("NVIDIA_App_v11.0.exe", Mb(148), "Загружен: 5 недель назад", true);
-                A("UnityHubSetup.exe", Mb(127), "Загружен: 7 месяцев назад", true);
-                A("DiscordSetup.exe", Mb(112), "Загружен: год назад", true);
-                A("VSCodeUserSetup-x64.exe", Mb(98), "Загружен: 2 месяца назад", true);
-                A("python-3.13.1-amd64.exe", Mb(27), "Загружен: 6 месяцев назад", true);
-                A("node-v22.11.0-x64.msi", Mb(29), "Загружен: 4 месяца назад", true);
-                A("SteamSetup.exe", Mb(2.3), "Загружен: год назад", true);
+                A("Blender-4.3-windows-x64.msi", Mb(341), Downloaded(123), true);
+                A("OBS-Studio-31.0-Windows-Installer.exe", Mb(152), Downloaded(93), true);
+                A("NVIDIA_App_v11.0.exe", Mb(148), Downloaded(37), true);
+                A("UnityHubSetup.exe", Mb(127), Downloaded(213), true);
+                A("DiscordSetup.exe", Mb(112), Downloaded(370), true);
+                A("VSCodeUserSetup-x64.exe", Mb(98), Downloaded(63), true);
+                A("python-3.13.1-amd64.exe", Mb(27), Downloaded(183), true);
+                A("node-v22.11.0-x64.msi", Mb(29), Downloaded(123), true);
+                A("SteamSetup.exe", Mb(2.3), Downloaded(370), true);
                 break;
             case "downloads":
-                A("Windows11_InsiderPreview.iso", Gb(6.12), "Последнее использование: 8 месяцев назад", true);
-                A("Recording 2026-03-14.mkv", Gb(3.24), "Последнее использование: 7 месяцев назад", true);
-                A("final-edit-v3-export.mp4", Gb(2.41), "Последнее использование: 2 месяца назад", true);
-                A("dataset-full.zip", Gb(1.83), "Последнее использование: 5 месяцев назад", true);
+                A("Windows11_InsiderPreview.iso", Gb(6.12), Used(243), true);
+                A("Recording 2026-03-14.mkv", Gb(3.24), Used(213), true);
+                A("final-edit-v3-export.mp4", Gb(2.41), Used(63), true);
+                A("dataset-full.zip", Gb(1.83), Used(153), true);
                 break;
             case "games":
-                c.Items.Add(new CleanupItem { Name = "Iron Frontier", Paths = [@"D:\Steam\steamapps\common\Iron Frontier"], Size = Gb(118.6), AppId = "0", Detail = "Последний запуск: год назад" });
-                c.Items.Add(new CleanupItem { Name = "Neon Drift", Paths = [@"D:\Steam\steamapps\common\Neon Drift"], Size = Gb(71.2), AppId = "0", Detail = "Последний запуск: 7 месяцев назад" });
-                c.Items.Add(new CleanupItem { Name = "Starfall Odyssey", Paths = [@"D:\Steam\steamapps\common\Starfall Odyssey"], Size = Gb(43.9), AppId = "0", Detail = "Последний запуск: 4 месяца назад" });
-                c.Items.Add(new CleanupItem { Name = "Pixel Kingdoms", Paths = [@"D:\Steam\steamapps\common\Pixel Kingdoms"], Size = Gb(3.4), AppId = "0", Detail = "Ни разу не запускалась" });
+                c.Items.Add(new CleanupItem { Name = "Iron Frontier", Paths = [@"D:\Steam\steamapps\common\Iron Frontier"], Size = Gb(118.6), AppId = "0", Detail = Played(370) });
+                c.Items.Add(new CleanupItem { Name = "Neon Drift", Paths = [@"D:\Steam\steamapps\common\Neon Drift"], Size = Gb(71.2), AppId = "0", Detail = Played(213) });
+                c.Items.Add(new CleanupItem { Name = "Starfall Odyssey", Paths = [@"D:\Steam\steamapps\common\Starfall Odyssey"], Size = Gb(43.9), AppId = "0", Detail = Played(123) });
+                c.Items.Add(new CleanupItem { Name = "Pixel Kingdoms", Paths = [@"D:\Steam\steamapps\common\Pixel Kingdoms"], Size = Gb(3.4), AppId = "0", Detail = S.NeverPlayed });
                 break;
             case "winold":
                 A("Windows.old", Gb(21.4), "");
+                break;
+            case "leftovers":
+                c.Items.Add(new CleanupItem { Name = "OldPhotoEditor", Paths = [@"C:\Users\you\AppData\Roaming\OldPhotoEditor"], Size = Gb(1.4), WholeFolder = true, Detail = Leftover("Roaming", 243) });
+                c.Items.Add(new CleanupItem { Name = "TrialVideoTool", Paths = [@"C:\Users\you\AppData\Local\TrialVideoTool"], Size = Mb(612), WholeFolder = true, Detail = Leftover("Local", 370) });
+                c.Items.Add(new CleanupItem { Name = "GameLauncherX", Paths = [@"C:\Users\you\AppData\Local\GameLauncherX"], Size = Mb(208), WholeFolder = true, Detail = Leftover("Local", 153) });
+                break;
+            case "hibernation":
+                A("hiberfil.sys", Gb(12.7), "");
                 break;
         }
         return c;
@@ -121,7 +138,7 @@ public static class DemoData
 
     const double RootFilesGb = 12.0; // pagefile.sys, hiberfil.sys…
 
-    public static SpaceNode SpaceTree() => Build(Tree, null, @"C:\");
+    public static SpaceNode SpaceTree(string root = @"C:\") => Build(Tree, null, root);
 
     static SpaceNode Build(N n, SpaceNode? parent, string path)
     {

@@ -4,6 +4,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
 using Roomy.Core;
+using Roomy.Localization;
 
 namespace Roomy.ViewModels;
 
@@ -11,8 +12,8 @@ public sealed class SpaceMapVM : ObservableObject
 {
     readonly MainVM _main;
     SpaceNode? _root, _current;
-    DriveVM? _drive;
-    string? _folder;
+    DriveVM? _drive, _mapped; // _mapped: the drive the map on screen belongs to
+    string? _folder, _mappedFolder;
     long _demoFolderBytes;
     long _unseen;
 
@@ -28,6 +29,45 @@ public sealed class SpaceMapVM : ObservableObject
             _ = ScanAsync();
         });
         UpCommand = new RelayCommand(() => { if (_current?.Parent is { } p) Navigate(p); });
+        OpenCurrentCommand = new RelayCommand(() => { if (CurrentPath is { } p) Shell.Open(p); });
+        CopyCurrentCommand = new RelayCommand(() => { if (CurrentPath is { } p) CopyPath(p); });
+        ExportCommand = new RelayCommand(Export);
+    }
+
+    string? CurrentPath => _current?.FullPath;
+
+    void CopyPath(string path)
+    {
+        try { Clipboard.SetText(path); _main.ShowToast(S.PathCopied); }
+        catch { }
+    }
+
+    void Export()
+    {
+        if (_root is null || _mapped is null || IsScanning) return;
+        var root = _root;
+        var mapped = _mapped;
+        var folder = _mappedFolder;
+        var dialog = new Microsoft.Win32.SaveFileDialog
+        {
+            FileName = $"roomy-space-report-{mapped.Letter.TrimEnd(':')}-{DateTime.Now:yyyy-MM-dd}.txt",
+            DefaultExt = ".txt",
+            Filter = "Text file (*.txt)|*.txt",
+        };
+        if (dialog.ShowDialog() != true) return;
+        try
+        {
+            var text = SpaceReport.Build(root, root.FullPath, BigFiles.Select(b => b.Model),
+                folder is null ? mapped.Total : null, folder is null ? mapped.Free : null,
+                DateTime.Now, S.ReportTitle, S.ReportFolders, S.ReportFiles);
+            File.WriteAllText(dialog.FileName, text);
+            _main.ShowToast(S.ReportSaved);
+            Shell.Reveal(dialog.FileName);
+        }
+        catch (Exception ex)
+        {
+            _main.ShowToast(S.CantSaveReport + ex.Message);
+        }
     }
 
     public ObservableCollection<DriveVM> Drives => _main.Drives;
@@ -55,7 +95,7 @@ public sealed class SpaceMapVM : ObservableObject
     }
 
     public bool ShowEmpty => !IsScanning && !HasData;
-    public string ScanButtonText => HasData ? "Повторить" : "Проверить";
+    public string ScanButtonText => HasData ? S.Rescan : S.Scan;
 
     string _progress = "";
     public string ProgressText { get => _progress; private set => Set(ref _progress, value); }
@@ -68,6 +108,9 @@ public sealed class SpaceMapVM : ObservableObject
     public ICommand ScanCommand { get; }
     public ICommand SelectDriveCommand { get; }
     public ICommand UpCommand { get; }
+    public ICommand OpenCurrentCommand { get; }
+    public ICommand CopyCurrentCommand { get; }
+    public ICommand ExportCommand { get; }
 
     void Select(DriveVM d)
     {
@@ -96,10 +139,11 @@ public sealed class SpaceMapVM : ObservableObject
         if (IsScanning) return;
         var drive = _drive ?? _main.SystemDrive;
         if (drive is null) return;
+        var folder = _folder;
         Select(drive);
         IsScanning = true;
         HasData = false;
-        ProgressText = "Подготовка…";
+        ProgressText = S.Starting;
         try
         {
             IReadOnlyList<BigFile> big;
@@ -108,38 +152,42 @@ public sealed class SpaceMapVM : ObservableObject
             {
                 for (int i = 1; i <= 12; i++)
                 {
-                    ProgressText = $"Файлов: {i * 41_337:N0} · {Format.Bytes((long)(i * 18.9 * (1L << 30)))}";
+                    ProgressText = $"{i * 41_337:N0} {Loc.Files(i * 41_337)} · {Format.Bytes((long)(i * 18.9 * (1L << 30)))}";
                     await Task.Delay(110);
                 }
-                root = _folder is null ? DemoData.SpaceTree() : new SpaceNode
+                root = folder is null ? DemoData.SpaceTree(drive.Root) : new SpaceNode
                 {
-                    Name = Path.GetFileName(_folder),
-                    FullPath = _folder,
+                    Name = Path.GetFileName(folder),
+                    FullPath = folder,
                     Size = _demoFolderBytes,
                     FileBytes = _demoFolderBytes,
                     FileCount = _demoFolderBytes > 0 ? 1 : 0,
                 };
-                big = _folder is null ? DemoData.BigFiles() : [];
+                big = folder is null
+                    ? DemoData.BigFiles().Select(file => file with { FullPath = Path.Combine(drive.Root, file.FullPath[3..]) }).ToArray()
+                    : [];
             }
             else
             {
                 var scanner = new SpaceScanner();
                 var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(150) };
-                timer.Tick += (_, _) => ProgressText = $"Файлов: {scanner.Files:N0} · {Format.Bytes(scanner.Bytes)}";
+                timer.Tick += (_, _) => ProgressText = $"{scanner.Files:N0} {Loc.Files(scanner.Files)} · {Format.Bytes(scanner.Bytes)}";
                 timer.Start();
                 try { root = await Task.Run(() =>
                 {
-                    if (_folder is not null && !ProgramInventory.CanTraverseFolder(_folder))
-                        throw new IOException("Папка недоступна или является ссылкой.");
-                    return scanner.Scan(_folder ?? drive.Root);
+                    if (folder is not null && !ProgramInventory.CanTraverseFolder(folder))
+                        throw new IOException(S.ProgramFolderUnavailable);
+                    return scanner.Scan(folder ?? drive.Root);
                 }); }
                 finally { timer.Stop(); }
                 big = scanner.BigFiles;
             }
 
-            root.Name = _folder is null ? drive.Title : Path.GetFileName(_folder);
+            root.Name = folder is null ? drive.Title : Path.GetFileName(folder);
             _root = root;
-            _unseen = _folder is null ? Math.Max(0, drive.Used - root.Size) : 0;
+            _mapped = drive;
+            _mappedFolder = folder;
+            _unseen = folder is null ? Math.Max(0, drive.Used - root.Size) : 0;
             BigFiles.Clear();
             foreach (var b in big) BigFiles.Add(new BigFileVM(b));
             Navigate(root);
@@ -147,7 +195,15 @@ public sealed class SpaceMapVM : ObservableObject
         }
         catch (Exception ex)
         {
-            _main.ShowToast("Не удалось построить карту диска: " + ex.Message);
+            // A failed rescan keeps the previous map on screen: HasData is already false, so the
+            // empty-state panel would otherwise sit on top of the stale rows and crumbs.
+            if (_root is not null)
+            {
+                HasData = true;
+                _folder = _mappedFolder;
+                if (_mapped is not null) Select(_mapped); // the map on screen is still the previous drive's
+            }
+            _main.ShowToast(S.CantMapDrive + ex.Message);
         }
         finally
         {
@@ -165,15 +221,15 @@ public sealed class SpaceMapVM : ObservableObject
         foreach (var child in node.Children.Where(c => c.Size > 0).Take(80))
         {
             var target = child;
-            rows.Add(SpaceRowVM.Folder(target, denominator, () => Navigate(target)));
+            rows.Add(SpaceRowVM.Folder(target, denominator, () => Navigate(target), CopyPath));
         }
         if (node.FileBytes > 0)
         {
-            var label = atRoot && _folder is null ? "Системные файлы (подкачка, гибернация и др.)" : $"Файлы в этой папке ({node.FileCount:N0})";
-            rows.Add(SpaceRowVM.Files(label, node.FileBytes, denominator, node.FullPath));
+            var label = atRoot && _mappedFolder is null ? S.SystemFiles : Loc.Format("FilesInFolder", node.FileCount.ToString("N0"));
+            rows.Add(SpaceRowVM.Files(label, node.FileBytes, denominator, node.FullPath, CopyPath));
         }
         if (atRoot && _unseen > 1L << 30)
-            rows.Add(SpaceRowVM.Locked("Системные файлы с ограниченным доступом", _unseen, denominator));
+            rows.Add(SpaceRowVM.Locked(S.LockedSystemFiles, _unseen, denominator));
 
         rows.Sort((a, b) => b.Size.CompareTo(a.Size));
         long max = rows.Count > 0 ? rows[0].Size : 1;
@@ -208,6 +264,7 @@ public sealed class SpaceRowVM : ObservableObject
     public Brush BarBrush { get; init; } = Res.Brush("AccentGradient");
     public ICommand? OpenCommand { get; init; }
     public ICommand? RevealCommand { get; init; }
+    public ICommand? CopyPathCommand { get; init; }
     public bool CanReveal => RevealCommand != null;
     public bool CanOpen => OpenCommand != null;
     public string SizeText => Format.Bytes(Size);
@@ -218,19 +275,21 @@ public sealed class SpaceRowVM : ObservableObject
     public GridLength RestWidth => new(Math.Max(1 - _fraction, 0.0001), GridUnitType.Star);
     public void SetScale(long max) => _fraction = max > 0 ? (double)Size / max : 0;
 
-    public static SpaceRowVM Folder(SpaceNode n, long parentSize, Action open) => new()
+    public static SpaceRowVM Folder(SpaceNode n, long parentSize, Action open, Action<string> copy) => new()
     {
         Name = n.Name, Size = n.Size, ParentSize = parentSize,
         Glyph = G.Folder, GlyphBrush = Res.Brush("Accent2Brush"),
         OpenCommand = n.Children.Count > 0 ? new RelayCommand(open) : null,
         RevealCommand = new RelayCommand(() => Shell.Reveal(n.FullPath)),
+        CopyPathCommand = new RelayCommand(() => copy(n.FullPath)),
     };
 
-    public static SpaceRowVM Files(string label, long size, long parentSize, string folder) => new()
+    public static SpaceRowVM Files(string label, long size, long parentSize, string folder, Action<string> copy) => new()
     {
         Name = label, Size = size, ParentSize = parentSize,
         Glyph = G.Document, BarBrush = Res.Brush("MutedBrush"),
-        RevealCommand = new RelayCommand(() => Shell.Reveal(folder)),
+        RevealCommand = new RelayCommand(() => Shell.Open(folder)),
+        CopyPathCommand = new RelayCommand(() => copy(folder)),
     };
 
     public static SpaceRowVM Locked(string label, long size, long parentSize) => new()
@@ -245,10 +304,23 @@ public sealed record CrumbVM(string Name, bool IsFirst, ICommand Command)
     public bool ShowSeparator => !IsFirst;
 }
 
-public sealed class BigFileVM(BigFile file)
+public sealed class BigFileVM
 {
-    public string Name { get; } = Path.GetFileName(file.FullPath);
-    public string Folder { get; } = Path.GetDirectoryName(file.FullPath) ?? "";
-    public string SizeText { get; } = Format.Bytes(file.Size);
-    public ICommand RevealCommand { get; } = new RelayCommand(() => Shell.Reveal(file.FullPath));
+    public BigFileVM(BigFile file)
+    {
+        Model = file;
+        Name = Path.GetFileName(file.FullPath);
+        Folder = Path.GetDirectoryName(file.FullPath) ?? "";
+        SizeText = Format.Bytes(file.Size);
+        // A virtual disk's folder says nothing useful; what it belongs to does.
+        Hint = DiskLabel.Describe(file.FullPath) ?? Folder;
+        RevealCommand = new RelayCommand(() => Shell.Reveal(file.FullPath));
+    }
+
+    public BigFile Model { get; }
+    public string Name { get; }
+    public string Folder { get; }
+    public string Hint { get; }
+    public string SizeText { get; }
+    public ICommand RevealCommand { get; }
 }

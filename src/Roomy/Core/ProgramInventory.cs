@@ -34,7 +34,7 @@ public static class ProgramInventory
 
     public static List<InstalledProgram> Read()
     {
-        var games = Steam.Games(includeWithoutHistory: true)
+        var games = Steam.Games()
             .Where(g => uint.TryParse(g.AppId, System.Globalization.NumberStyles.None, null, out var id) && id != 0);
         var apps = games.Select(g => new InstalledProgram("steam:" + g.AppId, g.Name, "Steam", "",
             ProgramSource.Steam, g.AppId, g.Size > 0 ? g.Size : null,

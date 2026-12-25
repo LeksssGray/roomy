@@ -9,16 +9,19 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Roomy</RootNamespace>
     <AssemblyName>Roomy</AssemblyName>
-    <Version>0.4.0</Version>
+    <Version>0.5.0</Version>
     <Product>Roomy</Product>
     <Company>krezio</Company>
     <Authors>krezio</Authors>
     <Description>Find out what's filling up your PC and free up space safely.</Description>
     <Copyright>© 2026 krezio</Copyright>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <SatelliteResourceLanguages>en;ru;zh-Hans;vi;pt-BR</SatelliteResourceLanguages>
     <!-- WPF owns DPI awareness; Windows Forms is only used for the tray icon. -->
     <NoWarn>$(NoWarn);SYSLIB1054;CA1416;WFO0003</NoWarn>
+    <!-- .NET marks apps CET-compatible by default. On Windows 10 builds without the matching update
+         (special user-mode APCs), the runtime then refuses to start with error 0x80131506. See issue #9. -->
+    <CETCompat>false</CETCompat>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(RoomyPortable)' == 'true'">

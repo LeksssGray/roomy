@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Roomy.Localization;
 
 namespace Roomy.Core;
 
@@ -9,6 +10,10 @@ public sealed record Preferences
     public bool WeeklyChecks { get; init; }
     public int LowSpaceGB { get; init; } = 10;
     public int CheckEveryMinutes { get; init; } = 30;
+    /// <summary>Send cleaned files from Downloads to the Recycle Bin instead of deleting them.</summary>
+    public bool RecycleDownloads { get; init; }
+    /// <summary>Check GitHub for a newer version on launch. The Microsoft Store version never checks; the Store updates it.</summary>
+    public bool CheckForUpdates { get; init; } = true;
     public DateTimeOffset? SnoozedUntil { get; init; }
     public DateTimeOffset? LastNotification { get; init; }
     public DateTimeOffset? LastWeeklyCheck { get; init; }
@@ -43,7 +48,7 @@ public sealed class PreferencesStore(string path)
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException)
         {
-            LoadError = "Не удалось прочитать настройки. Фоновые проверки отключены. Сохраните настройки заново.";
+            LoadError = S.CantReadSettings;
             return new();
         }
     }
@@ -56,12 +61,31 @@ public sealed class PreferencesStore(string path)
         {
             File.WriteAllText(temp, JsonSerializer.Serialize(preferences.Normalize(), new JsonSerializerOptions { WriteIndented = true }));
             File.Move(temp, path, overwrite: true);
+            SweepAbandonedTempFiles(temp);
         }
         finally
         {
             if (File.Exists(temp)) File.Delete(temp);
         }
         LoadError = null;
+    }
+
+    /// <summary>
+    /// A save that was interrupted by a crash or power loss can leave a settings.json.*.tmp behind.
+    /// Sweep old ones after a successful save; the age check keeps a file another Roomy instance
+    /// is writing right now safe.
+    /// </summary>
+    void SweepAbandonedTempFiles(string current)
+    {
+        try
+        {
+            var dir = Path.GetDirectoryName(Path.GetFullPath(path))!;
+            var pattern = Path.GetFileName(path) + ".*.tmp";
+            foreach (var f in Directory.GetFiles(dir, pattern))
+                if (f != current && File.GetLastWriteTimeUtc(f) < DateTime.UtcNow - TimeSpan.FromHours(1))
+                    File.Delete(f);
+        }
+        catch { /* never let tidy-up break the save */ }
     }
 }
 

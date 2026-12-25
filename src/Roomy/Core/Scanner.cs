@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Roomy.Localization;
 
 namespace Roomy.Core;
 
@@ -41,17 +42,19 @@ public static class Scanner
 
     public static readonly IReadOnlyList<ScanStep> Steps =
     [
-        new("recycle", "Корзина", RecycleBin),
-        new("temp", "Временные файлы", Temp),
-        new("browser", "Кэш браузеров", Browsers),
-        new("apps", "Кэш приложений", Apps),
-        new("shaders", "Кэш шейдеров", Shaders),
-        new("crash", "Отчёты о сбоях", Crashes),
-        new("windows", "Обновления Windows", WindowsLeftovers),
-        new("installers", "Старые установщики", Installers),
-        new("downloads", "Большие загрузки", BigDownloads),
-        new("games", "Неиспользуемые игры", Games),
-        new("winold", "Предыдущая Windows", WindowsOld),
+        new("recycle", S.CatRecycle, RecycleBin),
+        new("temp", S.CatTemp, Temp),
+        new("browser", S.CatBrowser, Browsers),
+        new("apps", S.CatApps, Apps),
+        new("shaders", S.StepShaders, Shaders),
+        new("crash", S.CatCrash, Crashes),
+        new("windows", S.StepWindows, WindowsLeftovers),
+        new("installers", S.CatInstallers, Installers),
+        new("downloads", S.StepDownloads, BigDownloads),
+        new("games", S.StepGames, Games),
+        new("winold", S.StepWinOld, WindowsOld),
+        new("hibernation", S.StepHibernation, HibernationFile),
+        new("leftovers", S.StepLeftovers, Leftovers),
     ];
 
     // ---------- helpers ----------
@@ -72,7 +75,7 @@ public static class Scanner
         return new CleanupItem
         {
             Name = name, Paths = existing, Size = size, FileCount = files, MinAge = minAge,
-            Detail = $"Файлов: {files:N0}",
+            Detail = $"{files:N0} {Loc.Files(files)}",
         };
     }
 
@@ -101,7 +104,7 @@ public static class Scanner
             try
             {
                 var ps = Process.GetProcessesByName(proc);
-                if (ps.Length > 0) list.Add(name);
+                if (ps.Length > 0 && !list.Contains(name)) list.Add(name);
                 foreach (var p in ps) p.Dispose();
             }
             catch { }
@@ -112,8 +115,10 @@ public static class Scanner
     static string? RunningNote(List<string> names)
     {
         if (names.Count == 0) return null;
-        var who = names.Count == 1 ? names[0] : string.Join(", ", names.Take(names.Count - 1)) + " и " + names[^1];
-        return $"Открыты приложения: {who}. Часть файлов занята. Для полной очистки сначала закройте эти приложения.";
+        var who = names.Count == 1
+            ? names[0]
+            : string.Join(", ", names.Take(names.Count - 1)) + " " + S.AndWord + " " + names[^1];
+        return Loc.Format("RunningNote", who);
     }
 
     static DateTime Touched(FileInfo f) => f.CreationTime > f.LastWriteTime ? f.CreationTime : f.LastWriteTime;
@@ -127,8 +132,8 @@ public static class Scanner
         if (size > 0)
             cat.Items.Add(new CleanupItem
             {
-                Name = "Корзина", Paths = ["shell:RecycleBinFolder"], Size = size,
-                Detail = $"Объектов: {count:N0}",
+                Name = S.CatRecycle, Paths = ["shell:RecycleBinFolder"], Size = size,
+                Detail = $"{count:N0} {Loc.Items(count)}",
             });
         return cat;
     }
@@ -136,7 +141,7 @@ public static class Scanner
     static CleanupCategory Temp(ScanContext c)
     {
         var cat = Catalog.Create("temp");
-        Add(cat, Item("Ваша папка временных файлов", OneDay, c.Token, [Env.Temp]));
+        Add(cat, Item(S.ItemTempFolder, OneDay, c.Token, [Env.Temp]));
         return cat;
     }
 
@@ -171,13 +176,13 @@ public static class Scanner
     {
         var cat = Catalog.Create("browser");
         foreach (var (name, ud) in Chromium) Add(cat, Item(name, null, c.Token, ChromiumCaches(ud)));
-        Add(cat, Item("Firefox", null, c.Token,
+        Add(cat, Item(S.ItemFirefox, null, c.Token,
             Subdirs(Env.L("Mozilla", "Firefox", "Profiles")).Select(p => Path.Combine(p, "cache2"))));
-        Add(cat, Item("Opera", null, c.Token,
+        Add(cat, Item(S.ItemOpera, null, c.Token,
             [Env.L("Opera Software", "Opera Stable", "Cache"), Env.L("Opera Software", "Opera GX Stable", "Cache")]));
         if (cat.Items.Count > 0)
-            cat.Note = RunningNote(Running(("chrome", "Chrome"), ("msedge", "Edge"), ("firefox", "Firefox"),
-                ("brave", "Brave"), ("opera", "Opera"), ("vivaldi", "Vivaldi")));
+            cat.Note = RunningNote(Running(("chrome", "Chrome"), ("msedge", "Edge"), ("firefox", S.ItemFirefox),
+                ("brave", "Brave"), ("opera", S.ItemOpera), ("vivaldi", "Vivaldi")));
         return Sorted(cat);
     }
 
@@ -187,32 +192,54 @@ public static class Scanner
         string[] bits = ["Cache", "Code Cache", "GPUCache"];
         IEnumerable<string> Bits(string root) => bits.Select(b => Path.Combine(root, b));
 
-        Add(cat, Item("Discord", null, c.Token,
+        Add(cat, Item(S.ItemDiscord, null, c.Token,
             new[] { "discord", "discordptb", "discordcanary" }.SelectMany(d => Bits(Env.R(d)))));
-        Add(cat, Item("Slack", null, c.Token, Bits(Env.R("Slack"))));
-        Add(cat, Item("Microsoft Teams (classic)", null, c.Token, Bits(Env.R("Microsoft", "Teams"))));
-        Add(cat, Item("VS Code", null, c.Token,
+        Add(cat, Item(S.ItemSlack, null, c.Token, Bits(Env.R("Slack"))));
+        Add(cat, Item(S.ItemTeamsClassic, null, c.Token, Bits(Env.R("Microsoft", "Teams"))));
+        // New Teams keeps its web cache in WebView2 profiles; settings and sign-in live elsewhere.
+        Add(cat, Item("Microsoft Teams", null, c.Token,
+            Subdirs(Env.L("Packages", "MSTeams_8wekyb3d8bbwe", "LocalCache", "Microsoft", "MSTeams", "EBWebView"))
+                .Where(p => Path.GetFileName(p) is var n && (n == "Default" || n.StartsWith("WV2Profile", StringComparison.Ordinal)))
+                .SelectMany(Bits)));
+        // Spotify's streaming cache (Data) and its built-in browser cache. Offline downloads (Storage) are left alone.
+        Add(cat, Item("Spotify", null, c.Token,
+            Bits(Env.L("Spotify", "Browser"))
+                .Append(Env.L("Spotify", "Data"))
+                .Append(Env.L("Packages", "SpotifyAB.SpotifyMusic_zpdnekdrzrea0", "LocalCache", "Spotify", "Data"))));
+        Add(cat, Item("Epic Games Launcher", null, c.Token,
+            Subdirs(Env.L("EpicGamesLauncher", "Saved"))
+                .Where(p => Path.GetFileName(p).StartsWith("webcache", StringComparison.OrdinalIgnoreCase))));
+        Add(cat, Item(S.ItemVsCode, null, c.Token,
             Bits(Env.R("Code")).Append(Env.R("Code", "CachedData")).Append(Env.R("Code", "CachedExtensionVSIXs"))));
-        Add(cat, Item("Браузер Steam", null, c.Token, [Env.L("Steam", "htmlcache")]));
-        Add(cat, Item("Кэш npm", null, c.Token, [Env.L("npm-cache", "_cacache")]));
-        Add(cat, Item("Кэш pip", null, c.Token, [Env.L("pip", "Cache")]));
-        Add(cat, Item("Кэш Yarn", null, c.Token, [Env.L("Yarn", "Cache")]));
-        Add(cat, Item("Веб-кэш NuGet", null, c.Token, [Env.L("NuGet", "v3-cache")]));
+        Add(cat, Item(S.ItemSteamBrowser, null, c.Token, [Env.L("Steam", "htmlcache")]));
+        // Game launchers embed a Chromium browser; only its cache folders are cleaned, never logins or game data.
+        Add(cat, Item("Battle.net", null, c.Token, CacheFinder.ChromiumCachesUnder(Env.L("Battle.net"))));
+        Add(cat, Item("EA app", null, c.Token, CacheFinder.ChromiumCachesUnder(Env.L("Electronic Arts", "EA Desktop"))));
+        Add(cat, Item("Ubisoft Connect", null, c.Token, CacheFinder.ChromiumCachesUnder(Env.L("Ubisoft Game Launcher"))));
+        Add(cat, Item("Riot Client", null, c.Token, CacheFinder.ChromiumCachesUnder(Env.L("Riot Games", "Riot Client"))));
+        Add(cat, Item("GOG Galaxy", null, c.Token, CacheFinder.ChromiumCachesUnder(Env.L("GOG.com", "Galaxy"))));
+        Add(cat, Item(S.ItemNpm, null, c.Token, [Env.L("npm-cache", "_cacache")]));
+        Add(cat, Item(S.ItemPip, null, c.Token, [Env.L("pip", "Cache")]));
+        Add(cat, Item(S.ItemYarn, null, c.Token, [Env.L("Yarn", "Cache")]));
+        Add(cat, Item(S.ItemNuget, null, c.Token, [Env.L("NuGet", "v3-cache")]));
         if (cat.Items.Count > 0)
-            cat.Note = RunningNote(Running(("Discord", "Discord"), ("slack", "Slack"), ("Code", "VS Code"), ("Teams", "Teams")));
+            cat.Note = RunningNote(Running(("Discord", S.ItemDiscord), ("slack", S.ItemSlack), ("Code", S.ItemVsCode), ("Teams", "Teams"),
+                ("ms-teams", "Teams"), ("Spotify", "Spotify"), ("EpicGamesLauncher", "Epic Games Launcher"),
+                ("Battle.net", "Battle.net"), ("EADesktop", "EA app"), ("upc", "Ubisoft Connect"),
+                ("RiotClientServices", "Riot Client"), ("GalaxyClient", "GOG Galaxy")));
         return Sorted(cat);
     }
 
     static CleanupCategory Shaders(ScanContext c)
     {
         var cat = Catalog.Create("shaders");
-        Add(cat, Item("DirectX", null, c.Token, [Env.L("D3DSCache")]));
-        Add(cat, Item("NVIDIA", null, c.Token,
+        Add(cat, Item(S.ItemDirectX, null, c.Token, [Env.L("D3DSCache")]));
+        Add(cat, Item(S.ItemNvidia, null, c.Token,
             [Env.L("NVIDIA", "DXCache"), Env.L("NVIDIA", "GLCache"), Env.L("NVIDIA Corporation", "NV_Cache"), Env.PD("NVIDIA Corporation", "NV_Cache")]));
         Add(cat, Item("AMD", null, c.Token,
             [Env.L("AMD", "DxCache"), Env.L("AMD", "DxcCache"), Env.L("AMD", "GLCache"), Env.L("AMD", "VkCache")]));
         Add(cat, Item("Intel", null, c.Token, [Env.L("Intel", "ShaderCache")]));
-        Add(cat, Item("Игры Steam", null, c.Token,
+        Add(cat, Item(S.ItemSteamGames, null, c.Token,
             Steam.Libraries().Select(l => Path.Combine(l, "steamapps", "shadercache"))));
         return Sorted(cat);
     }
@@ -220,8 +247,8 @@ public static class Scanner
     static CleanupCategory Crashes(ScanContext c)
     {
         var cat = Catalog.Create("crash");
-        Add(cat, Item("Дампы сбоев приложений", null, c.Token, [Env.L("CrashDumps")]));
-        Add(cat, Item("Отчёты об ошибках Windows", null, c.Token, [Env.L("Microsoft", "Windows", "WER")]));
+        Add(cat, Item(S.ItemAppCrashDumps, null, c.Token, [Env.L("CrashDumps")]));
+        Add(cat, Item(S.ItemWindowsErrorReports, null, c.Token, [Env.L("Microsoft", "Windows", "WER")]));
         return Sorted(cat);
     }
 
@@ -231,14 +258,14 @@ public static class Scanner
         if (!c.IsAdmin)
         {
             cat.Blocked = true;
-            cat.Note = "Windows ограничивает доступ к этим файлам. Для проверки запустите Roomy от администратора.";
+            cat.Note = S.WindowsLocksNote;
             return cat;
         }
-        Add(cat, Item("Скачанные обновления", null, c.Token, [Env.W("SoftwareDistribution", "Download")]));
-        Add(cat, Item("Оптимизация доставки", null, c.Token,
+        Add(cat, Item(S.ItemDownloadedUpdates, null, c.Token, [Env.W("SoftwareDistribution", "Download")]));
+        Add(cat, Item(S.ItemDeliveryOptimization, null, c.Token,
             [Env.W("ServiceProfiles", "NetworkService", "AppData", "Local", "Microsoft", "Windows", "DeliveryOptimization", "Cache")]));
-        Add(cat, Item("Временные файлы Windows", OneDay, c.Token, [Env.W("Temp")]));
-        Add(cat, Item("Дампы системных сбоев", null, c.Token,
+        Add(cat, Item(S.ItemWindowsTemp, OneDay, c.Token, [Env.W("Temp")]));
+        Add(cat, Item(S.ItemSystemCrashDumps, null, c.Token,
             [Env.W("Minidump"), Env.W("MEMORY.DMP"), Env.PD("Microsoft", "Windows", "WER", "ReportArchive"), Env.PD("Microsoft", "Windows", "WER", "ReportQueue")]));
         return Sorted(cat);
     }
@@ -260,7 +287,7 @@ public static class Scanner
                 cat.Items.Add(new CleanupItem
                 {
                     Name = f.Name, Paths = [f.FullName], Size = f.Length, FileCount = 1, IsFile = true,
-                    Detail = $"Загружен: {Format.Ago(t)}",
+                    Detail = Loc.Format("DownloadedAgo", Format.Ago(t)),
                 });
             }
             catch { }
@@ -284,7 +311,7 @@ public static class Scanner
                 cat.Items.Add(new CleanupItem
                 {
                     Name = f.Name, Paths = [f.FullName], Size = f.Length, FileCount = 1, IsFile = true,
-                    Detail = $"Последнее использование: {Format.Ago(t)}",
+                    Detail = Loc.Format("UntouchedFor", Format.Ago(t)),
                 });
             }
             catch { }
@@ -303,10 +330,33 @@ public static class Scanner
             cat.Items.Add(new CleanupItem
             {
                 Name = g.Name, Paths = [g.InstallPath], Size = g.Size, AppId = g.AppId,
-                Detail = g.LastPlayed is { } p ? $"Последний запуск: {Format.Ago(p)}" : "Ни разу не запускалась",
+                Detail = g.LastPlayed is { } p ? Loc.Format("LastPlayed", Format.Ago(p)) : S.NeverPlayed,
             });
         }
         return Sorted(cat);
+    }
+
+    static CleanupCategory? Leftovers(ScanContext c)
+    {
+        var found = LeftoverFinder.Find(LeftoverFinder.DefaultRoots(), LeftoverFinder.InstalledNames(), DateTime.UtcNow, c.Token);
+        if (found.Count == 0) return null;
+        var cat = Catalog.Create("leftovers");
+        foreach (var l in found)
+            cat.Items.Add(new CleanupItem
+            {
+                Name = Path.GetFileName(l.Path), Paths = [l.Path], Size = l.Size, WholeFolder = true, MinAge = LeftoverFinder.MinIdle,
+                Detail = Loc.Format("LeftoverDetail", Path.GetFileName(Path.GetDirectoryName(l.Path)!), Format.Ago(l.LastChange)),
+            });
+        return cat;
+    }
+
+    static CleanupCategory? HibernationFile(ScanContext c)
+    {
+        var size = Hibernation.FileSize();
+        if (size <= 0) return null;
+        var cat = Catalog.Create("hibernation");
+        cat.Items.Add(new CleanupItem { Name = "hiberfil.sys", Paths = [Hibernation.FilePath], Size = size });
+        return cat;
     }
 
     static CleanupCategory? WindowsOld(ScanContext c)

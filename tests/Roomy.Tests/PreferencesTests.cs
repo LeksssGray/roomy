@@ -12,7 +12,23 @@ public sealed class PreferencesTests : IDisposable
     {
         var p = new PreferencesStore(SettingsPath).Load();
         Assert.False(p.RunInBackground);
+        Assert.False(p.RecycleDownloads);
         Assert.False(File.Exists(SettingsPath));
+    }
+
+    [Fact]
+    public void RecycleChoiceSurvivesRestart()
+    {
+        new PreferencesStore(SettingsPath).Save(new() { RecycleDownloads = true });
+        Assert.True(new PreferencesStore(SettingsPath).Load().RecycleDownloads);
+    }
+
+    [Fact]
+    public void OlderSettingsFilesKeepDeletingPermanently()
+    {
+        Directory.CreateDirectory(_folder);
+        File.WriteAllText(SettingsPath, "{\"RunInBackground\":true}");
+        Assert.False(new PreferencesStore(SettingsPath).Load().RecycleDownloads);
     }
 
     [Fact]
@@ -50,6 +66,21 @@ public sealed class PreferencesTests : IDisposable
         store.Save(new() { RunInBackground = false });
         Assert.False(store.Load().RunInBackground);
         Assert.Single(Directory.GetFiles(_folder));
+    }
+
+    [Fact]
+    public void SavingSweepsTempFilesLeftByAnInterruptedSave()
+    {
+        Directory.CreateDirectory(_folder);
+        var stale = SettingsPath + ".0123456789abcdef0123456789abcdef.tmp";
+        File.WriteAllText(stale, "{}");
+        File.SetLastWriteTimeUtc(stale, DateTime.UtcNow - TimeSpan.FromHours(2));
+
+        new PreferencesStore(SettingsPath).Save(new() { RunInBackground = true });
+
+        Assert.False(File.Exists(stale));
+        Assert.Single(Directory.GetFiles(_folder));
+        Assert.True(new PreferencesStore(SettingsPath).Load().RunInBackground);
     }
 
     [Fact]

@@ -42,10 +42,17 @@ public static class Steam
                    .ToList();
     }
 
-    public static List<SteamGame> Games(bool includeWithoutHistory = false)
+    public static List<SteamGame> Games() => Games(Libraries());
+
+    /// <summary>
+    /// The games really installed in these libraries. A manifest can outlive its game: an old library on
+    /// another drive may still list one whose files are gone, with an old "last played" date. Uninstalling
+    /// goes by app id, so trusting it would offer to remove the copy that is still being played.
+    /// </summary>
+    internal static List<SteamGame> Games(IEnumerable<string> libraries)
     {
         var list = new List<SteamGame>();
-        foreach (var lib in Libraries())
+        foreach (var lib in libraries)
         {
             var apps = Path.Combine(lib, "steamapps");
             List<string> manifests;
@@ -66,20 +73,27 @@ public static class Steam
                     var id = V("appid");
                     var name = V("name");
                     var dir = V("installdir");
-                    var lastPlayed = V("LastPlayed");
                     if (id is null || name is null || string.IsNullOrWhiteSpace(dir) || id == RedistributablesAppId ||
-                        dir is "." or ".." || dir.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 ||
-                        (!includeWithoutHistory && lastPlayed is null)) continue;
+                        dir is "." or ".." || dir.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) continue;
+                    var install = Path.Combine(apps, "common", dir);
+                    if (!Directory.Exists(install)) continue;
 
                     long.TryParse(V("SizeOnDisk"), out var size);
+                    // Steam only writes LastPlayed after the first launch, so a game that was
+                    // installed but never opened has no key at all, not a zero. Either way, and
+                    // whether the value fails to parse, there is nothing to show but "never played".
+                    var lastPlayed = V("LastPlayed");
                     DateTime? lp = long.TryParse(lastPlayed, out var t) && t > 0
                         ? DateTimeOffset.FromUnixTimeSeconds(t).LocalDateTime
                         : null;
-                    list.Add(new SteamGame(id, name, size, lp, Path.Combine(apps, "common", dir)));
+                    list.Add(new SteamGame(id, name, size, lp, install));
                 }
                 catch { }
             }
         }
-        return list;
+        // The same game in two libraries: go by the copy that was played last.
+        return list.GroupBy(g => g.AppId)
+                   .Select(g => g.OrderByDescending(x => x.LastPlayed ?? DateTime.MinValue).First())
+                   .ToList();
     }
 }

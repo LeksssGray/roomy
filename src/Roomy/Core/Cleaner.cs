@@ -1,24 +1,42 @@
+using Roomy.Localization;
 namespace Roomy.Core;
 
 public sealed record CleanJob(CleanupCategory Category, IReadOnlyList<CleanupItem> Items);
 
-public sealed record CleanResult(long Freed, long Skipped, int Files);
+/// <param name="Recycled">Bytes moved to the Recycle Bin. They are not counted in <paramref name="Freed"/>.</param>
+public sealed record CleanResult(long Freed, long Skipped, int Files, long Recycled = 0);
 
 public static class Cleaner
 {
-    public static CleanResult Run(IReadOnlyList<CleanJob> jobs, IProgress<(double Fraction, string Step)>? progress, CancellationToken ct = default)
+    /// <summary>
+    /// True when every "your call" job on offer is a Downloads pick (installers, big downloads).
+    /// The confirm dialog names "your Downloads" by default; once Leftovers (AppData, not
+    /// Downloads) joins the mix, that wording would be wrong, so callers need a plainer message instead.
+    /// </summary>
+    public static bool ReviewIsDownloadsOnly(IEnumerable<CleanJob> reviewJobs) =>
+        reviewJobs.All(j => j.Category.Id is "installers" or "downloads");
+
+    /// <param name="recycleReview">Send "your call" files (Downloads) to the Recycle Bin instead of deleting them.</param>
+    public static CleanResult Run(IReadOnlyList<CleanJob> jobs, IProgress<(double Fraction, string Step)>? progress,
+        bool recycleReview = false, CancellationToken ct = default)
     {
         long total = Math.Max(1, jobs.Sum(j => j.Items.Sum(i => i.Size)));
-        long done = 0, freed = 0, skipped = 0;
+        long done = 0, freed = 0, skipped = 0, recycled = 0;
         int files = 0;
+
+        // Empty the bin before recycling anything, so this cleanup never wipes the files it just recycled.
+        if (recycleReview) jobs = jobs.OrderBy(j => j.Category.Action == CleanAction.EmptyRecycleBin ? 0 : 1).ToList();
 
         foreach (var job in jobs)
         {
-            var step = $"Очистка: {job.Category.Title.ToLowerInvariant()}…";
+            var step = Loc.Format("CleaningCategory", job.Category.Title.ToLowerInvariant());
             progress?.Report(((double)done / total, step));
 
             if (job.Category.Action == CleanAction.EmptyRecycleBin)
             {
+                // Every other step honors the token before starting; emptying the bin itself
+                // (which can take a while) is one uninterruptible Windows call.
+                ct.ThrowIfCancellationRequested();
                 long size = job.Items.Sum(i => i.Size);
                 var (before, _) = Native.QueryRecycleBin();
                 Native.SHEmptyRecycleBin(IntPtr.Zero, null,
@@ -32,6 +50,7 @@ public static class Cleaner
             }
 
             if (job.Category.Action != CleanAction.Delete) continue;
+            bool recycle = recycleReview && job.Category.Safety == Safety.Review;
 
             foreach (var item in job.Items)
             {
@@ -41,21 +60,33 @@ public static class Cleaner
                 {
                     try
                     {
-                        var r = FileOps.Delete(p, item.MinAge, ct);
-                        got += r.Freed;
-                        files += r.Files;
+                        if (recycle && (item.IsFile || item.WholeFolder))
+                        {
+                            var r = FileOps.Recycle(p, item.MinAge, ct);
+                            recycled += r.Freed;
+                            files += r.Files;
+                            got += r.Freed;
+                        }
+                        else
+                        {
+                            if (item.WholeFolder && !FileOps.CanCleanWholeFolder(p, item.MinAge, ct)) continue;
+                            var r = FileOps.Delete(p, item.MinAge, ct);
+                            freed += r.Freed;
+                            got += r.Freed;
+                            files += r.Files;
+                            if (item.WholeFolder) FileOps.RemoveIfEmpty(p);
+                        }
                     }
                     catch (OperationCanceledException) { throw; }
                     catch { /* protected or vanished: skip */ }
                 }
-                freed += got;
                 skipped += Math.Max(0, item.Size - got);
                 done += item.Size;
                 progress?.Report(((double)done / total, step));
             }
         }
 
-        progress?.Report((1, "Готово"));
-        return new CleanResult(freed, skipped, files);
+        progress?.Report((1, S.AllDone));
+        return new CleanResult(freed, skipped, files, recycled);
     }
 }

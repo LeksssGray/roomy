@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Windows;
 using System.Windows.Media;
 using Roomy.Core;
+using Roomy.Localization;
 
 namespace Roomy.ViewModels;
 
@@ -26,7 +27,41 @@ public sealed class MainVM : ObservableObject
         ConfirmYesCommand = new RelayCommand(() => CloseConfirm(true));
         ConfirmNoCommand = new RelayCommand(() => CloseConfirm(false));
         SpaceMap = new SpaceMapVM(this);
+        OpenUpdateCommand = new RelayCommand(() => Shell.Open(UpdateCheck.ReleasesPage));
+        _lifetimeFreed = demo ? 84_200_000_000 : new LifetimeStats(LifetimeStats.DefaultPath).Freed;
         RefreshDrives();
+    }
+
+    // ---------- all-time total and new-version notice ----------
+
+    long _lifetimeFreed;
+    public bool HasLifetimeFreed => _lifetimeFreed >= 1L << 20;
+    public string LifetimeFreedText => Loc.Format("LifetimeFreed", Format.Bytes(_lifetimeFreed));
+
+    void AddToLifetime(long bytes)
+    {
+        if (bytes <= 0) return;
+        _lifetimeFreed = IsDemo ? _lifetimeFreed + bytes : new LifetimeStats(LifetimeStats.DefaultPath).Add(bytes);
+        Raise(nameof(HasLifetimeFreed));
+        Raise(nameof(LifetimeFreedText));
+    }
+
+    string? _newVersion;
+    public bool HasUpdate => _newVersion != null;
+    public string UpdateText => Loc.Format("UpdateAvailable", _newVersion ?? "");
+    public RelayCommand OpenUpdateCommand { get; }
+
+    /// <summary>One check per launch. Skipped in demo mode, when turned off, and for the Store version.</summary>
+    public async Task CheckForUpdatesAsync(bool enabled, bool packaged)
+    {
+        if (IsDemo || !enabled || packaged) return;
+        var current = typeof(MainVM).Assembly.GetName().Version;
+        if (current is null) return;
+        var newer = await UpdateCheck.NewerVersionAsync(current);
+        if (newer is null) return;
+        _newVersion = newer.ToString(3);
+        Raise(nameof(HasUpdate));
+        Raise(nameof(UpdateText));
     }
 
     public bool IsDemo { get; }
@@ -120,7 +155,7 @@ public sealed class MainVM : ObservableObject
                 var step = Scanner.Steps[i];
                 var row = ScanSteps[i];
                 row.State = StepState.Active;
-                ScanStep = $"Проверка: {step.Title}…";
+                ScanStep = Loc.Format("CheckingStep", step.Title);
 
                 var sw = Stopwatch.StartNew();
                 var cat = IsDemo ? DemoData.Category(step.Id) : await Task.Run(() => SafeRun(step, ctx));
@@ -143,7 +178,7 @@ public sealed class MainVM : ObservableObject
         }
         catch (Exception ex)
         {
-            ShowToast("Ошибка проверки: " + ex.Message);
+            ShowToast(S.ScanProblem + ex.Message);
             State = AppState.Home;
         }
         finally
@@ -183,12 +218,12 @@ public sealed class MainVM : ObservableObject
     public long ReviewTotal => Categories.Where(c => !c.IsSafe && !c.IsBlocked).Sum(c => c.Size);
     public bool NothingFound => Categories.Count == 0;
     public string ReviewSummary => ReviewTotal > 0
-        ? $"Ещё {Format.Bytes(ReviewTotal)} стоит проверить вручную. Удалять ли эти файлы — решаете вы."
-        : "Это всё, что удалось найти.";
+        ? Loc.Format("PlusMore", Format.Bytes(ReviewTotal))
+        : S.EverythingFound;
     public bool ShowAdminBanner => !IsAdmin && Categories.Any(c => c.IsBlocked);
 
     public long SelectedTotal => Categories.Sum(c => c.SelectedSize);
-    public string CleanButtonText => SelectedTotal > 0 ? $"Очистить {Format.Bytes(SelectedTotal)}" : "Выберите, что удалить";
+    public string CleanButtonText => SelectedTotal > 0 ? Loc.Format("CleanUpAmount", Format.Bytes(SelectedTotal)) : S.PickSomething;
 
     internal void Recalc()
     {
@@ -204,7 +239,7 @@ public sealed class MainVM : ObservableObject
     {
         if (_busy || SpaceMap.IsScanning)
         {
-            ShowToast("Дождитесь окончания текущей операции.");
+            ShowToast(S.WaitForOperation);
             return;
         }
         var opening = SpaceMap.OpenFolderAsync(folder);
@@ -252,7 +287,12 @@ public sealed class MainVM : ObservableObject
     long _skipped;
     public long Skipped { get => _skipped; private set => Set(ref _skipped, value); }
     public bool HasSkipped => Skipped > 100L * 1024 * 1024;
-    public string SkippedText => $"Пропущено {Format.Bytes(Skipped)}: файлы заняты приложениями. Закройте их и повторите проверку.";
+    public string SkippedText => Loc.Format("InUseSkippedMessage", Format.Bytes(Skipped));
+
+    long _recycled;
+    public long Recycled { get => _recycled; private set => Set(ref _recycled, value); }
+    public bool HasRecycled => Recycled > 0;
+    public string RecycledText => Loc.Format("RecycledMessage", Format.Bytes(Recycled));
 
     double _before, _after;
     public double BeforeFraction { get => _before; private set => Set(ref _before, value); }
@@ -275,14 +315,19 @@ public sealed class MainVM : ObservableObject
             .ToList();
         if (jobs.Count == 0) return;
 
-        var review = jobs.Where(j => j.Category.Safety == Safety.Review).SelectMany(j => j.Items).ToList();
+        // Read fresh so the choice also applies after "Restart as admin".
+        var recycle = !IsDemo && new PreferencesStore(PreferencesStore.DefaultPath).Load().RecycleDownloads;
+        var reviewJobs = jobs.Where(j => j.Category.Safety == Safety.Review).ToList();
+        var review = reviewJobs.SelectMany(j => j.Items).ToList();
         if (review.Count > 0)
         {
-            var ok = await ConfirmAsync(
-                "Удалить эти файлы навсегда?",
-                $"Выбрано файлов из папки «Загрузки»: {review.Count} ({Format.Bytes(review.Sum(i => i.Size))}). " +
-                "Они будут удалены безвозвратно, минуя корзину. Убедитесь, что они вам больше не нужны.",
-                "Удалить безвозвратно");
+            var onlyDownloads = Cleaner.ReviewIsDownloadsOnly(reviewJobs);
+            var key = onlyDownloads ? "PickedFromDownloads" : "PickedToDelete";
+            var kind = onlyDownloads ? Loc.Files(review.Count) : Loc.Items(review.Count);
+            var picked = Loc.Format(key, review.Count, kind, Format.Bytes(review.Sum(i => i.Size)));
+            var ok = recycle
+                ? await ConfirmAsync(S.MoveToBinTitle, picked + S.MoveToBinWarning, S.MoveToBin)
+                : await ConfirmAsync(S.DeleteTheseForGood, picked + S.DeleteWarning, S.DeletePermanently);
             if (!ok) return;
         }
 
@@ -292,9 +337,9 @@ public sealed class MainVM : ObservableObject
             var drive = SystemDrive;
             BeforeFraction = drive?.UsedFraction ?? 0;
             BeforeBrush = drive?.BarBrush;
-            BeforeText = drive is null ? "" : $"Свободно {Format.Bytes(drive.Free)}";
+            BeforeText = drive is null ? "" : Loc.Format("FreeBytes", Format.Bytes(drive.Free));
             CleanProgress = 0;
-            CleanStep = "Подготовка…";
+            CleanStep = S.GettingStarted;
             State = AppState.Cleaning;
 
             CleanResult r;
@@ -310,23 +355,27 @@ public sealed class MainVM : ObservableObject
                     CleanProgress = p.Fraction;
                     CleanStep = p.Step;
                 });
-                r = await Task.Run(() => Cleaner.Run(jobs, progress));
+                r = await Task.Run(() => Cleaner.Run(jobs, progress, recycle));
                 await Task.Delay(500);
             }
 
             Freed = r.Freed;
+            AddToLifetime(r.Freed);
             Skipped = r.Skipped;
+            Recycled = r.Recycled;
             RefreshDrives();
             AfterFraction = drive?.UsedFraction ?? 0;
-            AfterText = drive is null ? "" : $"Свободно {Format.Bytes(drive.Free)}";
-            DoneSubtitle = drive is null ? "" : $"Теперь на диске {drive.Letter} свободно {Format.Bytes(drive.Free)}.";
+            AfterText = drive is null ? "" : Loc.Format("FreeBytes", Format.Bytes(drive.Free));
+            DoneSubtitle = drive is null ? "" : Loc.Format("DriveNowFree", drive.Letter, Format.Bytes(drive.Free));
             Raise(nameof(HasSkipped));
             Raise(nameof(SkippedText));
+            Raise(nameof(HasRecycled));
+            Raise(nameof(RecycledText));
             State = AppState.Done;
         }
         catch (Exception ex)
         {
-            ShowToast("Очистка остановлена: " + ex.Message);
+            ShowToast(S.CleaningStopped + ex.Message);
             State = AppState.Results;
         }
         finally
@@ -341,7 +390,7 @@ public sealed class MainVM : ObservableObject
         long done = 0;
         foreach (var j in jobs)
         {
-            CleanStep = $"Очистка: {j.Category.Title.ToLowerInvariant()}…";
+            CleanStep = Loc.Format("CleaningCategory", j.Category.Title.ToLowerInvariant());
             done += j.Items.Sum(i => i.Size);
             CleanProgress = (double)done / total;
             await Task.Delay(320);
@@ -350,11 +399,38 @@ public sealed class MainVM : ObservableObject
         return new CleanResult(total, 0, 48_211);
     }
 
+    /// <summary>Asks first, then has Windows turn hibernation off (which removes hiberfil.sys).</summary>
+    internal async Task TurnOffHibernationAsync(CategoryVM category)
+    {
+        if (_busy) return;
+        var size = category.Size;
+        var ok = await ConfirmAsync(S.HibernationConfirmTitle, Loc.Format("HibernationConfirmBody", Format.Bytes(size)), S.TurnOffHibernation);
+        if (!ok) return;
+
+        _busy = true;
+        try
+        {
+            bool done = IsDemo || await Hibernation.SetAsync(false);
+            if (!IsDemo) done = done && !Hibernation.IsOn;
+            if (!done) { ShowToast(S.HibernationUnchanged); return; }
+
+            Categories.Remove(category);
+            RefreshDrives();
+            Raise(nameof(ReviewTotal));
+            Raise(nameof(ReviewSummary));
+            Raise(nameof(NothingFound));
+            Recalc();
+            AddToLifetime(size);
+            ShowToast(Loc.Format("HibernationOff", Format.Bytes(size)));
+        }
+        finally { _busy = false; }
+    }
+
     void RestartAsAdmin()
     {
-        if (IsDemo) { ShowToast("Эта кнопка перезапускает Roomy с правами администратора."); return; }
+        if (IsDemo) { ShowToast(S.AdminButtonHint); return; }
         if (Admin.RestartElevated("--scan")) Application.Current.Shutdown();
-        else ShowToast("Roomy продолжит работу без прав администратора.");
+        else ShowToast(S.NoAdminWorries);
     }
 
     // ---------- confirm dialog ----------
@@ -374,6 +450,8 @@ public sealed class MainVM : ObservableObject
         ConfirmTitle = title;
         ConfirmBody = body;
         ConfirmYesText = yes;
+        // A question still waiting for an answer counts as "no", so its caller isn't left waiting forever.
+        _confirm?.TrySetResult(false);
         _confirm = new TaskCompletionSource<bool>();
         ConfirmVisible = true;
         return _confirm.Task;

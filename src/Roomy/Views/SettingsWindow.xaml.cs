@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Interop;
 using Roomy.Core;
 using Roomy.Services;
+using Roomy.Localization;
 
 namespace Roomy.Views;
 
@@ -17,6 +18,7 @@ public partial class SettingsWindow : Window
     public SettingsWindow(DesktopController desktop)
     {
         InitializeComponent();
+        Controls.FitToScreen.Apply(this);
         var v = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
         var edition = desktop.IsPortable ? "Roomy Portable" : "Roomy";
         VersionText.Text = v is null ? edition : $"{edition} {v.Major}.{v.Minor}.{v.Build}";
@@ -25,6 +27,15 @@ public partial class SettingsWindow : Window
         BackgroundCheck.IsChecked = p.RunInBackground;
         LowSpaceCheck.IsChecked = p.LowSpaceAlerts;
         WeeklyCheck.IsChecked = p.WeeklyChecks;
+        RecycleCheck.IsChecked = p.RecycleDownloads;
+        UpdatesCheck.IsChecked = p.CheckForUpdates;
+        if (desktop.IsPortable)
+        {
+            StartupCard.Visibility = Visibility.Collapsed;
+            BackgroundCard.Visibility = Visibility.Collapsed;
+        }
+        if (StartupRegistration.IsPackaged) UpdatesCard.Visibility = Visibility.Collapsed;
+        if (!desktop.IsDemo && !Hibernation.IsOn) HibernationCard.Visibility = Visibility.Visible;
         ThresholdBox.Text = p.LowSpaceGB.ToString(CultureInfo.InvariantCulture);
         IntervalBox.SelectedValue = p.CheckEveryMinutes.ToString(CultureInfo.InvariantCulture);
         _snoozedUntil = p.SnoozedUntil;
@@ -44,7 +55,11 @@ public partial class SettingsWindow : Window
 
     async Task ReadStartupAsync()
     {
-        if (_desktop.IsPortable) return;
+        if (_desktop.IsPortable)
+        {
+            SaveButton.IsEnabled = _desktop.CanConfigure;
+            return;
+        }
         try
         {
             _startup = _desktop.IsDemo ? new(false, true) : await StartupRegistration.ReadAsync();
@@ -58,7 +73,7 @@ public partial class SettingsWindow : Window
         {
             StartupCheck.IsEnabled = false;
             SaveButton.IsEnabled = false;
-            StatusText.Text = "Не удалось прочитать параметр автозагрузки: " + ex.Message;
+            StatusText.Text = S.CantReadStartup + ex.Message;
         }
     }
 
@@ -68,7 +83,7 @@ public partial class SettingsWindow : Window
         if (_startup is { Enabled: true, Blocked: true })
         {
             BackgroundCheck.IsChecked = true;
-            StatusText.Text = "Автозагрузкой управляет Windows. Сначала измените этот параметр в настройках Windows.";
+            StatusText.Text = S.WindowsManagesStartup;
             return;
         }
         StartupCheck.IsChecked = false;
@@ -97,30 +112,30 @@ public partial class SettingsWindow : Window
     }
 
     void UpdatePause() => PauseStatus.Text = _snoozedUntil > DateTimeOffset.UtcNow
-        ? $"Напоминания приостановлены до {_snoozedUntil.Value.LocalDateTime:g}."
-        : "Напоминания учитывают настройки уведомлений Windows.";
+        ? Loc.Format("RemindersPausedUntil", _snoozedUntil.Value.LocalDateTime.ToString("g"))
+        : S.RemindersFollowWindows;
 
     async void Save_Click(object sender, RoutedEventArgs e)
     {
-        if (_startup is null || _saving) return;
+        if (_saving || !_desktop.CanConfigure || (!_desktop.IsPortable && _startup is null)) return;
         if (!int.TryParse(ThresholdBox.Text, out var threshold) || threshold is < 1 or > 500)
         {
-            StatusText.Text = "Укажите порог свободного места от 1 до 500 ГБ.";
+            StatusText.Text = S.ThresholdRange;
             ThresholdBox.Focus();
             return;
         }
         _saving = true;
         SaveButton.IsEnabled = false;
         Options.IsEnabled = false;
-        var previousStartup = _startup.Enabled;
+        var previousStartup = _startup?.Enabled == true;
         var startupChanged = false;
         try
         {
-            var start = StartupCheck.IsChecked == true;
+            var start = !_desktop.IsPortable && StartupCheck.IsChecked == true;
             if (!_desktop.IsDemo && start != previousStartup)
             {
                 var result = await StartupRegistration.SetEnabledAsync(start);
-                if (result.Enabled != start) throw new InvalidOperationException(result.Message ?? "Windows не разрешила изменить автозагрузку.");
+                if (result.Enabled != start) throw new InvalidOperationException(result.Message ?? S.WindowsDeniedStartup);
                 startupChanged = true;
             }
             var current = _desktop.Preferences;
@@ -129,6 +144,8 @@ public partial class SettingsWindow : Window
                 RunInBackground = BackgroundCheck.IsChecked == true || start,
                 LowSpaceAlerts = LowSpaceCheck.IsChecked == true,
                 WeeklyChecks = WeeklyCheck.IsChecked == true,
+                RecycleDownloads = RecycleCheck.IsChecked == true,
+                CheckForUpdates = UpdatesCheck.IsChecked == true,
                 LowSpaceGB = threshold,
                 CheckEveryMinutes = IntervalBox.SelectedValue as string == "60" ? 60 : 30,
                 SnoozedUntil = _pauseChanged ? _snoozedUntil : current.SnoozedUntil,
@@ -139,11 +156,11 @@ public partial class SettingsWindow : Window
         }
         catch (Exception ex)
         {
-            StatusText.Text = "Не удалось сохранить настройки: " + ex.Message;
+            StatusText.Text = S.CantSaveSettings + ex.Message;
             if (startupChanged)
             {
                 try { await StartupRegistration.SetEnabledAsync(previousStartup); }
-                catch { StatusText.Text += " Проверьте текущий параметр в настройках автозагрузки Windows."; }
+                catch { StatusText.Text += S.StartupCheckHint; }
             }
         }
         finally
@@ -152,6 +169,15 @@ public partial class SettingsWindow : Window
             SaveButton.IsEnabled = _desktop.CanConfigure;
             Options.IsEnabled = _desktop.CanConfigure;
         }
+    }
+
+    async void TurnOnHibernation_Click(object sender, RoutedEventArgs e)
+    {
+        HibernationButton.IsEnabled = false;
+        var ok = await Hibernation.SetAsync(true) && Hibernation.IsOn;
+        StatusText.Text = ok ? S.HibernationOnAgain : S.HibernationUnchanged;
+        if (ok) HibernationCard.Visibility = Visibility.Collapsed;
+        else HibernationButton.IsEnabled = true;
     }
 
     void StartupSettings_Click(object sender, RoutedEventArgs e) => Shell.Open("ms-settings:startupapps");

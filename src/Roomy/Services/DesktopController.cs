@@ -1,3 +1,4 @@
+using Roomy.Localization;
 using System.ComponentModel;
 using System.Windows;
 using Roomy.Core;
@@ -22,17 +23,18 @@ public sealed class DesktopController : IDisposable
     public Preferences Preferences { get; private set; }
     public bool IsDemo => _vm.IsDemo;
     public bool IsPortable => AppProfile.IsPortable;
-    public bool CanConfigure => !IsPortable && (IsDemo || !Admin.IsElevated);
-    public string? Status => IsPortable ? "Roomy Portable. Автозапуск, фоновая работа и уведомления доступны в версии с установщиком." :
-        IsDemo ? "Настройки деморежима не сохраняются. Автозагрузка и уведомления Windows отключены." :
-        Admin.IsElevated ? "Запустите Roomy без прав администратора, чтобы изменить фоновые проверки и автозагрузку." : _store.LoadError ?? _notifications.Error;
+    public bool CanConfigure => IsDemo || !Admin.IsElevated;
+    public string? Status => IsDemo ? S.DemoSettingsNote :
+        Admin.IsElevated ? S.OpenNormallyToChange : _store.LoadError ?? (IsPortable ? S.PortableSettingsNote : _notifications.Error);
 
     public DesktopController(MainWindow window, MainVM vm, Action quit)
     {
         _window = window;
         _vm = vm;
         _quit = quit;
-        Preferences = IsPortable || vm.IsDemo || Admin.IsElevated ? new() : _store.Load();
+        Preferences = vm.IsDemo ? new() : _store.Load();
+        if (IsPortable || Admin.IsElevated)
+            Preferences = Preferences with { RunInBackground = false, LowSpaceAlerts = false, WeeklyChecks = false };
         _monitor = new(() => Preferences,
             () => _disposed || _vm.State is AppState.Scanning or AppState.Cleaning || _vm.SpaceMap.IsScanning,
             (title, body, tag) => !IsDemo && _notifications.Show(title, body, tag), Save);
@@ -48,7 +50,7 @@ public sealed class DesktopController : IDisposable
 
     public void Save(Preferences preferences)
     {
-        if (_disposed || IsPortable) return;
+        if (_disposed) return;
         if (!IsDemo) _store.Save(preferences);
         Preferences = preferences.Normalize();
     }
@@ -61,7 +63,7 @@ public sealed class DesktopController : IDisposable
 
     void Refresh()
     {
-        if (IsPortable) return;
+        if (IsPortable || Admin.IsElevated) return;
         if (Preferences.RunInBackground)
         {
             EnsureTray();
@@ -81,14 +83,14 @@ public sealed class DesktopController : IDisposable
         using var stream = Application.GetResourceStream(new Uri("pack://application:,,,/Roomy;component/Assets/roomy.ico"))!.Stream;
         using var icon = new System.Drawing.Icon(stream);
         var menu = new Forms.ContextMenuStrip();
-        menu.Items.Add("Открыть Roomy", null, (_, _) => Open());
-        menu.Items.Add("Проверить сейчас", null, (_, _) => Handle("scan"));
+        menu.Items.Add(S.TrayOpen, null, (_, _) => Open());
+        menu.Items.Add(S.TrayScanNow, null, (_, _) => Handle("scan"));
         menu.Items.Add(new Forms.ToolStripSeparator());
-        var pause = menu.Items.Add("Отложить напоминания до завтра", null, (_, _) => Handle("snooze"));
-        menu.Items.Add("Возобновить напоминания", null, (_, _) => Handle("resume"));
-        menu.Items.Add("Настройки", null, (_, _) => OpenSettings());
+        var pause = menu.Items.Add(S.TrayPauseReminders, null, (_, _) => Handle("snooze"));
+        menu.Items.Add(S.TrayResumeReminders, null, (_, _) => Handle("resume"));
+        menu.Items.Add(S.TraySettings, null, (_, _) => OpenSettings());
         menu.Items.Add(new Forms.ToolStripSeparator());
-        var quit = menu.Items.Add("Выйти из Roomy", null, (_, _) => Quit());
+        var quit = menu.Items.Add(S.TrayQuit, null, (_, _) => Quit());
         menu.Opening += (_, _) =>
         {
             pause.Enabled = Preferences.LowSpaceAlerts || Preferences.WeeklyChecks;
@@ -140,7 +142,7 @@ public sealed class DesktopController : IDisposable
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             Open();
-            _vm.ShowToast("Не удалось сохранить настройки напоминаний: " + ex.Message);
+            _vm.ShowToast(S.CantSaveReminders + ex.Message);
         }
     }
 
@@ -170,7 +172,7 @@ public sealed class DesktopController : IDisposable
         else if (_vm.State == AppState.Cleaning)
         {
             e.Cancel = true;
-            _vm.ShowToast("Дождитесь завершения очистки, прежде чем закрыть Roomy.");
+            _vm.ShowToast(S.FinishBeforeClosing);
         }
         else
         {
@@ -185,7 +187,7 @@ public sealed class DesktopController : IDisposable
         if (_vm.State == AppState.Cleaning)
         {
             Open();
-            _vm.ShowToast("Дождитесь завершения очистки, прежде чем выйти из Roomy.");
+            _vm.ShowToast(S.FinishBeforeQuitting);
             return;
         }
         _quitting = true;

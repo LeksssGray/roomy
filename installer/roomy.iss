@@ -1,6 +1,6 @@
 ; Roomy installer for the current Windows user.
 #ifndef AppVersion
-  #define AppVersion "0.2.0"
+  #define AppVersion "0.5.0"
 #endif
 #ifndef PayloadDir
   #define PayloadDir "..\dist\publish"

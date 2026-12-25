@@ -2,6 +2,7 @@ using System.Windows;
 using Roomy.ViewModels;
 using Roomy.Services;
 using Roomy.Core;
+using Roomy.Localization;
 
 namespace Roomy;
 
@@ -11,14 +12,42 @@ public partial class App : Application
     DesktopController? _desktop;
     NotificationService? _activationRelay;
 
+    public App()
+    {
+        Loc.DefaultLanguage = "ru";
+        CrashLog.Install();
+    }
+
     protected override async void OnStartup(StartupEventArgs e)
     {
-        System.Globalization.CultureInfo.DefaultThreadCurrentCulture = System.Globalization.CultureInfo.GetCultureInfo("ru-RU");
-        System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = System.Globalization.CultureInfo.GetCultureInfo("ru-RU");
-        FrameworkElement.LanguageProperty.OverrideMetadata(typeof(FrameworkElement),
-            new FrameworkPropertyMetadata(System.Windows.Markup.XmlLanguage.GetLanguage("ru-RU")));
-        base.OnStartup(e);
-        var args = e.Args;
+        try
+        {
+            var language = Loc.ResolveCulture();
+            System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = language;
+            if (language.TwoLetterISOLanguageName == "ru")
+            {
+                var russian = System.Globalization.CultureInfo.GetCultureInfo("ru-RU");
+                System.Globalization.CultureInfo.DefaultThreadCurrentCulture = russian;
+            }
+            FrameworkElement.LanguageProperty.OverrideMetadata(typeof(FrameworkElement),
+                new FrameworkPropertyMetadata(System.Windows.Markup.XmlLanguage.GetLanguage(language.IetfLanguageTag)));
+            base.OnStartup(e);
+            await StartAsync(e.Args);
+        }
+        catch (Exception ex)
+        {
+            // Without this, a failed start only shows Windows' "unknown hard error".
+            CrashLog.Write(ex, "startup");
+            CrashLog.ShowNative(ex, S.StartupFailed);
+            Shutdown(1);
+        }
+    }
+
+    async Task StartAsync(string[] args)
+    {
+#if DEBUG
+        if (Environment.GetEnvironmentVariable("ROOMY_TEST_CRASH") == "startup") throw new InvalidOperationException("Test startup crash");
+#endif
         var uninstall = args.Contains("--uninstall");
         var prepareUpdate = args.Contains("--prepare-update");
         var configureInstall = args.Contains("--configure-install");
@@ -65,7 +94,9 @@ public partial class App : Application
 
         DispatcherUnhandledException += (_, ex) =>
         {
-            MessageBox.Show(ex.Exception.Message, "Ошибка Roomy", MessageBoxButton.OK, MessageBoxImage.Warning);
+            CrashLog.Write(ex.Exception, "ui");
+            if (!CrashLog.Exiting)
+                MessageBox.Show(ex.Exception.Message, S.SnagTitle, MessageBoxButton.OK, MessageBoxImage.Warning);
             ex.Handled = true;
         };
 
@@ -100,7 +131,7 @@ public partial class App : Application
                 try
                 {
                     var cat = step.Run(ctx);
-                    lines.Add($"{step.Title,-16} {(cat is null ? "-" : cat.Blocked ? "нужны права администратора" : Core.Format.Bytes(cat.Size)),12}  ({sw.ElapsedMilliseconds} ms)");
+                    lines.Add($"{step.Title,-16} {(cat is null ? "-" : cat.Blocked ? "needs admin" : Core.Format.Bytes(cat.Size)),12}  ({sw.ElapsedMilliseconds} ms)");
                     if (cat != null)
                         foreach (var i in cat.Items.Take(8)) lines.Add($"    {i.Name,-40} {Core.Format.Bytes(i.Size),10}  {i.Detail}");
                 }
@@ -141,7 +172,7 @@ public partial class App : Application
                 else
                 {
                     var sent = await _instance.SendAsync(background ? "background" : args.Contains("--scan") ? "scan" : "open");
-                    if (!sent && !background) MessageBox.Show("Roomy уже запускается. Повторите попытку чуть позже.", "Roomy");
+                    if (!sent && !background) MessageBox.Show(S.AlreadyOpening, "Roomy");
                     Shutdown();
                 }
                 return;
@@ -168,6 +199,8 @@ public partial class App : Application
             _instance!.Listen(command => Dispatcher.BeginInvoke(() => _desktop.Handle(command)));
             if (background && !_desktop.Preferences.RunInBackground) { Shutdown(); return; }
             if (notificationLaunch) _desktop.RegisterNotificationActivation();
+            if (!background && !notificationLaunch)
+                _ = vm.CheckForUpdatesAsync(_desktop.Preferences.CheckForUpdates, StartupRegistration.IsPackaged);
         }
         if (!background && !notificationLaunch) window.Show();
 
@@ -228,6 +261,7 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        CrashLog.Exiting = true;
         _desktop?.Dispose();
         _activationRelay?.Dispose();
         _instance?.Dispose();

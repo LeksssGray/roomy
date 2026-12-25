@@ -1,7 +1,7 @@
 param(
     [Parameter(Mandatory)][string]$InnoCompiler,
     [string]$OutputDirectory = 'artifacts/windows',
-    [ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version = '0.4.0'
+    [ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version = '0.5.0'
 )
 
 $ErrorActionPreference = 'Stop'

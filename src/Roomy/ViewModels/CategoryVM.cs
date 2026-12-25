@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.Windows.Input;
 using System.Windows.Media;
 using Roomy.Core;
+using Roomy.Localization;
 
 namespace Roomy.ViewModels;
 
@@ -22,14 +23,24 @@ public sealed class CategoryVM : ObservableObject
             Items.Add(vm);
         }
         ToggleExpandCommand = new RelayCommand(() => IsExpanded = !IsExpanded);
+        ToggleItemsCommand = new RelayCommand(ToggleItems, () => CanToggleItems);
         OpenSettingsCommand = new RelayCommand(() => Shell.Open("ms-settings:storagesense"));
+        TurnOffHibernationCommand = new RelayCommand(() => _ = _owner.TurnOffHibernationAsync(this));
     }
 
     public CleanupCategory Model { get; }
     public ObservableCollection<ItemVM> Items { get; } = [];
-    public IEnumerable<ItemVM> VisibleItems => Items.Take(MaxVisible);
-    public bool HasHidden => Items.Count > MaxVisible;
-    public string HiddenText => $"Ещё {Items.Count - MaxVisible} (тоже включены в выбор)";
+    bool _showAllItems;
+    public IEnumerable<ItemVM> VisibleItems => _showAllItems ? Items : Items.Take(MaxVisible);
+    public bool CanToggleItems => ShowItemList && Items.Count > MaxVisible;
+    public string ToggleItemsText => _showAllItems ? S.ShowFewerItems : Loc.Format("MoreItems", Items.Count - MaxVisible);
+
+    void ToggleItems()
+    {
+        _showAllItems = !_showAllItems;
+        Raise(nameof(VisibleItems));
+        Raise(nameof(ToggleItemsText));
+    }
 
     public string Title => Model.Title;
     public string Description => Model.Description;
@@ -41,15 +52,16 @@ public sealed class CategoryVM : ObservableObject
     public bool IsBlocked => Model.Blocked;
     public bool IsSteam => Model.Action == CleanAction.SteamUninstall;
     public bool IsSettings => Model.Action == CleanAction.OpenSettings;
+    public bool IsHibernation => Model.Action == CleanAction.TurnOffHibernation;
     public bool CanSelect => !Model.Blocked && Model.Size > 0 &&
                              Model.Action is CleanAction.Delete or CleanAction.EmptyRecycleBin;
     public bool ItemsSelectable => CanSelect && Items.Count > 1;
     public bool ShowItemList => Model.ShowItems && Items.Count > 0;
-    public bool HasDetails => ShowItemList || IsSettings || IsBlocked;
+    public bool HasDetails => ShowItemList || IsSettings || IsHibernation || IsBlocked;
 
     public long Size => Model.Size;
-    public string SizeText => Model.Blocked ? "—" : Format.Bytes(Size);
-    public string SafetyText => Model.Blocked ? "НУЖНЫ ПРАВА" : IsSafe ? "БЕЗОПАСНО" : "НА ВАШ ВЫБОР";
+    public string SizeText => Model.Blocked ? "N/A" : Format.Bytes(Size);
+    public string SafetyText => Model.Blocked ? S.NeedsAdmin : IsSafe ? S.BadgeSafe : S.BadgeYourCall;
     public Brush BadgeBg => Res.Brush(Model.Blocked ? "MutedSoftBrush" : IsSafe ? "AccentSoftBrush" : "WarnSoftBrush");
     public Brush BadgeFg => Res.Brush(Model.Blocked ? "MutedBrush" : IsSafe ? "AccentBrush" : "WarnBrush");
     public Brush IconBrush => Res.Brush(Model.Blocked ? "MutedBrush" : IsSafe ? "AccentBrush" : "WarnBrush");
@@ -90,7 +102,9 @@ public sealed class CategoryVM : ObservableObject
     }
 
     public ICommand ToggleExpandCommand { get; }
+    public ICommand ToggleItemsCommand { get; }
     public ICommand OpenSettingsCommand { get; }
+    public ICommand TurnOffHibernationCommand { get; }
     public ICommand RestartAdminCommand => _owner.RestartAdminCommand;
 }
 
@@ -162,7 +176,7 @@ public sealed class ScanStepVM(string title) : ObservableObject
 
     public void Finish(CleanupCategory? c)
     {
-        SizeText = c is null ? "не найдено" : c.Blocked ? "нужны права администратора" : c.Size > 0 ? Format.Bytes(c.Size) : "не найдено";
+        SizeText = c is null ? S.Nothing : c.Blocked ? S.NeedsAdminLower : c.Size > 0 ? Format.Bytes(c.Size) : S.Nothing;
         State = StepState.Done;
     }
 }
