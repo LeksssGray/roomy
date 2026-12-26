@@ -35,6 +35,8 @@
     <Compile Include="../../src/Roomy/Core/Cleaner.cs" Link="Core/Cleaner.cs" />
     <Compile Include="../../src/Roomy/Core/LifetimeStats.cs" Link="Core/LifetimeStats.cs" />
     <Compile Include="../../src/Roomy/Core/UpdateCheck.cs" Link="Core/UpdateCheck.cs" />
+    <Compile Include="../../src/Roomy/Core/UpdatePackage.cs" Link="Core/UpdatePackage.cs" />
+    <Compile Include="../../src/Roomy/Core/UpdatePublisher.cs" Link="Core/UpdatePublisher.cs" />
     <Compile Include="../../src/Roomy/Localization/Loc.cs" Link="Localization/Loc.cs" />
     <Compile Include="../../src/Roomy/Localization/S.g.cs" Link="Localization/S.g.cs" />
     <EmbeddedResource Include="../../src/Roomy/Localization/Strings*.resx" Link="Localization/%(Filename)%(Extension)">
@@ -42,6 +44,7 @@
     </EmbeddedResource>
     <Compile Include="../../src/Roomy/Core/PageFile.cs" Link="Core/PageFile.cs" />
     <Compile Include="../../src/Roomy/Services/SingleInstance.cs" Link="Services/SingleInstance.cs" />
+    <Compile Include="../../src/Roomy/Services/ApplicationUpdate.cs" Link="Services/ApplicationUpdate.cs" />
     <Compile Include="../../src/Roomy/Services/NotificationService.cs" Link="Services/NotificationService.cs" />
     <Compile Include="../../src/Roomy/Services/StartupRegistration.cs" Link="Services/StartupRegistration.cs" />
   </ItemGroup>

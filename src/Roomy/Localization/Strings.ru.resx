@@ -817,11 +817,26 @@
   <data name="UpdateAvailable" xml:space="preserve">
     <value>Вышел Roomy {0}. Скачать новую версию</value>
   </data>
+  <data name="UpdateInstall" xml:space="preserve">
+    <value>Доступен Roomy {0}. Обновить</value>
+  </data>
+  <data name="UpdateOnExit" xml:space="preserve">
+    <value>Скачивать подписанные обновления и устанавливать их при выходе</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>Roomy скачивает и проверяет обновление…</value>
+  </data>
+  <data name="UpdateReady" xml:space="preserve">
+    <value>Обновление готово. Нажмите «Обновить» после завершения текущей операции.</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>Не удалось обновить Roomy. Можно повторить попытку или скачать версию с GitHub.</value>
+  </data>
   <data name="CheckForUpdates" xml:space="preserve">
     <value>Сообщать о новой версии</value>
   </data>
   <data name="CheckForUpdatesHint" xml:space="preserve">
-    <value>При запуске Roomy узнаёт у GitHub номер последней версии. Ничего не скачивается и не устанавливается, данные о вашем ПК не отправляются.</value>
+    <value>При запуске Roomy проверяет GitHub Releases. Параметр ниже управляет автоматической установкой.</value>
   </data>
   <data name="AgoWeeksOne" xml:space="preserve">
     <value>{0} неделю назад</value>

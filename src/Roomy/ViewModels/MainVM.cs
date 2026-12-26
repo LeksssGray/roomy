@@ -27,7 +27,7 @@ public sealed class MainVM : ObservableObject
         ConfirmYesCommand = new RelayCommand(() => CloseConfirm(true));
         ConfirmNoCommand = new RelayCommand(() => CloseConfirm(false));
         SpaceMap = new SpaceMapVM(this);
-        OpenUpdateCommand = new RelayCommand(() => Shell.Open(UpdateCheck.ReleasesPage));
+        OpenUpdateCommand = new RelayCommand(() => UpdateRequested?.Invoke(this, EventArgs.Empty));
         _lifetimeFreed = demo ? 84_200_000_000 : new LifetimeStats(LifetimeStats.DefaultPath).Freed;
         RefreshDrives();
     }
@@ -47,19 +47,17 @@ public sealed class MainVM : ObservableObject
     }
 
     string? _newVersion;
+    bool _canInstallUpdate;
     public bool HasUpdate => _newVersion != null;
-    public string UpdateText => Loc.Format("UpdateAvailable", _newVersion ?? "");
+    public string UpdateText => Loc.Format(_canInstallUpdate ? "UpdateInstall" : "UpdateAvailable", _newVersion ?? "");
     public RelayCommand OpenUpdateCommand { get; }
+    internal event EventHandler? UpdateRequested;
+    internal bool IsBusy => _busy || ConfirmVisible || SpaceMap.IsScanning;
 
-    /// <summary>One check per launch. Skipped in demo mode, when turned off, and for the Store version.</summary>
-    public async Task CheckForUpdatesAsync(bool enabled, bool packaged)
+    internal void ShowUpdate(Version? version, bool canInstall)
     {
-        if (IsDemo || !enabled || packaged) return;
-        var current = typeof(MainVM).Assembly.GetName().Version;
-        if (current is null) return;
-        var newer = await UpdateCheck.NewerVersionAsync(current);
-        if (newer is null) return;
-        _newVersion = newer.ToString(3);
+        _newVersion = version?.ToString(3);
+        _canInstallUpdate = canInstall;
         Raise(nameof(HasUpdate));
         Raise(nameof(UpdateText));
     }

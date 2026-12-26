@@ -817,11 +817,26 @@
   <data name="UpdateAvailable" xml:space="preserve">
     <value>Đã có Roomy {0}. Tải phiên bản mới</value>
   </data>
+  <data name="UpdateInstall" xml:space="preserve">
+    <value>Đã có Roomy {0}. Cập nhật ngay</value>
+  </data>
+  <data name="UpdateOnExit" xml:space="preserve">
+    <value>Tải bản cập nhật đã ký và cài đặt khi thoát Roomy</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>Đang tải và xác minh bản cập nhật Roomy…</value>
+  </data>
+  <data name="UpdateReady" xml:space="preserve">
+    <value>Bản cập nhật đã sẵn sàng. Hãy bấm Cập nhật khi thao tác hiện tại kết thúc.</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>Roomy không thể cập nhật. Bạn có thể thử lại hoặc tải từ GitHub.</value>
+  </data>
   <data name="CheckForUpdates" xml:space="preserve">
     <value>Báo cho tôi khi có phiên bản mới</value>
   </data>
   <data name="CheckForUpdatesHint" xml:space="preserve">
-    <value>Khi mở, Roomy hỏi GitHub số phiên bản mới nhất. Không tải hay cài đặt gì, và không gửi thông tin nào về máy của bạn.</value>
+    <value>Roomy kiểm tra GitHub Releases khi mở. Tùy chọn bên dưới điều khiển cài đặt tự động.</value>
   </data>
   <data name="AgoWeeksOne" xml:space="preserve">
     <value>{0} tuần trước</value>

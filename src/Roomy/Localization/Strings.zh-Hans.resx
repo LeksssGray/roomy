@@ -817,11 +817,26 @@
   <data name="UpdateAvailable" xml:space="preserve">
     <value>Roomy {0} 已发布。获取新版本</value>
   </data>
+  <data name="UpdateInstall" xml:space="preserve">
+    <value>Roomy {0} 已发布。立即更新</value>
+  </data>
+  <data name="UpdateOnExit" xml:space="preserve">
+    <value>下载已签名的更新并在退出 Roomy 时安装</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>正在下载并验证 Roomy 更新…</value>
+  </data>
+  <data name="UpdateReady" xml:space="preserve">
+    <value>更新已就绪。请在当前操作完成后点击更新。</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>Roomy 未能完成更新。请重试或从 GitHub 下载。</value>
+  </data>
   <data name="CheckForUpdates" xml:space="preserve">
     <value>有新版本时提醒我</value>
   </data>
   <data name="CheckForUpdatesHint" xml:space="preserve">
-    <value>Roomy 打开时会向 GitHub 查询最新版本号。不会下载或安装任何内容，也不会发送你电脑的任何信息。</value>
+    <value>Roomy 打开时会检查 GitHub Releases。下方选项控制自动安装。</value>
   </data>
   <data name="AgoWeeksOne" xml:space="preserve">
     <value>{0} 周前</value>

@@ -29,6 +29,7 @@ public partial class SettingsWindow : Window
         WeeklyCheck.IsChecked = p.WeeklyChecks;
         RecycleCheck.IsChecked = p.RecycleDownloads;
         UpdatesCheck.IsChecked = p.CheckForUpdates;
+        AutoUpdateCheck.IsChecked = p.ApplyUpdatesOnExit;
         if (desktop.IsPortable)
         {
             StartupCard.Visibility = Visibility.Collapsed;
@@ -146,6 +147,7 @@ public partial class SettingsWindow : Window
                 WeeklyChecks = WeeklyCheck.IsChecked == true,
                 RecycleDownloads = RecycleCheck.IsChecked == true,
                 CheckForUpdates = UpdatesCheck.IsChecked == true,
+                ApplyUpdatesOnExit = AutoUpdateCheck.IsChecked == true,
                 LowSpaceGB = threshold,
                 CheckEveryMinutes = IntervalBox.SelectedValue as string == "60" ? 60 : 30,
                 SnoozedUntil = _pauseChanged ? _snoozedUntil : current.SnoozedUntil,

@@ -18,6 +18,10 @@ public sealed class DesktopController : IDisposable
     readonly Action _quit;
     Forms.NotifyIcon? _tray;
     SettingsWindow? _settingsWindow;
+    readonly CancellationTokenSource _updateStop = new();
+    AvailableUpdate? _availableUpdate;
+    ApplicationUpdate? _preparedUpdate;
+    bool _canInstallUpdate, _preparingUpdate;
     bool _quitting;
     bool _disposed;
     public Preferences Preferences { get; private set; }
@@ -43,6 +47,7 @@ public sealed class DesktopController : IDisposable
         _vm.PropertyChanged += OnActivity;
         _vm.SpaceMap.PropertyChanged += OnActivity;
         _vm.SettingsRequested += (_, _) => OpenSettings();
+        _vm.UpdateRequested += OnUpdateRequested;
         Refresh();
     }
 
@@ -59,6 +64,107 @@ public sealed class DesktopController : IDisposable
     {
         Save(preferences);
         Refresh();
+        if (!Preferences.CheckForUpdates)
+        {
+            _preparedUpdate?.Discard();
+            _preparedUpdate = null;
+            _vm.ShowUpdate(null, false);
+        }
+        else if (_availableUpdate is { } update)
+        {
+            _vm.ShowUpdate(update.Version, _canInstallUpdate);
+            if (Preferences.ApplyUpdatesOnExit && _canInstallUpdate)
+                _ = PrepareUpdateAsync(update, interactive: false);
+        }
+    }
+
+    internal async Task CheckForUpdatesAsync()
+    {
+        if (IsDemo || !Preferences.CheckForUpdates || StartupRegistration.IsPackaged) return;
+        var current = typeof(DesktopController).Assembly.GetName().Version!;
+        var update = await UpdateCheck.NewerReleaseAsync(current, _updateStop.Token);
+        if (_disposed || update is null || !Preferences.CheckForUpdates) return;
+        try { _canInstallUpdate = update.HasWindowsPackages && await Task.Run(ApplicationUpdate.HasTrustedPublisher); }
+        catch (Exception ex) { CrashLog.Write(ex, "update publisher"); }
+        if (_disposed || !Preferences.CheckForUpdates) return;
+        _availableUpdate = update;
+        _vm.ShowUpdate(update.Version, _canInstallUpdate);
+        if (_canInstallUpdate && Preferences.ApplyUpdatesOnExit)
+            await PrepareUpdateAsync(update, interactive: false);
+    }
+
+    async void OnUpdateRequested(object? sender, EventArgs e)
+    {
+        if (_disposed || _quitting || !Preferences.CheckForUpdates || _availableUpdate is not { } update) return;
+        if (!_canInstallUpdate)
+        {
+            Shell.Open(UpdateCheck.ReleasesPage);
+            return;
+        }
+        if (_vm.IsBusy)
+        {
+            _vm.ShowToast(S.WaitForOperation);
+            return;
+        }
+        await PrepareUpdateAsync(update, interactive: true);
+    }
+
+    async Task PrepareUpdateAsync(AvailableUpdate release, bool interactive)
+    {
+        if (!interactive && ApplicationUpdate.WasRejected(release.Version)) return;
+        if (_preparingUpdate)
+        {
+            if (interactive) _vm.ShowToast(S.UpdateDownloading);
+            return;
+        }
+        _preparingUpdate = true;
+        try
+        {
+            if (_preparedUpdate is null)
+            {
+                if (interactive) _vm.ShowToast(S.UpdateDownloading);
+                var ct = _updateStop.Token;
+                var downloaded = await Task.Run(() => ApplicationUpdate.PrepareAsync(release, ct), ct);
+                if (_disposed || _quitting || !Preferences.CheckForUpdates || (!interactive && !Preferences.ApplyUpdatesOnExit))
+                {
+                    downloaded.Discard();
+                    return;
+                }
+                _preparedUpdate = downloaded;
+            }
+            if (!interactive) return;
+            if (_vm.IsBusy) { _vm.ShowToast(S.UpdateReady); return; }
+            if (StartPreparedUpdate(restart: true))
+            {
+                _quitting = true;
+                _quit();
+            }
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException || !_disposed)
+        {
+            CrashLog.Write(ex, "update download");
+            if (interactive && !_disposed)
+            {
+                _vm.ShowToast(S.UpdateFailed);
+                Shell.Open(UpdateCheck.ReleasesPage);
+            }
+        }
+        catch (OperationCanceledException) { }
+        finally { _preparingUpdate = false; }
+    }
+
+    bool StartPreparedUpdate(bool restart)
+    {
+        if (_preparedUpdate is not { } prepared || !Preferences.CheckForUpdates || _vm.IsBusy) return false;
+        _preparedUpdate = null;
+        try { prepared.StartWorker(restart); return true; }
+        catch (Exception ex)
+        {
+            prepared.Discard();
+            CrashLog.Write(ex, "update start");
+            if (restart) _vm.ShowToast(S.UpdateFailed);
+            return false;
+        }
     }
 
     void Refresh()
@@ -129,7 +235,7 @@ public sealed class DesktopController : IDisposable
                 case "disable":
                     Apply(Preferences with { LowSpaceAlerts = false, WeeklyChecks = false });
                     return;
-                case "quit": Quit(); return;
+                case "quit": Quit(applyUpdate: false); return;
                 case "scan":
                     _monitor.CancelScan();
                     Open();
@@ -177,19 +283,20 @@ public sealed class DesktopController : IDisposable
         else
         {
             e.Cancel = true;
-            _quitting = true;
-            _window.Dispatcher.BeginInvoke(_quit);
+            _window.Dispatcher.BeginInvoke(() => Quit());
         }
     }
 
-    public void Quit()
+    public void Quit(bool applyUpdate = true)
     {
+        if (_quitting) return;
         if (_vm.State == AppState.Cleaning)
         {
             Open();
             _vm.ShowToast(S.FinishBeforeQuitting);
             return;
         }
+        if (applyUpdate && Preferences.ApplyUpdatesOnExit) StartPreparedUpdate(restart: false);
         _quitting = true;
         _quit();
     }
@@ -198,6 +305,10 @@ public sealed class DesktopController : IDisposable
     {
         _disposed = true;
         _quitting = true;
+        _updateStop.Cancel();
+        _updateStop.Dispose();
+        _preparedUpdate?.Discard();
+        _vm.UpdateRequested -= OnUpdateRequested;
         _monitor.Dispose();
         _notifications.Dispose();
         DisposeTray();

@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Threading;
 using Roomy.ViewModels;
 using Roomy.Services;
 using Roomy.Core;
@@ -48,6 +49,19 @@ public partial class App : Application
 #if DEBUG
         if (Environment.GetEnvironmentVariable("ROOMY_TEST_CRASH") == "startup") throw new InvalidOperationException("Test startup crash");
 #endif
+        if (args is [ApplicationUpdate.ApplyArgument, ..])
+        {
+            Shutdown(await ApplicationUpdate.RunWorkerAsync(args, typeof(App).Assembly.GetName().Version!, StopInstancesAsync));
+            return;
+        }
+        using var updateReady = ApplicationUpdate.OpenReadyEvent(args);
+        var updateCheck = args is [ApplicationUpdate.ReadyArgument, ..];
+        var quietUpdate = updateCheck && args is [_, _, "quiet"];
+        if (updateCheck && updateReady is null || !updateCheck && ApplicationUpdate.IsApplying())
+        {
+            Shutdown(2);
+            return;
+        }
         var uninstall = args.Contains("--uninstall");
         var prepareUpdate = args.Contains("--prepare-update");
         var configureInstall = args.Contains("--configure-install");
@@ -199,10 +213,29 @@ public partial class App : Application
             _instance!.Listen(command => Dispatcher.BeginInvoke(() => _desktop.Handle(command)));
             if (background && !_desktop.Preferences.RunInBackground) { Shutdown(); return; }
             if (notificationLaunch) _desktop.RegisterNotificationActivation();
-            if (!background && !notificationLaunch)
-                _ = vm.CheckForUpdatesAsync(_desktop.Preferences.CheckForUpdates, StartupRegistration.IsPackaged);
+            if (!background && !notificationLaunch && !updateCheck && !ApplicationUpdate.IsFailedRestart(args))
+                _ = _desktop.CheckForUpdatesAsync();
+        }
+        if (quietUpdate)
+        {
+            window.WindowStartupLocation = WindowStartupLocation.Manual;
+            window.Left = -20000;
+            window.ShowActivated = false;
+            window.ShowInTaskbar = false;
         }
         if (!background && !notificationLaunch) window.Show();
+        if (updateCheck)
+        {
+            await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+            if (!window.IsLoaded) { Shutdown(1); return; }
+            updateReady!.Set();
+            if (quietUpdate) { Shutdown(); return; }
+        }
+        if (!automation && !demo && !background && !notificationLaunch)
+        {
+            _ = Task.Run(ApplicationUpdate.RemoveCompletedStages);
+            if (ApplicationUpdate.IsFailedRestart(args)) vm.ShowToast(S.UpdateFailed);
+        }
 
         if (notificationLaunch && !_desktop!.Preferences.RunInBackground)
         {
@@ -232,13 +265,7 @@ public partial class App : Application
                 return 0;
             }
 
-            foreach (var elevated in new[] { false, true })
-            {
-                using var instance = new SingleInstance(elevated, demo: false);
-                if (instance.IsPrimary) continue;
-                await instance.SendAsync("quit");
-                if (!await instance.WaitForExitAsync(TimeSpan.FromSeconds(8))) return 2;
-            }
+            if (!await StopInstancesAsync(null)) return 2;
             if (uninstall)
             {
                 await StartupRegistration.SetEnabledAsync(false);
@@ -251,6 +278,18 @@ public partial class App : Application
             System.Diagnostics.Trace.WriteLine("Roomy setup: " + ex.Message);
             return 1;
         }
+    }
+
+    static async Task<bool> StopInstancesAsync(string? portableDirectory)
+    {
+        foreach (var elevated in new[] { false, true })
+        {
+            using var instance = new SingleInstance(elevated, demo: false, portableDirectory);
+            if (instance.IsPrimary) continue;
+            await instance.SendAsync("quit");
+            if (!await instance.WaitForExitAsync(TimeSpan.FromSeconds(8))) return false;
+        }
+        return true;
     }
 
     async Task ExitUnusedActivationAsync()

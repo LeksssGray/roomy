@@ -163,16 +163,19 @@ static class Program
         T Control<T>(string name) where T : FrameworkElement => (T)settings.FindName(name);
         var save = Control<Button>("SaveButton");
         Require(save.IsEnabled, "Settings should be ready to save after loading.");
+        var automatic = Control<CheckBox>("AutoUpdateCheck");
+        Require(automatic.IsChecked == false, "Automatic installation should require opt-in.");
         if (desktop.IsPortable)
         {
             Require(Control<Border>("StartupCard").Visibility == Visibility.Collapsed
                 && Control<Border>("BackgroundCard").Visibility == Visibility.Collapsed,
                 "Portable should only show applicable settings.");
             Control<CheckBox>("RecycleCheck").IsChecked = true;
+            automatic.IsChecked = true;
             Control<CheckBox>("UpdatesCheck").IsChecked = false;
             save.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
             Require(!settings.IsVisible && desktop.Preferences.RecycleDownloads
-                && !desktop.Preferences.CheckForUpdates && !desktop.Preferences.RunInBackground,
+                && !desktop.Preferences.CheckForUpdates && !desktop.Preferences.ApplyUpdatesOnExit && !desktop.Preferences.RunInBackground,
                 "Portable should save cleanup and update preferences without enabling background mode.");
             Console.WriteLine("PASS: Portable cleanup and update settings.");
             return;
@@ -195,9 +198,11 @@ static class Program
         save.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
         Require(settings.IsVisible && !desktop.Preferences.LowSpaceAlerts, "Invalid thresholds must not save preferences.");
         Control<TextBox>("ThresholdBox").Text = "20";
+        automatic.IsChecked = true;
         save.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
         Require(!settings.IsVisible && desktop.Preferences.LowSpaceAlerts && desktop.Preferences.LowSpaceGB == 20,
             "Valid settings should save and close the window.");
+        Require(desktop.Preferences.ApplyUpdatesOnExit, "The automatic installation opt-in should be saved.");
         Console.WriteLine("PASS: settings initialization, dependencies, validation and saving.");
     }
 

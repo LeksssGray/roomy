@@ -2169,6 +2169,46 @@
       "pt-BR": "O Roomy {0} saiu. Baixar a nova versão"
     },
     {
+      "key": "UpdateInstall",
+      "en": "Roomy {0} is available. Update now",
+      "ru": "Доступен Roomy {0}. Обновить",
+      "zh-Hans": "Roomy {0} 已发布。立即更新",
+      "vi": "Đã có Roomy {0}. Cập nhật ngay",
+      "pt-BR": "O Roomy {0} está disponível. Atualizar agora"
+    },
+    {
+      "key": "UpdateOnExit",
+      "en": "Download and install signed updates when Roomy exits",
+      "ru": "Скачивать подписанные обновления и устанавливать их при выходе",
+      "zh-Hans": "下载已签名的更新并在退出 Roomy 时安装",
+      "vi": "Tải bản cập nhật đã ký và cài đặt khi thoát Roomy",
+      "pt-BR": "Baixar atualizações assinadas e instalá-las ao sair do Roomy"
+    },
+    {
+      "key": "UpdateDownloading",
+      "en": "Downloading and verifying the Roomy update…",
+      "ru": "Roomy скачивает и проверяет обновление…",
+      "zh-Hans": "正在下载并验证 Roomy 更新…",
+      "vi": "Đang tải và xác minh bản cập nhật Roomy…",
+      "pt-BR": "Baixando e verificando a atualização do Roomy…"
+    },
+    {
+      "key": "UpdateReady",
+      "en": "The update is ready. Click Update after the current operation finishes.",
+      "ru": "Обновление готово. Нажмите «Обновить» после завершения текущей операции.",
+      "zh-Hans": "更新已就绪。请在当前操作完成后点击更新。",
+      "vi": "Bản cập nhật đã sẵn sàng. Hãy bấm Cập nhật khi thao tác hiện tại kết thúc.",
+      "pt-BR": "A atualização está pronta. Clique em Atualizar após a operação atual."
+    },
+    {
+      "key": "UpdateFailed",
+      "en": "Roomy could not apply the update. You can try again or download it from GitHub.",
+      "ru": "Не удалось обновить Roomy. Можно повторить попытку или скачать версию с GitHub.",
+      "zh-Hans": "Roomy 未能完成更新。请重试或从 GitHub 下载。",
+      "vi": "Roomy không thể cập nhật. Bạn có thể thử lại hoặc tải từ GitHub.",
+      "pt-BR": "O Roomy não conseguiu atualizar. Você pode tentar novamente ou baixar pelo GitHub."
+    },
+    {
       "key": "CheckForUpdates",
       "en": "Tell me when there's a new version",
       "ru": "Сообщать о новой версии",
@@ -2178,11 +2218,11 @@
     },
     {
       "key": "CheckForUpdatesHint",
-      "en": "When Roomy opens, it asks GitHub for the latest version number. Nothing is downloaded or installed, and nothing about your PC is sent.",
-      "ru": "При запуске Roomy узнаёт у GitHub номер последней версии. Ничего не скачивается и не устанавливается, данные о вашем ПК не отправляются.",
-      "zh-Hans": "Roomy 打开时会向 GitHub 查询最新版本号。不会下载或安装任何内容，也不会发送你电脑的任何信息。",
-      "vi": "Khi mở, Roomy hỏi GitHub số phiên bản mới nhất. Không tải hay cài đặt gì, và không gửi thông tin nào về máy của bạn.",
-      "pt-BR": "Quando abre, o Roomy pergunta ao GitHub qual é a versão mais recente. Nada é baixado ou instalado, e nada sobre o seu PC é enviado."
+      "en": "Roomy checks GitHub Releases when it opens. The option below controls automatic installation.",
+      "ru": "При запуске Roomy проверяет GitHub Releases. Параметр ниже управляет автоматической установкой.",
+      "zh-Hans": "Roomy 打开时会检查 GitHub Releases。下方选项控制自动安装。",
+      "vi": "Roomy kiểm tra GitHub Releases khi mở. Tùy chọn bên dưới điều khiển cài đặt tự động.",
+      "pt-BR": "O Roomy consulta os lançamentos no GitHub ao abrir. A opção abaixo controla a instalação automática."
     },
     {
       "key": "AgoWeeksOne",

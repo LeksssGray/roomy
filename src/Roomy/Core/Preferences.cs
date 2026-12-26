@@ -14,6 +14,7 @@ public sealed record Preferences
     public bool RecycleDownloads { get; init; }
     /// <summary>Check GitHub for a newer version on launch. The Microsoft Store version never checks; the Store updates it.</summary>
     public bool CheckForUpdates { get; init; } = true;
+    public bool ApplyUpdatesOnExit { get; init; }
     public DateTimeOffset? SnoozedUntil { get; init; }
     public DateTimeOffset? LastNotification { get; init; }
     public DateTimeOffset? LastWeeklyCheck { get; init; }
@@ -22,6 +23,7 @@ public sealed record Preferences
     {
         LowSpaceGB = Math.Clamp(LowSpaceGB, 1, 500),
         CheckEveryMinutes = CheckEveryMinutes == 60 ? 60 : 30,
+        ApplyUpdatesOnExit = CheckForUpdates && ApplyUpdatesOnExit,
     };
 
     public Preferences WithInstallerOptions(bool startup, bool lowSpace, bool weekly) => this with

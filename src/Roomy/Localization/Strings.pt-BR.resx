@@ -817,11 +817,26 @@
   <data name="UpdateAvailable" xml:space="preserve">
     <value>O Roomy {0} saiu. Baixar a nova versão</value>
   </data>
+  <data name="UpdateInstall" xml:space="preserve">
+    <value>O Roomy {0} está disponível. Atualizar agora</value>
+  </data>
+  <data name="UpdateOnExit" xml:space="preserve">
+    <value>Baixar atualizações assinadas e instalá-las ao sair do Roomy</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>Baixando e verificando a atualização do Roomy…</value>
+  </data>
+  <data name="UpdateReady" xml:space="preserve">
+    <value>A atualização está pronta. Clique em Atualizar após a operação atual.</value>
+  </data>
+  <data name="UpdateFailed" xml:space="preserve">
+    <value>O Roomy não conseguiu atualizar. Você pode tentar novamente ou baixar pelo GitHub.</value>
+  </data>
   <data name="CheckForUpdates" xml:space="preserve">
     <value>Avisar quando houver uma nova versão</value>
   </data>
   <data name="CheckForUpdatesHint" xml:space="preserve">
-    <value>Quando abre, o Roomy pergunta ao GitHub qual é a versão mais recente. Nada é baixado ou instalado, e nada sobre o seu PC é enviado.</value>
+    <value>O Roomy consulta os lançamentos no GitHub ao abrir. A opção abaixo controla a instalação automática.</value>
   </data>
   <data name="AgoWeeksOne" xml:space="preserve">
     <value>há {0} semana</value>

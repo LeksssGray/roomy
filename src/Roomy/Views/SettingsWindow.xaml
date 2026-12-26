@@ -61,6 +61,10 @@
                     <StackPanel>
                         <CheckBox x:Name="UpdatesCheck" Content="{x:Static loc:S.CheckForUpdates}" Style="{StaticResource SettingCheck}" />
                         <TextBlock Style="{StaticResource Hint}" Text="{x:Static loc:S.CheckForUpdatesHint}" />
+                        <CheckBox x:Name="AutoUpdateCheck" Style="{StaticResource SettingCheck}" Margin="0,14,0,0"
+                                  AutomationProperties.Name="{x:Static loc:S.UpdateOnExit}" IsEnabled="{Binding IsChecked, ElementName=UpdatesCheck}">
+                            <TextBlock Text="{x:Static loc:S.UpdateOnExit}" TextWrapping="Wrap" />
+                        </CheckBox>
                     </StackPanel>
                 </Border>
                 <Border x:Name="HibernationCard" Style="{StaticResource Card}" Padding="18" Margin="0,0,0,14" Visibility="Collapsed">

@@ -820,10 +820,25 @@ public static class S
     /// <summary>Roomy {0} is out. Get the new version</summary>
     public static string UpdateAvailable => Loc.Get("UpdateAvailable");
 
+    /// <summary>Roomy {0} is available. Update now</summary>
+    public static string UpdateInstall => Loc.Get("UpdateInstall");
+
+    /// <summary>Download and install signed updates when Roomy exits</summary>
+    public static string UpdateOnExit => Loc.Get("UpdateOnExit");
+
+    /// <summary>Downloading and verifying the Roomy update…</summary>
+    public static string UpdateDownloading => Loc.Get("UpdateDownloading");
+
+    /// <summary>The update is ready. Click Update after the current operation finishes.</summary>
+    public static string UpdateReady => Loc.Get("UpdateReady");
+
+    /// <summary>Roomy could not apply the update. You can try again or download it from GitHub.</summary>
+    public static string UpdateFailed => Loc.Get("UpdateFailed");
+
     /// <summary>Tell me when there's a new version</summary>
     public static string CheckForUpdates => Loc.Get("CheckForUpdates");
 
-    /// <summary>When Roomy opens, it asks GitHub for the latest version number. Nothing is downloaded or installed, and nothing about your PC is sent.</summary>
+    /// <summary>Roomy checks GitHub Releases when it opens. The option below controls automatic installation.</summary>
     public static string CheckForUpdatesHint => Loc.Get("CheckForUpdatesHint");
 
     /// <summary>{0} week ago</summary>

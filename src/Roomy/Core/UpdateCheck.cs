@@ -3,10 +3,12 @@ using System.Text.Json;
 
 namespace Roomy.Core;
 
-/// <summary>
-/// Asks GitHub once per launch whether a newer Roomy release exists. It only reads the latest
-/// release's tag: nothing is downloaded or installed, and nothing about the PC is sent.
-/// </summary>
+internal sealed record AvailableUpdate(string Tag, Version Version, bool HasWindowsPackages)
+{
+    public Uri Asset(string name) =>
+        new($"https://github.com/LeksssGray/roomy/releases/download/{Uri.EscapeDataString(Tag)}/{Uri.EscapeDataString(name)}");
+}
+
 public static class UpdateCheck
 {
     public const string ReleasesPage = "https://github.com/LeksssGray/roomy/releases/latest";
@@ -25,8 +27,7 @@ public static class UpdateCheck
     public static bool IsNewer(Version latest, Version current) =>
         latest > new Version(current.Major, current.Minor, Math.Max(0, current.Build));
 
-    /// <summary>The newer version if there is one, otherwise null (also on any network or parse error).</summary>
-    public static async Task<Version?> NewerVersionAsync(Version current, CancellationToken ct = default)
+    internal static async Task<AvailableUpdate?> NewerReleaseAsync(Version current, CancellationToken ct = default)
     {
         try
         {
@@ -34,9 +35,24 @@ public static class UpdateCheck
             http.DefaultRequestHeaders.UserAgent.ParseAdd($"Roomy/{current.Major}.{current.Minor}.{current.Build}");
             http.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
             using var doc = JsonDocument.Parse(await http.GetStringAsync(Api, ct));
-            var latest = ParseTag(doc.RootElement.TryGetProperty("tag_name", out var t) ? t.GetString() : null);
-            return latest is not null && IsNewer(latest, current) ? latest : null;
+            return ReadRelease(doc.RootElement, current);
         }
         catch { return null; }
+    }
+
+    internal static AvailableUpdate? ReadRelease(JsonElement release, Version current)
+    {
+        if (release.TryGetProperty("draft", out var draft) && draft.ValueKind == JsonValueKind.True ||
+            release.TryGetProperty("prerelease", out var preview) && preview.ValueKind == JsonValueKind.True)
+            return null;
+        var tag = release.GetProperty("tag_name").GetString();
+        var latest = ParseTag(tag);
+        if (tag is null || latest is null || !IsNewer(latest, current)) return null;
+        var assets = release.TryGetProperty("assets", out var list)
+            ? list.EnumerateArray().Where(a => a.GetProperty("state").GetString() == "uploaded")
+                .Select(a => a.GetProperty("name").GetString()).ToHashSet(StringComparer.Ordinal)
+            : [];
+        return new(tag, latest, assets.Contains(UpdatePackage.ManifestName) && assets.Contains(UpdatePackage.SignatureName) &&
+            assets.Contains(UpdatePackage.AssetName(AppProfile.IsPortable)));
     }
 }
