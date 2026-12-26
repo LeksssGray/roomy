@@ -21,6 +21,7 @@ public sealed class DesktopController : IDisposable
     readonly CancellationTokenSource _updateStop = new();
     AvailableUpdate? _availableUpdate;
     ApplicationUpdate? _preparedUpdate;
+    Task<bool>? _trustedPublisher;
     bool _canInstallUpdate, _preparingUpdate;
     bool _quitting;
     bool _disposed;
@@ -84,14 +85,19 @@ public sealed class DesktopController : IDisposable
         var current = typeof(DesktopController).Assembly.GetName().Version!;
         var update = await UpdateCheck.NewerReleaseAsync(current, _updateStop.Token);
         if (_disposed || update is null || !Preferences.CheckForUpdates) return;
-        try { _canInstallUpdate = update.HasWindowsPackages && await Task.Run(ApplicationUpdate.HasTrustedPublisher); }
-        catch (Exception ex) { CrashLog.Write(ex, "update publisher"); }
+        _canInstallUpdate = update.HasWindowsPackages && await HasTrustedPublisherAsync();
         if (_disposed || !Preferences.CheckForUpdates) return;
         _availableUpdate = update;
         _vm.ShowUpdate(update.Version, _canInstallUpdate);
         if (_canInstallUpdate && Preferences.ApplyUpdatesOnExit)
             await PrepareUpdateAsync(update, interactive: false);
     }
+
+    internal Task<bool> HasTrustedPublisherAsync() => _trustedPublisher ??= Task.Run(() =>
+    {
+        try { return ApplicationUpdate.HasTrustedPublisher(); }
+        catch (Exception ex) { CrashLog.Write(ex, "update publisher"); return false; }
+    });
 
     async void OnUpdateRequested(object? sender, EventArgs e)
     {

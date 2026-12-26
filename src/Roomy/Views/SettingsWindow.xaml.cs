@@ -36,6 +36,11 @@ public partial class SettingsWindow : Window
             BackgroundCard.Visibility = Visibility.Collapsed;
         }
         if (StartupRegistration.IsPackaged) UpdatesCard.Visibility = Visibility.Collapsed;
+        else if (desktop.IsDemo) AutoUpdateCheck.Visibility = Visibility.Visible;
+        else Loaded += async (_, _) =>
+        {
+            if (await desktop.HasTrustedPublisherAsync() && IsLoaded) AutoUpdateCheck.Visibility = Visibility.Visible;
+        };
         if (!desktop.IsDemo && !Hibernation.IsOn) HibernationCard.Visibility = Visibility.Visible;
         ThresholdBox.Text = p.LowSpaceGB.ToString(CultureInfo.InvariantCulture);
         IntervalBox.SelectedValue = p.CheckEveryMinutes.ToString(CultureInfo.InvariantCulture);

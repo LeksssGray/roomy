@@ -836,7 +836,7 @@
     <value>Tell me when there's a new version</value>
   </data>
   <data name="CheckForUpdatesHint" xml:space="preserve">
-    <value>Roomy checks GitHub Releases when it opens. The option below controls automatic installation.</value>
+    <value>Roomy checks GitHub Releases on startup and shows available updates on the home screen.</value>
   </data>
   <data name="AgoWeeksOne" xml:space="preserve">
     <value>{0} week ago</value>

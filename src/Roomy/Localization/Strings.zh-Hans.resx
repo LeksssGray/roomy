@@ -836,7 +836,7 @@
     <value>有新版本时提醒我</value>
   </data>
   <data name="CheckForUpdatesHint" xml:space="preserve">
-    <value>Roomy 打开时会检查 GitHub Releases。下方选项控制自动安装。</value>
+    <value>Roomy 启动时会检查 GitHub Releases，并在主页显示可用更新。</value>
   </data>
   <data name="AgoWeeksOne" xml:space="preserve">
     <value>{0} 周前</value>

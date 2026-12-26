@@ -2218,11 +2218,11 @@
     },
     {
       "key": "CheckForUpdatesHint",
-      "en": "Roomy checks GitHub Releases when it opens. The option below controls automatic installation.",
-      "ru": "При запуске Roomy проверяет GitHub Releases. Параметр ниже управляет автоматической установкой.",
-      "zh-Hans": "Roomy 打开时会检查 GitHub Releases。下方选项控制自动安装。",
-      "vi": "Roomy kiểm tra GitHub Releases khi mở. Tùy chọn bên dưới điều khiển cài đặt tự động.",
-      "pt-BR": "O Roomy consulta os lançamentos no GitHub ao abrir. A opção abaixo controla a instalação automática."
+      "en": "Roomy checks GitHub Releases on startup and shows available updates on the home screen.",
+      "ru": "При запуске Roomy проверяет GitHub Releases и показывает доступные обновления на главном экране.",
+      "zh-Hans": "Roomy 启动时会检查 GitHub Releases，并在主页显示可用更新。",
+      "vi": "Roomy kiểm tra GitHub Releases khi khởi động và hiển thị bản cập nhật trên trang chính.",
+      "pt-BR": "O Roomy consulta os lançamentos no GitHub ao iniciar e mostra as atualizações disponíveis na tela inicial."
     },
     {
       "key": "AgoWeeksOne",

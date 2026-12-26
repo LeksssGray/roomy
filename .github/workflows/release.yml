@@ -55,7 +55,8 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           if ([version]$env:RELEASE_TAG.TrimStart('v') -ge [version]'0.6.0') {
-            throw 'Windows releases from 0.6.0 require the signed packaging procedure in docs/windows-updates.md.'
+            Write-Output 'Starting with 0.6.0 this workflow only builds Windows artifacts. Publish a verified multi-platform draft release separately.'
+            exit 0
           }
           gh release view $env:RELEASE_TAG 2>$null
           if ($LASTEXITCODE -ne 0) {

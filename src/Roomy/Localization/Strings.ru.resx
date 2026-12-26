@@ -836,7 +836,7 @@
     <value>Сообщать о новой версии</value>
   </data>
   <data name="CheckForUpdatesHint" xml:space="preserve">
-    <value>При запуске Roomy проверяет GitHub Releases. Параметр ниже управляет автоматической установкой.</value>
+    <value>При запуске Roomy проверяет GitHub Releases и показывает доступные обновления на главном экране.</value>
   </data>
   <data name="AgoWeeksOne" xml:space="preserve">
     <value>{0} неделю назад</value>

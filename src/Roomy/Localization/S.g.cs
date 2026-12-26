@@ -838,7 +838,7 @@ public static class S
     /// <summary>Tell me when there's a new version</summary>
     public static string CheckForUpdates => Loc.Get("CheckForUpdates");
 
-    /// <summary>Roomy checks GitHub Releases when it opens. The option below controls automatic installation.</summary>
+    /// <summary>Roomy checks GitHub Releases on startup and shows available updates on the home screen.</summary>
     public static string CheckForUpdatesHint => Loc.Get("CheckForUpdatesHint");
 
     /// <summary>{0} week ago</summary>
